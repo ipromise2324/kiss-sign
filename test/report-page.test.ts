@@ -713,6 +713,36 @@ test('the values of a free number show 99% only over 100 values, and never a len
   assert.deepEqual(row.slice(1).map(plain), ['1', '1.5 hours', '1 hour 31 minutes', '1 hour 31 minutes'], '5,436 seconds are 1 hour 30 minutes 36 seconds');
 });
 
+test('a time set to 0 or to the largest its type holds names no moment: each is counted apart and left out of the shortest, half and longest', () => {
+  const { template } = inputs.subject;
+  const { key, rule, param } = fieldsOf(template).find(({ param, rule }) => rule.kind === 'free' && param?.type.kind === 'uint') ?? assert.fail('a free number');
+  const field = shapesOf(template).whole.loosened.rules.findIndex((leaf) => leaf === rule);
+  const largest = param?.type.kind === 'uint' ? 2n ** BigInt(param.type.bits) - 1n : assert.fail('a uint');
+  const set = (n: number, value: bigint, sender: Misfit['sender'] = SENDER) => misfitAt(n, { kind: 'other' }, { sender, time: 1_000_000n, free: [{ field, type: { kind: 'uint', bits: 256 }, value: `${value}` }] });
+  const eoa: Misfit['sender'] = { kind: 'eoa', address: '0x2222222222222222222222222222222222222222' as Address, call: 0 };
+  const studies = [set(1, 0n), set(2, 1_000_060n), set(3, 1_007_200n), set(4, largest, eoa), set(5, 1_000_600n, eoa), set(6, 0n, eoa)];
+  const shown = (language: 'en' | 'zh-TW') => {
+    const run = { ...inputs, pastTxs: inputs.pastTxs.slice(0, 1).map((r) => ({ ...r, run: { ...r.run, studies } })) };
+    return past(buildPage(run, { ...notesFor(run), times: [key] }, title, language)).numbers.find((n) => n.name === key.split('.').at(-1)) ?? assert.fail('the time');
+  };
+  const en = shown('en');
+  assert.deepEqual(en.table?.rows.slice(1).map((r) => r.map(plain)), [
+    ['Safe, differs elsewhere', '2', '1 minute', '1 minute', '2 hours'],
+    ['EOA, differs elsewhere', '1', '10 minutes', '10 minutes', '10 minutes'],
+  ]);
+  assert.deepEqual(en.notes, [
+    'Safe, differs elsewhere: 1 more set it to 0, which is no time (a contract reads it as unset or as its block\'s own time), and is not in the table.',
+    'EOA, differs elsewhere: 1 more set it to 0, which is no time (a contract reads it as unset or as its block\'s own time), and is not in the table.',
+    'EOA, differs elsewhere: 1 more set it to the largest number it holds, which is no end, and is not in the table.',
+  ]);
+  assert.equal(plain(en.exact), `${key.slice(key.indexOf('.') + 1)}, in seconds: Safe, differs elsewhere: 60 / 60 / 7200; EOA, differs elsewhere: 600 / 600 / 600`);
+  assert.deepEqual(shown('zh-TW').notes, [
+    'Safe，別的地方不同：另外 1 筆設成 0，不是一個時間（合約把它當成沒設，或當成區塊本身的時間），不在表裡。',
+    'EOA，別的地方不同：另外 1 筆設成 0，不是一個時間（合約把它當成沒設，或當成區塊本身的時間），不在表裡。',
+    'EOA，別的地方不同：另外 1 筆設成它能存的最大數，也就是沒有期限，不在表裡。',
+  ]);
+});
+
 test('a difference in a number shows it as a number, the largest uint256 by name, and bytes by their length', () => {
   const max = `${2n ** 256n - 1n}`;
   const { differ } = studiedPage([
