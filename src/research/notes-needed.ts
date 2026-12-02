@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { LANGUAGES } from '../language.ts';
 import type { Language } from '../language.ts';
 import type { RegistryEntry } from '../registry.ts';
-import { BEFORE_REQUESTS, LENGTH, LIMITS, REQUEST_LIMIT, TRACED, argumentTree, fieldKeys, fileLanguages, isRecord, notesInstance, notesPath, notesScope, own, readJson, readNotes } from './notes.ts';
+import { LENGTH, LIMITS, REQUEST_LIMIT, TRACED, argumentTree, fieldKeys, fileLanguages, isRecord, notesInstance, notesPath, notesScope, own, readJson, readNotes } from './notes.ts';
 import { ownedEntries } from './report.ts';
 import type { ArgNode } from './notes.ts';
 import { floorPools, toReview } from './report-page.ts';
@@ -80,7 +80,7 @@ export function notesNeeded(repoRoot: string, inputs: HtmlInputs, signer: readon
   const requested = (file: string, key: string, from: string): Requirement => need(file, [key], `${from}, word for word with their answers to your questions, never paraphrased or translated`, `at most ${REQUEST_LIMIT} characters`, '');
 
   const named: readonly Requirement[] = [
-    ...(BEFORE_REQUESTS.has(template.id) ? [] : [requested(shared, 'request', "the signer's request that built the template")]),
+    requested(shared, 'request', "the signer's request that built the template"),
     ...(vault === undefined || at(raws.get(mine), ['verdict']) !== undefined
       ? []
       : [requested(mine, 'instanceRequest', "the signer's request that added this instance's report; leave it out when the template's request built this report")]),
