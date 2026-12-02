@@ -90,7 +90,7 @@
   },
   "uniswap-stable-pair-hook": {
     "address": "0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
-    "kind": "pool",
+    "kind": "hook",
     "source": "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
     "code": {
       "hash": "0xa5659fa6440c9830926d098ec347a558447bfd8e483643e0d02398dc4cff1685",

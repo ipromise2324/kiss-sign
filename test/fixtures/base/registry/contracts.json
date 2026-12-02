@@ -2402,7 +2402,7 @@
   },
   "uniswap-stable-pair-hook": {
     "address": "0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
-    "kind": "pool",
+    "kind": "hook",
     "source": "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
     "sourceLabel": "StablePairHook (hook)",
     "sourceHeading": "Ethereum: 1",

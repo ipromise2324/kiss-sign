@@ -83,7 +83,7 @@ Its role is checked apart from the site: read each feed's `description()` on cha
 
 Add each contract to `registry/contracts.json` with:
 
-- a name and a `kind`;
+- a name and a `kind`, one of those [Register](../../../docs/design/flow.md#first-time-an-operation-is-done-build-its-template) lists: a Uniswap v4 hook is a `hook` and its PoolManager a `pool-manager`, never an `adapter` or a `pool`, which name other things;
 - `source`, the official page that names it, and `sourceLabel`, the text next to the address there, such as `Bundler3`, or a chain name with the contract's heading in `sourceHeading`;
 - `defillama`, its DefiLlama protocol slug, such as `morpho-blue`, from the PROTOCOLS block of `pnpm find-sources`; for a slug DefiLlama does not list, `--protocol` prints the protocols like it and a parent's children, so never fetch DefiLlama's list yourself; for an instance with a `factory`, the protocol whose site its `source` is, such as its curator's;
 - `attributes` where the kind needs them, such as a vault's `asset`.
