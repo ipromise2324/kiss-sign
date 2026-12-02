@@ -96,7 +96,8 @@ Wait only when nothing is left that does not need its output.
 Read every chain fact through the repository's commands, such as `pnpm decode-tx`, `pnpm survey`, `pnpm events`, `pnpm read`, `pnpm past-txs` or `pnpm prove-abi`, which read with the signer's keys through both providers; never through a public RPC endpoint, `cast` or a script of your own when a command does the read.
 When no command reads what you need, say so to the signer and propose a generic command ([Program changes](build-template.md#program-changes)) rather than writing a one-off reader.
 GitHub answers 60 API requests an hour without `GITHUB_TOKEN`, and 5,000 with it.
-When GitHub refuses for its limit, tell the signer they may run `! pnpm kiss-sign key add github`.
+Your own requests to `api.github.com` without a token, such as `curl` or a web fetch, spend the same 60 a command needs; leave GitHub to the commands.
+When GitHub refuses for its limit, the command says when it resets: tell the signer that time, and that they may run `! pnpm kiss-sign key add github`.
 
 1. **State the intent.** Restate the signer's sentence as one operation `<protocol>/<operation>` and note what the protocol's own app asks a user to enter ([how](build-template.md#state-the-intent)).
    Before you draft, find the one-time steps the operation needs first and read the Safe's state, a read for orientation that may use an address not yet researched ([Steps it needs first](build-template.md#decide-from-evidence)).
