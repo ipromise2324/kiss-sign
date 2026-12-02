@@ -263,14 +263,15 @@ function renderTraces(lines: string[], run: PastTxs): void {
   for (const [reason, hashes] of why) lines.push(`  UNVERIFIABLE, ${reason}: ${hashes.length}, e.g. ${examples(hashes)}`);
 }
 
-function chosenText({ safes, safesChosen, rest, restChosen }: Selection, checked: boolean): string {
+function chosenText({ safes, safesChosen, rest, restChosen, templateCalls }: Selection, checked: boolean): string {
   const some = (chosen: number, of: number, noun: string) => `${chosen === of ? 'all ' : `${chosen} of `}${plural(of, noun)}`;
   const others =
     rest === 0 ? `no ${checked ? 'other ' : ''}transaction`
     : !checked ? some(restChosen, rest, 'transaction')
     : restChosen === rest ? `all ${plural(rest, 'other')}`
     : `${restChosen} of the other ${rest}`;
-  const withSafe = safes === 0 ? 'no transaction with a proven Safe party' : `${some(safesChosen, safes, 'transaction')} with a proven Safe party`;
+  const first = templateCalls === undefined ? '' : templateCalls === 0 ? ', none making the template\'s calls' : `, the ${templateCalls} making the template's calls first`;
+  const withSafe = safes === 0 ? 'no transaction with a proven Safe party' : `${some(safesChosen, safes, 'transaction')} with a proven Safe party${first}`;
   const evenly = safesChosen + restChosen > 0 ? ', taken evenly in block order' : '';
   return `${checked ? `${withSafe}, and ${others}` : others}${evenly}`;
 }
@@ -336,6 +337,11 @@ export function renderPastTxs(run: PastTxs, registry: Registry): string {
         ? `anchor parties, ${check.noun}: ${check.parties}, read at block ${check.block}: ${plural(check.safes, 'proven Safe')}${unreadable}`
         : `anchor parties: not checked, ${check.why}`,
     );
+    if (check.kind === 'checked' && check.txs !== undefined) {
+      const { read, named } = check.txs;
+      const of = `party read from ${read === run.found.total ? 'every one' : `${read} of ${run.found.total}`} of the transactions`;
+      lines.push(named === 0 ? `${of}, taken evenly: no anchor log names a proven Safe` : `${of}: first ${named <= read ? `all ${named}` : `${read} of the ${named}`} whose anchor log names a proven Safe, then the rest, taken evenly`);
+    }
     lines.push(`chosen to study: ${chosenText(selection, check.kind === 'checked')}`);
   }
 

@@ -212,181 +212,121 @@ past transactions for cow/swap
 anchor: PreSignature(address,bytes,bool) logged by gpv2-settlement 0x9008D19f58AAbD9eD0D60971565AA8510560ab41
 newest first: blocks 25365573 to 26502612 (2026-06-21 to 2026-11-26, 158.5 days), every transaction in them; the search stopped at its cap of 50 pages of up to 1000, so blocks 23874613 to 25365572 of the last year are not searched
   blocks 25365573 to 26502612: 20493 found, 240 studied
-anchor parties, the address a transaction sent execTransaction to: 1346, read at block 26502612: 1345 proven Safes
-chosen to study: 180 of 2935 transactions with a proven Safe party, and 60 of the other 17558, taken evenly in block order
+anchor parties, the address a transaction sent execTransaction to: 1687, read at block 26502612: 1687 proven Safes
+party read from 5000 of 20493 of the transactions: first 5000 of the 13337 whose anchor log names a proven Safe, then the rest, taken evenly
+chosen to study: 180 of 4558 transactions with a proven Safe party, the 2632 making the template's calls first, and 60 of the other 15935, taken evenly in block order
 sources: etherscan found 20493; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
 senders, of 240 transactions studied:
-  proven Safe: 207, from 184 Safes
+  proven Safe: 206, from 154 Safes
   contract, not a proven Safe: 0, from 0 contracts
-  EOA calling a function of the template directly: 2, from 2 EOAs
+  EOA calling a function of the template directly: 4, from 4 EOAs
   neither: 30
-    29 calls no function the template calls (called 0xe9ae5c53 in 11, 0x765e827f in 6, 0x3f965e56 in 4, 0x1fad948c in 2, …)
-    1 execTransaction calldata does not decode (called 0x6a761202 in 1)
-  1 unreadable, no Order read from api.cow.fi: answered HTTP 404: 0x7ea65d959e18477ba5d2781ae8e3bafcdcb0a515f137f3e39f2c1ac294a7b544
-call traces, from drpc, of the transactions exactly the template: 17 transactions, 17 checked against the receipt both providers agree on
+    28 calls no function the template calls (called 0xe9ae5c53 in 14, 0x1fad948c in 3, 0x3f965e56 in 2, 0x34fcd5be in 2, …)
+    2 execTransaction calldata does not decode (called 0x6a761202 in 2)
+call traces, from drpc, of the transactions exactly the template: 18 transactions, 18 checked against the receipt both providers agree on
 by proven Safes, the whole template in one transaction:
-another operation, making none of the template's calls: 4 transactions from 4 Safes; not counted below
-  e.g. 0x86bb823bfa92327ff183ffc3ee4850e328192070083574773fa1d50cac0be7f7: calls 0xD0815894515178c5a44B7bd2e88BEF3e4a26A1dA.0x6a761202
-  e.g. 0x71f41890333886d560fcc94956719f760660ddcf6e7cd251b7ed9d7dded0c8e6: calls 0x472A033Bc594E5A25B500dE02f4e1c7D5199483A.0x6a761202
-  e.g. 0x7deff1d07abca016c9cd989708ce9ef1729b02014ff52feff205a10786868ed4: calls 0x13c61a25DB73e7a94a244bD2205aDba8b4a60F4a.0xc6fe8747
-fit the template's shape: 90 transactions from 79 Safes; misfits: 113 from 106 Safes
-  exactly the template: 17 from 16 Safes; outside the registry: 73 from 64 Safes (an address outside the registry at call.setPreSignature.orderUid.orderDigest.buyToken in 46, an address outside the registry at call.setPreSignature.orderUid.orderDigest.sellToken in 42)
-fields, over the 90 fitting transactions:
+fit the template's shape: 126 transactions from 101 Safes; misfits: 80 from 62 Safes
+  exactly the template: 18 from 17 Safes; outside the registry: 108 from 86 Safes (an address outside the registry at call.setPreSignature.orderUid.orderDigest.buyToken in 75, an address outside the registry at call.setPreSignature.orderUid.orderDigest.sellToken in 64)
+fields, over the 126 fitting transactions:
   call.to  [contract gpv2-settlement]
-    equalled contract gpv2-settlement in 90 of 90 (79 Safes); values: gpv2-settlement in 90
+    equalled contract gpv2-settlement in 126 of 126 (101 Safes); values: gpv2-settlement in 126
   call.value  [const 0]
-    equalled const 0 in 90 of 90 (79 Safes); values: 0 in 90
+    equalled const 0 in 126 of 126 (101 Safes); values: 0 in 126
   call.setPreSignature.orderUid.orderDigest.sellToken  [card sell-token]
-    same as the other leaves bound to card sell-token in 90 of 90; values: another address in 42, usdc in 25, usdt in 23 (25 distinct other addresses)
+    same as the other leaves bound to card sell-token in 126 of 126; values: another address in 64, usdc in 35, usdt in 27 (36 distinct other addresses)
   call.setPreSignature.orderUid.orderDigest.buyToken  [card buy-token]
-    same as the other leaves bound to card buy-token in 90 of 90; values: another address in 46, usdc in 33, usdt in 11 (19 distinct other addresses)
+    same as the other leaves bound to card buy-token in 126 of 126; values: another address in 75, usdc in 37, usdt in 14 (31 distinct other addresses)
   call.setPreSignature.orderUid.orderDigest.receiver  [the Safe]
-    equalled the Safe in 90 of 90 (79 Safes); values: the Safe in 90
+    equalled the Safe in 126 of 126 (101 Safes); values: the Safe in 126
   call.setPreSignature.orderUid.orderDigest.sellAmount  [card sell-amount]
-    same as the other leaves bound to card sell-amount in 90 of 90; values: 77 distinct values
+    same as the other leaves bound to card sell-amount in 126 of 126; values: 114 distinct values
   call.setPreSignature.orderUid.orderDigest.buyAmount  [at least card min-buy]
-    values: 90 distinct values
+    values: 126 distinct values
   call.setPreSignature.orderUid.orderDigest.validTo  [at most 43200 seconds after its block's time]
-    values: less the block's time, in seconds: 90 transactions, min -19535388, p50 1710, p90 1773, p99 39137, max 39137
+    values: less the block's time, in seconds: 126 transactions, min 186, p50 1728, p90 1773, p99 10570, max 10615
   call.setPreSignature.orderUid.orderDigest.appData  [free]
-    values: 76 distinct values
+    values: 105 distinct values
   call.setPreSignature.orderUid.orderDigest.feeAmount  [const 0]
-    equalled const 0 in 90 of 90 (79 Safes); values: 0 in 90
+    equalled const 0 in 126 of 126 (101 Safes); values: 0 in 126
   call.setPreSignature.orderUid.orderDigest.kind  [const 0x73656c6c]
-    equalled const 0x73656c6c in 90 of 90 (79 Safes); values: 0x73656c6c in 90
+    equalled const 0x73656c6c in 126 of 126 (101 Safes); values: 0x73656c6c in 126
   call.setPreSignature.orderUid.orderDigest.partiallyFillable  [const false]
-    equalled const false in 90 of 90 (79 Safes); values: false in 90
+    equalled const false in 126 of 126 (101 Safes); values: false in 126
   call.setPreSignature.orderUid.orderDigest.sellTokenBalance  [const 0x6572633230]
-    equalled const 0x6572633230 in 90 of 90 (79 Safes); values: 0x6572633230 in 90
+    equalled const 0x6572633230 in 126 of 126 (101 Safes); values: 0x6572633230 in 126
   call.setPreSignature.orderUid.orderDigest.buyTokenBalance  [const 0x6572633230]
-    equalled const 0x6572633230 in 90 of 90 (79 Safes); values: 0x6572633230 in 90
+    equalled const 0x6572633230 in 126 of 126 (101 Safes); values: 0x6572633230 in 126
   call.setPreSignature.orderUid.owner  [the Safe]
-    equalled the Safe in 90 of 90 (79 Safes); values: the Safe in 90
+    equalled the Safe in 126 of 126 (101 Safes); values: the Safe in 126
   call.setPreSignature.orderUid.validTo  [at most 43200 seconds after its block's time]
-    values: less the block's time, in seconds: 90 transactions, min -19535388, p50 1710, p90 1773, p99 39137, max 39137
+    values: less the block's time, in seconds: 126 transactions, min 186, p50 1728, p90 1773, p99 10570, max 10615
   call.setPreSignature.signed  [const true]
-    equalled const true in 90 of 90 (79 Safes); values: true in 90
+    equalled const true in 126 of 126 (101 Safes); values: true in 126
 misfits, by reason:
-  16 from 16 Safes: calls usdc.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x7e58c26e8393092ba58d6fc704809457cb21e2bd88d20d542889417281bf23bb, 0x1637f26404c2ffdd2213625b6501a7c335bcc0339efd8ba5e44c8f128ddc0184, 0xb8783460175d0760dcd6675e69804590e1030f7d33e8e2cc4cf0c690349a4b11
-  13 from 13 Safes: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0xd0e30db0, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x969875d28337955996ecdd7e19ae89c4062128070c53292fe33f5dbba6ffd6ea, 0xe88e3d66392c7acc1e9214bcc890152b18234645d178a6bab6674e9c8776a862, 0xc08d63b0eacd83175ee2c16591e15af30b1f1e4a27cb02e0bce5329813b3dac7
-  12 from 10 Safes: call.setPreSignature.orderUid.orderDigest.kind: expected 0x73656c6c, got 0x627579
-    e.g. 0x768077fc9f527afa8bfa1d94e88d883657eb0c394b112fc2c274ed5f8c5600af, 0x47b58215fc08aca7216bb4ca86fa7bbe23ca91d94509d053a40a5515ca915c4a, 0xa345eb53088044ab9fadff7c44cad5a02b16e38a73add984948557fdad751565
-  11 from 8 Safes: call.setPreSignature.orderUid.orderDigest.partiallyFillable: expected false, got true
-    e.g. 0xf0595565199cf259676f973b4a4f59b48bf2607a442f474a1b240790fffaa221, 0x353fa5e2c593d2e7201d6f9c9e956716230600adaa739cd75616115e6f31c801, 0x6c00d1ec8022e2e6c44073fc7d15e9bd6f1fb3745ce66fd6f9c80aed64b65d4e
-  6 from 5 Safes: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0xd0e30db0, gpv2-settlement.setPreSignature
-    e.g. 0xd7eca9ce0fd56a355e80e51ce2cd527401fe1bc8373ad970cef2314e8f12f2b0, 0x1baf7665af096f532726a5ddc98588b67799e1fb59ce6bcce6e001b61f6cf33d, 0x12281953bcae8c818515aaaa4269eb963b0706acd0d50364e42bc76b56dfa03d
-  5 from 5 Safes: call.setPreSignature.orderUid.orderDigest.receiver: not the sender
-    e.g. 0xa31079b7775a2d063fa4719c42d7165694484fff8c203f348830e2dd91f6fe2e, 0xfebc5498fe8686d967ca6b47247cdd0ac3348b2d884f512ae10519e1714ebcbb, 0xe4c2fab749efbbeb02dc22e8d2446694f055fdd053de290b9c105975734ecc1a
-  5 from 5 Safes: calls usdt.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xb2d14571a4d33fcd7fefdffc8c040d1ffd814a375bb728b57459b0105db50768, 0xf0f1f71435df9895313beadc001bb725e3a230f8a4af70f3c3a96398d66d48a3, 0x57b20315b36c4375df285a2ece85d93bd0dcbfef8625170f8447686eca254b70
-  4 from 4 Safes: calls 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xfd693839bb0cf51b699371d0c2ab630f7efa4c8c23107b3e7e9bd78520c84222, 0x09f8366852faca872483e92afd345d8a03d2e79903e64702260aa30e9bc9072d, 0x2960246378fd276bf5638537362dc25544a37a3e15ca40b06aa3a0de3490bd72
-  2 from 2 Safes: calls 0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x045179a76953588a45231b795dc607eccb056455af20ef909da6bb6051a30d03, 0x028ceb4ed76e8679a305260f737ec008c9b26ed052f2f302aa194337a2de799b
+  33 from 25 Safes: call.setPreSignature.orderUid.orderDigest.partiallyFillable: expected false, got true
+    e.g. 0x25cc99f2b1e3899b644e71264cd248c6463565ac99317fa40660003e0c16cf77, 0x4199f7b6fc92795f0c66a5a129fafbb2224f70d0a7bdd4c8ac475439324b5119, 0x9beba164cd506a51940912cd45272d0cdf64539a39641d8987a6a10e3efc19d2
+  24 from 18 Safes: call.setPreSignature.orderUid.orderDigest.kind: expected 0x73656c6c, got 0x627579
+    e.g. 0xfff81102c328c2c40cb6bae52ff7aca4d5eb4c9a2bc4e3d6c642b16693718248, 0x47b58215fc08aca7216bb4ca86fa7bbe23ca91d94509d053a40a5515ca915c4a, 0x42a4d94523234039800657bd6c752ad513877629c88285227faeaaed5f727b23
+  11 from 10 Safes: call.setPreSignature.orderUid.orderDigest.receiver: not the sender
+    e.g. 0xa31079b7775a2d063fa4719c42d7165694484fff8c203f348830e2dd91f6fe2e, 0x8b4e4c2c66f55c3afaa7af3493e4fd1c036f3bd1719ca4ba03a3d565f0ba960b, 0xdc1d7ecdbecb6c360c61f7989ffd617c66a3a11808d18cd92bfd31ac3ba2eb98
+  3 from 3 Safes: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0xd0e30db0, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0x095ea7b3, gpv2-settlement.setPreSignature
+    e.g. 0x008c35a7bcecf24ee8eff7e679b2e6d3b4d3065a193b533b094dec117749808b, 0xe27c1a3f5aaf35384781da9cee888ed221d2b62d9f2cf00855918ffb31b89807, 0x3a389995a8cd74dccfecd369a125d63a460505407823d6355f466dacf5db4f9d
   2 from 2 Safes: call.setPreSignature.orderUid.orderDigest.buyToken: expected usdc or usdt, got 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf
-    e.g. 0xb183043d5bd82d82ae4b0d12e809806e600e5e6f7a0e049df8536bc2504daa47, 0xc9eb12655862d72a5cab96d01c5c84129890c6e100eaf2e4a5954f06f052ddc1
-  2 from 2 Safes: calls 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xda451442f98c378451757f10268de0071c9c27d364b178eb35d32afac9f36260, 0xade8bad1a0f0df6f6e251beee310a6dbfac52ca1f9cde56c38fecd64277b56d8
-  2 from 2 Safes: calls gpv2-settlement.setPreSignature, gpv2-settlement.setPreSignature
-    e.g. 0x40f165215c6a6e09ae8d96b79c6e15ba05a474410c0b64be5a895a25f58dcb6e, 0x182a50ce74847e3f7c55f861db3cace7b82a5b4e6932cfbd4e3b6bafe7dcf3f4
-  2 from 2 Safes: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x4564191fc5bf9342a500e839bf8ae225a161c439752c7356d3fed01a99a82aa6, 0xcb91f2e99eb5b4f00c25d12db1784ba0647e85c299a176209718a06a58fc2237
-  2 from 2 Safes: calls 0x6B175474E89094C44Da98b954EedeAC495271d0F.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xfd922a8f9311bdc6aa50a71d04c281c924cd37ff7186b7c6c62cb18c8165725c, 0x311efa918921bb462c934dc05dd52ebb2d04550de3f95b050bf82c3e0b69e1fe
-  2 from 2 Safes: call.setPreSignature.orderUid.orderDigest.buyToken: expected usdc or usdt, got 0x58D97B57BB95320F9a05dC918Aef65434969c2B2
-    e.g. 0xf7aa5b00c4067f18cd90136fd7b5d3b7b811aa97f6df41f6e986c9d672330a6e, 0x963175b4147749c3f14f36d39c46a3052886656508f8343dfaa8b938a1c06914
-  2 from 2 Safes: calls 0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x2ce2cd3b281d4a9023af514c1fe97ce1491e0f4a3afbca3becd63a8b8e82a869, 0x681869d855e1c41f59a9c8f013be3f9bf18bb072988f0af81a8c808039a07b90
-  2 from 2 Safes: calls 0x5F7827FDeb7c20b443265Fc2F40845B715385Ff2.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xa24d3b000b882e2e466450198c9fa8f0cf0f8b47bb87bdd3e1d248a5c2f0359c, 0xbca6638f10eb37cda1f0a5e9bb48dc1af016957b42d97c29ce639ccd1a8c91ee
-  1 from 1 Safe: calls 0x93b4B9bd266fFA8AF68e39EDFa8cFe2A62011Ce0.0xef933df0, gpv2-settlement.setPreSignature
-    e.g. 0xf6164e6982eee39354a323693b5f51904688b7a9faa2dc1e8170043ee32f2cf8
-  1 from 1 Safe: calls 0x18bC66F0C15e27179DD8E2277C1c9c056Df0a14d.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xf34d365c768748e173db5633f3723bda1aa9bbb4875102cdd4b5f3ea95a88f49
-  1 from 1 Safe: calls 0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x62f4bf8aff4b640a40d9276eb3a9f809d932add34ffbd8324f8375fc6066997f
-  1 from 1 Safe: calls 0x59Ab5a5b5d617E478a2479B0cAD80DA7e2831492.0x0b4c7e4d, 0x3Ef3D8bA38EBe18DB133cEc108f4D14CE00Dd9Ae.0x71ee95c0, 0x59Ab5a5b5d617E478a2479B0cAD80DA7e2831492.0x095ea7b3, 0xFf02F0fDbb13EA5A7C1D8f4add247f4a18A21fEf.0x6e553f65, 0xBa3335588D9403515223F109EdC4eB7269a9Ab5D.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xdb8b5d37f6201828b77047ae2476fcda2ddb96764e4a89ba2ee9a47fad737faf
-  1 from 1 Safe: calls 0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xa816b44d9033ae68cb5b847b59afa5a3c0a6012e12cc761730d49015ec89a320
-  1 from 1 Safe: calls 0xc944E90C64B2c07662A292be6244BDf05Cda44a7.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xac7a4c399d3c6b5172b3af7f6bbb98dc4e28e7c3d29f49d425d3ec4063348028
-  1 from 1 Safe: calls 0xA0b73E1Ff0B80914AB6fe0444E65848C4C34450b.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x0dc8952fa778ae7ec1a1b32be810721b19915996990b35f07656d39b455627ce
-  1 from 1 Safe: a delegatecall to a contract that is not an official MultiSend
-    e.g. 0xb998fbbffdfbc8b409ff28b278ef17b5f63b0913cb3ffaa2a106e84a836394e0
-  1 from 1 Safe: call.setPreSignature.orderUid.orderDigest.sellToken: expected usdc or usdt, got 0x58D97B57BB95320F9a05dC918Aef65434969c2B2
-    e.g. 0xb51971effde54f24f65237f0009478dceaf0227e143502f0fcf96b3dab62e6e8
-  1 from 1 Safe: calls 0x9D39A5DE30e57443BfF2A8307A4256c8797A3497.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xceb0410c67542f54ce6eb219dcfb2b48e3e8e91fe52902c4c3a015781a22d0de
-  1 from 1 Safe: calls 0x45804880De22913dAFE09f4980848ECE6EcbAf78.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xeab73f483990a28df17015b9366afebc5b996c9b8eea8779fd5348982de1eda2
-  1 from 1 Safe: calls 0xB1D1eae60EEA9525032a6DCb4c1CE336a1dE71BE.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xc6efa08bcf19a6fa5be2c3371ef99ecba1b2bca2e5fd2f2215b93fd5071a130d
-  1 from 1 Safe: calls 0xdC035D45d973E3EC169d2276DDab16f1e407384F.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x6f341e44c0f4c4de080132379c79daafb0fe5c3148c31069fcaa055756912355
-  1 from 1 Safe: call.setPreSignature.orderUid.orderDigest.buyToken: expected usdc or usdt, got 0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee
-    e.g. 0x7a16133f596a407d27c806198fa3eb3dcde5561e0391456391249393b9cb2765
-  1 from 1 Safe: calls 0x80ac24aA929eaF5013f6436cdA2a7ba190f5Cc0b.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xbabf2c77b1ecfcc856598d8c3a4e3365e319b5cd5421a64a0ab6b3d851d0d90d
-  1 from 1 Safe: calls 0x98A878b1Cd98131B271883B390f68D2c90674665.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xc91d235e0c19168a5a3a01fc2a11122583ee2f7808c42aedf4a68ebed425a1be
-  1 from 1 Safe: calls 0xD533a949740bb3306d119CC777fa900bA034cd52.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x75ba3bca743cdfe277bab86d95a03b9761fd6a2be8facee7065a79d680901bd8
-  1 from 1 Safe: calls 0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x38ffa44656fa7a343f1006d7fd3bc4aa83a3c92be4e5b70f8363661e18feecce
-  1 from 1 Safe: calls 0x0d86883FAf4FfD7aEb116390af37746F45b6f378.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x34a5c302a5693e93bc1bf7426a2aeb65169f807047a0c0af174f26211d610774
-  1 from 1 Safe: calls 0xF19308F923582A6f7c465e5CE7a9Dc1BEC6665B1.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x68efc0871fe287afcd4088f55a1c7738d91bac2fd6bc7a6b8c7c8f8dc9b43247
-  1 from 1 Safe: calls 0xD0a32F6d4850F9D6DF7d4F8f84af1Fcd3Cf993CC.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0x50d972e4983516eb26ae5c51dfdc6c5b27bd50b6ced77bae6bd69d54363cac65
+    e.g. 0x9db7effada0c6351f067e7709c148392cecefbff3b10d80c838a4db70e0f4a88, 0xec006abca9f000fd4dac1b055ec9ab4a7450aaf226fcd01ba4634043f1027418
+  1 from 1 Safe: calls 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599.0x095ea7b3, gpv2-settlement.setPreSignature
+    e.g. 0x386b40db57b34b5122ea6e85b41ff7b1400a42be208ab4828c826df327aac170
+  1 from 1 Safe: call.setPreSignature.orderUid.orderDigest.buyToken: expected usdc or usdt, got 0x58D97B57BB95320F9a05dC918Aef65434969c2B2
+    e.g. 0xcf8ef94e75cf38a3e1e7861efbe6dec4d740711404d38d9c86dd31f768060460
   1 from 1 Safe: calls 0x5aFE3855358E112B5647B952709E6165e1c1eEEe.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xebfde2c857ec0c8d4e56c01cede279afd0b3d06b0ed0882ec48e2883de522b89
-  1 from 1 Safe: calls 0x6985884C4392D348587B19cb9eAAf157F13271cd.0x095ea7b3, gpv2-settlement.setPreSignature
-    e.g. 0xb20b28840ef03d67572c0f5e6634b17fcd341dfe920c22ece04d6432bb00d16a
-examples that fit: 0x1b5787e3969c761a2005d9d6c298ed96f36e195e3e3a374ea6f0a2032da2b770, 0x49043d963ca2905e57fdd875d86451ce0d79da7d44b090c0366f2219757d097d, 0x93f1e0a2ecfe76d12987452ec6ed3efc9586a330b06812b89c975f22b19b3d4b
+    e.g. 0x466bfe84553ff3f77a27bbaca258d92e94155918fad7a28799e14373639f1ec4
+  1 from 1 Safe: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.0x095ea7b3, gpv2-settlement.setPreSignature
+    e.g. 0xfe3cdfc659b30bcd19448b99fbeed1328be63898b2029d48ee8d58870fdece72
+  1 from 1 Safe: calls usdc.0x095ea7b3, gpv2-settlement.setPreSignature
+    e.g. 0x1c8eee8c9a82daf9fe021788fcc8a221ea91cd9c1b770a6c805f8f1d7185ae62
+  1 from 1 Safe: call.setPreSignature.orderUid.orderDigest.sellToken: expected usdc or usdt, got 0x58D97B57BB95320F9a05dC918Aef65434969c2B2
+    e.g. 0x96095178410b90ced0fc0786ca8ccfcbad16c70803ec9c57aeac0ef0cd43972a
+  1 from 1 Safe: calls 0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3.0x095ea7b3, gpv2-settlement.setPreSignature
+    e.g. 0x2bafc2428c857130b3a89257e6772088a8416b4d76c9ef890d3050aca960b6db
+examples that fit: 0x8e298553092d266e47f858696591612ba620d9532625807c9f633bcd80af5f09, 0x15e4684b9603ba8e42b4d1d663f05861ed5391f29722a3fbe54326a11216e2a6, 0xc229301e01cdba705f845156c1603786a1543fcfa34f4541854e48548d736e7d
 by EOAs, call 1 of 1 (setPreSignature) as its own transaction:
-fit the call's shape: 2 transactions from 2 EOAs; misfits: 0 from 0 EOAs
-  exactly the template: 0 from 0 EOAs; outside the registry: 2 from 2 EOAs (an address outside the registry at call.setPreSignature.orderUid.orderDigest.sellToken in 2, an address outside the registry at call.setPreSignature.orderUid.orderDigest.buyToken in 1)
-fields, over the 2 fitting transactions:
+fit the call's shape: 4 transactions from 4 EOAs; misfits: 0 from 0 EOAs
+  exactly the template: 0 from 0 EOAs; outside the registry: 4 from 4 EOAs (an address outside the registry at call.setPreSignature.orderUid.orderDigest.sellToken in 4, an address outside the registry at call.setPreSignature.orderUid.orderDigest.buyToken in 3)
+fields, over the 4 fitting transactions:
   call.to  [contract gpv2-settlement]
-    equalled contract gpv2-settlement in 2 of 2 (2 EOAs); values: gpv2-settlement in 2
+    equalled contract gpv2-settlement in 4 of 4 (4 EOAs); values: gpv2-settlement in 4
   call.value  [const 0]
-    equalled const 0 in 2 of 2 (2 EOAs); values: 0 in 2
+    equalled const 0 in 4 of 4 (4 EOAs); values: 0 in 4
   call.setPreSignature.orderUid.orderDigest.sellToken  [card sell-token]
-    same as the other leaves bound to card sell-token in 2 of 2; values: another address in 2 (2 distinct other addresses)
+    same as the other leaves bound to card sell-token in 4 of 4; values: another address in 4 (4 distinct other addresses)
   call.setPreSignature.orderUid.orderDigest.buyToken  [card buy-token]
-    same as the other leaves bound to card buy-token in 2 of 2; values: another address in 1, usdc in 1
+    same as the other leaves bound to card buy-token in 4 of 4; values: another address in 3, usdc in 1 (3 distinct other addresses)
   call.setPreSignature.orderUid.orderDigest.receiver  [the sender]
-    equalled the sender in 2 of 2 (2 EOAs); values: the sender in 2
+    equalled the sender in 4 of 4 (4 EOAs); values: the sender in 4
   call.setPreSignature.orderUid.orderDigest.sellAmount  [card sell-amount]
-    same as the other leaves bound to card sell-amount in 2 of 2; values: 5020370590848217 in 1, 16132110 in 1
+    same as the other leaves bound to card sell-amount in 4 of 4; values: 4 distinct values
   call.setPreSignature.orderUid.orderDigest.buyAmount  [at least card min-buy]
-    values: 4896555669292277 in 1, 13508722431 in 1
+    values: 4 distinct values
   call.setPreSignature.orderUid.orderDigest.validTo  [at most 43200 seconds after its block's time]
-    values: less the block's time, in seconds: 2 transactions, min 555, p50 555, p90 770, p99 770, max 770
+    values: less the block's time, in seconds: 4 transactions, min 715, p50 1726, p90 1759, p99 1759, max 1759
   call.setPreSignature.orderUid.orderDigest.appData  [free]
-    values: 0x0000000000000000…(32 bytes) in 1, 0xb48d38f93eaa0840…(32 bytes) in 1
+    values: 4 distinct values
   call.setPreSignature.orderUid.orderDigest.feeAmount  [const 0]
-    equalled const 0 in 2 of 2 (2 EOAs); values: 0 in 2
+    equalled const 0 in 4 of 4 (4 EOAs); values: 0 in 4
   call.setPreSignature.orderUid.orderDigest.kind  [const 0x73656c6c]
-    equalled const 0x73656c6c in 2 of 2 (2 EOAs); values: 0x73656c6c in 2
+    equalled const 0x73656c6c in 4 of 4 (4 EOAs); values: 0x73656c6c in 4
   call.setPreSignature.orderUid.orderDigest.partiallyFillable  [const false]
-    equalled const false in 2 of 2 (2 EOAs); values: false in 2
+    equalled const false in 4 of 4 (4 EOAs); values: false in 4
   call.setPreSignature.orderUid.orderDigest.sellTokenBalance  [const 0x6572633230]
-    equalled const 0x6572633230 in 2 of 2 (2 EOAs); values: 0x6572633230 in 2
+    equalled const 0x6572633230 in 4 of 4 (4 EOAs); values: 0x6572633230 in 4
   call.setPreSignature.orderUid.orderDigest.buyTokenBalance  [const 0x6572633230]
-    equalled const 0x6572633230 in 2 of 2 (2 EOAs); values: 0x6572633230 in 2
+    equalled const 0x6572633230 in 4 of 4 (4 EOAs); values: 0x6572633230 in 4
   call.setPreSignature.orderUid.owner  [the sender]
-    equalled the sender in 2 of 2 (2 EOAs); values: the sender in 2
+    equalled the sender in 4 of 4 (4 EOAs); values: the sender in 4
   call.setPreSignature.orderUid.validTo  [at most 43200 seconds after its block's time]
-    values: less the block's time, in seconds: 2 transactions, min 555, p50 555, p90 770, p99 770, max 770
+    values: less the block's time, in seconds: 4 transactions, min 715, p50 1726, p90 1759, p99 1759, max 1759
   call.setPreSignature.signed  [const true]
-    equalled const true in 2 of 2 (2 EOAs); values: true in 2
-examples that fit: 0xf68ae041b21c55bea906d59d5615576d9506750f6e7446243137795037616282, 0x91d7f0d7a3419faed5d90a3d93b649e679cdff8aaf59fe9b802c127d532c3546
+    equalled const true in 4 of 4 (4 EOAs); values: true in 4
+examples that fit: 0x2044dfb70bdff584cc4fb332051463f7ce1b9868a0a9ed07319d30355b7216de, 0xab7ccd9e6397e4829aa320ad2920976bdbcf2eed573d8682d5a7c78f11f7a0d8, 0x3cdc95cc7b91bc266c7bc811d405fab41fbb0f91b930b8a2f596fc264cf89023
 ```
 
 ## ERC-7730
