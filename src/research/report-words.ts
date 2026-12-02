@@ -117,6 +117,8 @@ const ZH = {
     allowance: '授權合約',
     singleton: 'Safe 合約本體',
     pool: '流動性池',
+    'pool-manager': '池子管理合約',
+    hook: 'Hook 合約',
   } satisfies Record<RegistryEntry['kind'], string>,
   part: { asset: '資產', factory: '工廠', adapter: '轉接合約', lending: '借貸合約', loanToken: '借出代幣', collateralToken: '抵押代幣', oracle: 'oracle', irm: '利率模型', lltv: 'LLTV' },
   field: {
@@ -828,6 +830,8 @@ const EN: Words = {
     allowance: 'allowance contract',
     singleton: 'Safe singleton',
     pool: 'pool',
+    'pool-manager': 'pool manager',
+    hook: 'hook',
   },
   part: { asset: 'asset', factory: 'factory', adapter: 'adapter', lending: 'lending contract', loanToken: 'loan token', collateralToken: 'collateral token', oracle: 'oracle', irm: 'interest rate model', lltv: 'LLTV' },
   field: {
