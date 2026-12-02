@@ -263,7 +263,8 @@ anchor: Submit(bytes4,bytes,uint256) logged by sentora-rlusd-main-v2-e6bf 0x6dC5
 whole year, newest first: blocks 23876240 to 26504239 (2025-11-25 to 2026-11-27, 366.6 days), in 2 pages of up to 1000, so the search covers the year with no gap
   blocks 23876240 to 26504239: 74 found, 74 studied
 anchor parties, the address a transaction sent execTransaction to: 1, read at block 26504239: 1 proven Safe
-chosen to study: all 55 transactions with a proven Safe party, and all 19 others, taken evenly in block order
+party read from every one of the transactions, taken evenly: no anchor log names a proven Safe
+chosen to study: all 55 transactions with a proven Safe party, the 50 making the template's calls first, and all 19 others, taken evenly in block order
 sources: etherscan found 74; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
 senders, of 74 transactions studied:
   proven Safe: 55, from 1 Safe
