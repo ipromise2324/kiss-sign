@@ -545,8 +545,8 @@ test("a paged year's search line says how many transactions with a proven Safe p
   };
   const found = first.run.found.total;
   const readFrom: Readonly<Record<Language, readonly [some: string, every: string]>> = {
-    en: [`, ${found - 1} of them read for a Safe party`, ', every one read for a Safe party'],
-    'zh-TW': [`，其中 ${found - 1} 筆讀取了參與方是否為 Safe`, '，每一筆都讀取了參與方是否為 Safe'],
+    en: [`, ${found - 1} of the ${found} read for a Safe party`, ', every one read for a Safe party'],
+    'zh-TW': [`，找到的 ${found} 筆中 ${found - 1} 筆讀取了參與方是否為 Safe`, '，每一筆都讀取了參與方是否為 Safe'],
   };
   const fromTx = { ...checked, noun: 'the address a transaction sent execTransaction to' };
   for (const language of LANGUAGES) {
