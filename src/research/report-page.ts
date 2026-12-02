@@ -1826,7 +1826,7 @@ const txLink = (hash: Hex): Span => ({ href: parseHttpsUrl(`https://etherscan.io
 function safeParties(search: PastTxs['search']): SafeParties | undefined {
   const chosen = search.kind === 'newest-first' ? search.safesFirst : search.year?.kind === 'covered' ? search.year.safesFirst : undefined;
   if (chosen?.check.kind !== 'checked') return undefined;
-  return { found: chosen.selection.safes, studied: chosen.selection.safesChosen };
+  return { found: chosen.selection.safes, studied: chosen.selection.safesChosen, ...(chosen.check.txs === undefined ? {} : { read: chosen.check.txs.read }) };
 }
 
 /** The range a newest-first search read, as the report states it; nothing for a legacy windows search. */

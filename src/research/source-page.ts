@@ -459,7 +459,7 @@ export function httpsGet(githubToken?: GithubToken, send: RequestFn = request): 
           path: target.pathname + target.search,
           headers: {
             'user-agent': 'kiss-sign',
-            accept: target.hostname === 'api.github.com' ? 'application/vnd.github+json' : 'text/html, application/json, text/plain',
+            accept: target.hostname === 'api.github.com' ? 'application/vnd.github+json' : 'text/html, application/json, */*;q=0.1',
             ...authorization,
           },
           servername: target.hostname,
