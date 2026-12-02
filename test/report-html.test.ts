@@ -528,7 +528,7 @@ test('the report list verify reads at the trusted commit holds no report under v
   assert.deepEqual(at('instances'), ['v']);
 });
 
-test("a paged year's search line says how many transactions with a proven Safe party were studied, and an older recording's says nothing more", async () => {
+test("a paged year's search line says how many transactions with a proven Safe party were studied, and from how many a party read from the transaction was read, and an older recording's says nothing more", async () => {
   const id = bilingual((dir) => (pages.get(dir)?.inputs.pastTxs.length ?? 0) > 0);
   const { inputs, title, html } = pages.get(id) ?? assert.fail(id);
   const [first, ...rest] = inputs.pastTxs as [PastTxsSection, ...PastTxsSection[]];
@@ -543,12 +543,21 @@ test("a paged year's search line says how many transactions with a proven Safe p
     en: [', all 17 with a proven Safe party', ', 9 of 20 with a proven Safe party', ', none with a proven Safe party'],
     'zh-TW': ['，含證實為 Safe 的參與方的 17 筆全數研究', '，含證實為 Safe 的參與方的 20 筆中研究 9 筆', '，沒有證實為 Safe 的參與方'],
   };
+  const found = first.run.found.total;
+  const readFrom: Readonly<Record<Language, readonly [some: string, every: string]>> = {
+    en: [`, ${found - 1} of them read for a Safe party`, ', every one read for a Safe party'],
+    'zh-TW': [`，其中 ${found - 1} 筆讀取了參與方是否為 Safe`, '，每一筆都讀取了參與方是否為 Safe'],
+  };
+  const fromTx = { ...checked, noun: 'the address a transaction sent execTransaction to' };
   for (const language of LANGUAGES) {
     const committed = /<h3>((?:Search of|搜尋)[^<]*)<\/h3>/.exec(html.get(language) ?? assert.fail(language))?.[1] ?? assert.fail(`${language}: a committed search line`);
     const [all, some, none] = expected[language];
     assert.equal(searchLine(language, covered({ check: checked, selection: { safes: 17, safesChosen: 17, rest: 40, restChosen: 3 } })), `${committed}${all}`);
     assert.equal(searchLine(language, covered({ check: checked, selection: { safes: 20, safesChosen: 9, rest: 40, restChosen: 3 } })), `${committed}${some}`);
     assert.equal(searchLine(language, covered({ check: { ...checked, safes: 0 }, selection: { safes: 0, safesChosen: 0, rest: 40, restChosen: 12 } })), `${committed}${none}`);
+    const [someRead, everyRead] = readFrom[language];
+    assert.equal(searchLine(language, covered({ check: { ...fromTx, txs: { read: found - 1, named: 2 } }, selection: { safes: 17, safesChosen: 17, rest: 40, restChosen: 3, templateCalls: 1 } })), `${committed}${someRead}${all}`);
+    assert.equal(searchLine(language, covered({ check: { ...fromTx, safes: 0, txs: { read: found, named: 0 } }, selection: { safes: 0, safesChosen: 0, rest: 40, restChosen: 12, templateCalls: 0 } })), `${committed}${everyRead}${none}`);
     assert.equal(searchLine(language, covered({ check: { kind: 'not-checked', why: '--from and --to fix both sides of the transfer' }, selection: { safes: 0, safesChosen: 0, rest: 40, restChosen: 12 } })), committed, 'no party checked adds nothing');
     assert.equal(searchLine(language, covered(undefined)), committed, 'a year asked in one page adds nothing');
     assert.equal(searchLine(language, undefined), committed, 'a recording of the windows adds nothing');
