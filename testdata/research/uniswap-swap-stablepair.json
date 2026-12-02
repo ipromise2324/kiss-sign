@@ -8,7 +8,7 @@
    "position": 1,
    "bytes32": "0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634"
   },
-  "txParty": true,
+  "txParty": "named-first",
   "head": "26540249",
   "maxPages": 50,
   "maxTxs": 240
@@ -16,8 +16,8 @@
  "head": "26540249",
  "studiedWith": {
   "template": "0x667ad95397286de499ee8e7393413fe80261449315709b36060b376762ae01d3",
-  "registry": "0x619eb98ccd01ca7d491484f1dbe728c281bb7b93d8c1d21663eba177b366a2a5",
-  "study": "0xef67d0dae43f68c4e86abd104e2885af9e1afd4dd20f23905859685ef0259cb5"
+  "registry": "0xc3ca4529ea3e7add5c9fe8b7f85c4b8dcce0af3e66caca97e0cac6fd08d9a0f8",
+  "study": "0x07e60d7c5309dc6b6ff8a96345a0d3903f4669ed2e2548f64192a82f3ec9dad8"
  },
  "search": {
   "coverage": {
@@ -39,13 +39,18 @@
     "block": "26540185",
     "parties": 12,
     "safes": 12,
-    "unreadable": 0
+    "unreadable": 0,
+    "txs": {
+     "read": 5000,
+     "named": 0
+    }
    },
    "selection": {
     "safes": 14,
     "safesChosen": 14,
     "rest": 18729,
-    "restChosen": 226
+    "restChosen": 226,
+    "templateCalls": 0
    }
   },
   "found": {

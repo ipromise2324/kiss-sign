@@ -5010,19 +5010,19 @@
         }
       ]
     },
-    "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments": {
+    "https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments": {
       "kind": "served",
       "blocks": [
         {
-          "text": "| :------------------------------ | :---------------------------------------------------------------------------------------------------------------------- |",
+          "text": "Contract Address",
           "heading": "Ethereum: 1"
         },
         {
-          "text": "| StablePairHook (hook) | [`0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0`](https://etherscan.io/address/0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0) |",
+          "text": "StablePairHook (hook) 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
           "heading": "Ethereum: 1"
         },
         {
-          "text": "| StablePairHook (implementation) | [`0x5f216d21b1C81346938EDDc1Df7e0111A0F64000`](https://etherscan.io/address/0x5f216d21b1C81346938EDDc1Df7e0111A0F64000) |",
+          "text": "StablePairHook (implementation) 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000",
           "heading": "Ethereum: 1"
         }
       ]
@@ -5350,20 +5350,20 @@
       "kind": "served",
       "blocks": []
     },
-    "https://developers.uniswap.org/llms.mdx/docs/protocols/permit2/concepts/allowance-transfer": {
+    "https://developers.uniswap.org/docs/protocols/permit2/concepts/allowance-transfer": {
       "kind": "served",
       "blocks": [
         {
-          "text": "| `approve` | Set token permissions onchain without signature validation. |",
-          "heading": "Core Entry Points"
+          "text": "approve",
+          "heading": "Permit and Approval Functions"
         }
       ]
     },
-    "https://developers.uniswap.org/llms.mdx/docs/protocols/universal-router/concepts/commands": {
+    "https://developers.uniswap.org/docs/protocols/universal-router/concepts/commands": {
       "kind": "served",
       "blocks": [
         {
-          "text": "Most integrations run through one of these `execute` overloads:",
+          "text": "execute(bytes calldata commands, bytes[] calldata inputs, uint256 deadline)",
           "heading": "Execution Entry Points"
         }
       ]
@@ -5494,8 +5494,8 @@
   "erc7730": {
     "commit": "3bebbd05cbc2d2d2bf9c41a8edbf5e5cc88e4eb4",
     "block": {
-      "number": "26540501",
-      "hash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+      "number": "26541576",
+      "hash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
     },
     "files": {
       "registry/safe/calldata-Safe-1.3.0.json": "{\n  \"$schema\": \"../../specs/erc7730-v2.schema.json\",\n  \"includes\": \"common-Safe.json\",\n  \"context\": {\n    \"$id\": \"Safe\",\n    \"contract\": {\n      \"deployments\": [\n        { \"chainId\": 1, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 10, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 56, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 137, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 8453, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 42161, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 11155111, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" },\n        { \"chainId\": 1, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 10, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 56, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 137, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 8453, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 42161, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 11155111, \"address\": \"0x69f4D1788e39c87893C980c06EdF4b7f686e2938\" },\n        { \"chainId\": 7777777, \"address\": \"0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552\" }\n      ]\n    }\n  },\n  \"metadata\": { \"contractName\": \"Safe\" }\n}\n",
@@ -7238,7 +7238,7 @@
       "params": [
         "0x000000000004444c5dc75cb358380d2e3de08a90",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7256,7 +7256,7 @@
         "0x000000000004444c5dc75cb358380d2e3de08a90",
         "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7270,7 +7270,7 @@
         "0x000000000004444c5dc75cb358380d2e3de08a90",
         "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7283,7 +7283,7 @@
       "params": [
         "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7301,7 +7301,7 @@
         "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
         "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7315,7 +7315,7 @@
         "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
         "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7328,7 +7328,7 @@
       "params": [
         "0x5f216d21b1c81346938eddc1df7e0111a0f64000",
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7348,7 +7348,7 @@
           "data": "0x1698ee82000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec70000000000000000000000000000000000000000000000000000000000000064"
         },
         {
-          "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+          "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
         }
       ],
       "answers": {
@@ -7358,17 +7358,17 @@
     }
   ],
   "today": {
-    "number": "26540501",
-    "hash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+    "number": "26541576",
+    "hash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
   },
   "instances": {
-    "number": "26540501",
-    "hash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+    "number": "26541576",
+    "hash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
   },
   "facts": {
     "block": {
-      "number": "26540501",
-      "hash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+      "number": "26541576",
+      "hash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
     },
     "defillama": [
       {
@@ -7376,9 +7376,9 @@
         "id": "5690",
         "parentProtocol": "parent#uniswap",
         "listedAt": 1738172667,
-        "tvl": 1024131352.0048468,
+        "tvl": 988582036.8505903,
         "chainTvls": {
-          "Ethereum": 650087666.9263685
+          "Ethereum": 610645089.9091121
         }
       }
     ],
@@ -7392,7 +7392,7 @@
             "data": "0x313ce567"
           },
           {
-            "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+            "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
           }
         ],
         "answers": {
@@ -7408,7 +7408,7 @@
             "data": "0x313ce567"
           },
           {
-            "blockHash": "0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6"
+            "blockHash": "0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6"
           }
         ],
         "answers": {

@@ -2464,7 +2464,7 @@
   },
   "uniswap-v4-pool-manager": {
     "address": "0x000000000004444c5dc75cB358380D2e3dE08A90",
-    "kind": "pool",
+    "kind": "pool-manager",
     "source": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
     "sourceLabel": "Pool Manager",
     "sourceHeading": "Pool Manager",
@@ -2483,13 +2483,13 @@
   },
   "stable-pair-hook": {
     "address": "0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
-    "kind": "adapter",
+    "kind": "hook",
     "source": "https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md",
     "sourceLabel": "Ethereum",
     "sourceHeading": "StablePairHook",
     "moreSources": [
       {
-        "url": "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
+        "url": "https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
         "label": "hook",
         "heading": "Ethereum: 1"
       }

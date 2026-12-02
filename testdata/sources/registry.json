@@ -9212,23 +9212,6 @@
         }
       ]
     },
-    "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "| :------------------------------ | :---------------------------------------------------------------------------------------------------------------------- |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| StablePairHook (hook) | [`0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0`](https://etherscan.io/address/0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| StablePairHook (implementation) | [`0x5f216d21b1C81346938EDDc1Df7e0111A0F64000`](https://etherscan.io/address/0x5f216d21b1C81346938EDDc1Df7e0111A0F64000) |",
-          "heading": "Ethereum: 1"
-        }
-      ]
-    },
     "https://developers.merkl.xyz/resources/chains-and-contracts": {
       "kind": "served",
       "blocks": [
@@ -14547,6 +14530,23 @@
         {
           "text": "| Arbitrum | 0x630e9CaC0ffF557Bd3A01DAa111ed253c771Bcc0 | 0x424e2f8D89eeaB51AF10669D149Fbd4BEB090000 | ecb8c96 | 2026-10-05 |",
           "heading": "StablePairHook"
+        }
+      ]
+    },
+    "https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments": {
+      "kind": "served",
+      "blocks": [
+        {
+          "text": "Contract Address",
+          "heading": "Ethereum: 1"
+        },
+        {
+          "text": "StablePairHook (hook) 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
+          "heading": "Ethereum: 1"
+        },
+        {
+          "text": "StablePairHook (implementation) 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000",
+          "heading": "Ethereum: 1"
         }
       ]
     }

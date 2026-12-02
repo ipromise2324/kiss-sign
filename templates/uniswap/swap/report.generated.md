@@ -120,8 +120,8 @@ Each page comes from `docs.json`, whose contract must be the one the template ca
 | Function | Contract | Page | Site | GitHub commit | Function on page |
 | --- | --- | --- | --- | --- | --- |
 | `approve(address,uint256)` | `usdt` | ERC-20 standard page <https://github.com/ethereum/ERCs/blob/ae65e89408f387ffb47d220879925c4ab384dfc2/ERCS/erc-20.md> | PASS | PASS | PASS |
-| `approve(address,address,uint160,uint48)` | `permit2` | <https://developers.uniswap.org/llms.mdx/docs/protocols/permit2/concepts/allowance-transfer> | PASS | n/a | PASS |
-| `execute(bytes,bytes[],uint256)` | `universal-router-2-1-2` | <https://developers.uniswap.org/llms.mdx/docs/protocols/universal-router/concepts/commands> | PASS | n/a | PASS |
+| `approve(address,address,uint160,uint48)` | `permit2` | <https://developers.uniswap.org/docs/protocols/permit2/concepts/allowance-transfer> | PASS | n/a | PASS |
+| `execute(bytes,bytes[],uint256)` | `universal-router-2-1-2` | <https://developers.uniswap.org/docs/protocols/universal-router/concepts/commands> | PASS | n/a | PASS |
 
 `approve(address,uint256)` on `usdt`: the ERC-20 standard defines this function, as `function approve(address _spender, uint256 _value)`; this does not show that the contract follows the standard.
 
@@ -140,8 +140,8 @@ Newest version: for a source pinned to a GitHub commit on the default branch, wh
 | `uniswap-v3-factory` | `0x1F98431c8aD98523631AE4a59f267346ea31F984` | factory | <https://github.com/Uniswap/contracts/blob/064a8db9b34117c3abb9d7ca90ff51f91430e83d/deployments/1.md> | PASS | n/a | PASS | PASS | PASS |
 | `uniswap-v3-usdc-usdt-100` | `0x3416cF6C708Da44DB2624D63ea0AAef7113527C6` | pool | <https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Factory.sol> | PASS | n/a | PASS | NOT LISTED | FINDING |
 | `permit2` | `0x000000000022D473030F116dDEE9F6B43aC78BA3` | allowance | <https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md> | PASS | n/a | PASS | PASS | PASS |
-| `uniswap-v4-pool-manager` | `0x000000000004444c5dc75cB358380D2e3dE08A90` | pool | <https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md> | PASS | n/a | PASS | PASS | PASS |
-| `stable-pair-hook` | `0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0` | adapter | <https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md> | PASS | n/a | PASS | PASS | PASS |
+| `uniswap-v4-pool-manager` | `0x000000000004444c5dc75cB358380D2e3dE08A90` | pool-manager | <https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md> | PASS | n/a | PASS | PASS | PASS |
+| `stable-pair-hook` | `0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0` | hook | <https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md> | PASS | n/a | PASS | PASS | PASS |
 | `universal-router-2-1-2` | `0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85` | router | <https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md> | PASS | n/a | PASS | PASS | PASS |
 
 Entries the operation only reads:
@@ -158,7 +158,7 @@ Each entry's `moreSources`: more official pages that list its address, each chec
 | `uniswap-v3-factory` | <https://developers.uniswap.org/deployments> | PASS | n/a | n/a | PASS |
 | `permit2` | <https://developers.uniswap.org/deployments> | PASS | n/a | n/a | PASS |
 | `uniswap-v4-pool-manager` | <https://developers.uniswap.org/deployments> | PASS | n/a | n/a | PASS |
-| `stable-pair-hook` | <https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments> | PASS | n/a | n/a | PASS |
+| `stable-pair-hook` | <https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments> | PASS | n/a | n/a | PASS |
 | `universal-router-2-1-2` | <https://developers.uniswap.org/deployments> | PASS | n/a | n/a | PASS |
 | `universal-router-2-1-2` | <https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts> | PASS | PASS | PASS | PASS |
 
@@ -185,7 +185,7 @@ Each entry that names a registry `factory`, other than an instance whose stored 
 
 | Entry | Asked | Answer | Block |
 | --- | --- | --- | --- |
-| `uniswap-v3-usdc-usdt-100` | `uniswap-v3-factory` `getPool(usdc,usdt,100)` | 0x3416cF6C708Da44DB2624D63ea0AAef7113527C6 | 26540501 |
+| `uniswap-v3-usdc-usdt-100` | `uniswap-v3-factory` `getPool(usdc,usdt,100)` | 0x3416cF6C708Da44DB2624D63ea0AAef7113527C6 | 26541576 |
 
 ## Code pins
 
@@ -213,8 +213,8 @@ No ABI proof compares these entries' code with the chain: no call or answer is d
 
 | Entry | Today | Block |
 | --- | --- | --- |
-| `uniswap-v4-pool-manager` | PASS | 26540501 |
-| `stable-pair-hook` | PASS | 26540501 |
+| `uniswap-v4-pool-manager` | PASS | 26541576 |
+| `stable-pair-hook` | PASS | 26541576 |
 
 ## ABI proofs
 
@@ -235,11 +235,11 @@ No ABI proof compares these entries' code with the chain: no call or answer is d
 
 ## Protocol facts
 
-What DefiLlama and the chain say about the protocols this template's calls go to, other than a token's issuer, and the size of what each card field can name. They decide nothing, and `verify` never reads them. TVL is DefiLlama's estimate. DefiLlama's hacks list holds only what someone reported, and a hack counts here only when DefiLlama files it under the protocol's DefiLlama id or its parent's. Each view and `decimals()` is read through both providers at block 26540501 `0xd11fb4b73b0f57a803bc2372f5b5546bd4d8e917b15769da123f7e1f07b1cdd6`; a read they do not agree on prints as not read.
+What DefiLlama and the chain say about the protocols this template's calls go to, other than a token's issuer, and the size of what each card field can name. They decide nothing, and `verify` never reads them. TVL is DefiLlama's estimate. DefiLlama's hacks list holds only what someone reported, and a hack counts here only when DefiLlama files it under the protocol's DefiLlama id or its parent's. Each view and `decimals()` is read through both providers at block 26541576 `0x418e514036afdcb6bf609c98c9a024757df55e577573e3165a17d57e0a0b51a6`; a read they do not agree on prints as not read.
 
 | Protocol | DefiLlama id | Parent | Listed from | TVL (USD, DefiLlama) | Ethereum TVL (USD, DefiLlama) |
 | --- | --- | --- | --- | --- | --- |
-| `uniswap-v4` | `5690` | `parent#uniswap` | 2025-01-29 | 1024131352 | 650087667 |
+| `uniswap-v4` | `5690` | `parent#uniswap` | 2025-01-29 | 988582037 | 610645090 |
 
 | Protocol | Hack date | Amount (USD) |
 | --- | --- | --- |
@@ -250,6 +250,7 @@ What DefiLlama and the chain say about the protocols this template's calls go to
 | `permit2` | `0x000000000022D473030F116dDEE9F6B43aC78BA3` | `uniswap-v4` | not a proxy |
 | `universal-router-2-1-2` | `0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85` | `uniswap-v4` | not a proxy |
 | `uniswap-v4-pool-manager` | `0x000000000004444c5dc75cB358380D2e3dE08A90` | `uniswap-v4` | not a proxy |
+| `stable-pair-hook` | `0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0` | `uniswap-v4` | proxy |
 
 ### Token decimals
 
@@ -269,79 +270,120 @@ past transactions for uniswap/swap
 anchor: Approval(address,address,address,uint160,uint48) logged by permit2 0x000000000022D473030F116dDEE9F6B43aC78BA3
 newest first: blocks 26467449 to 26540263 (2026-11-22 to 2026-12-02, 10.1 days), every transaction in them; the search stopped at its cap of 50 pages of up to 1000, so blocks 23912264 to 26467448 of the last year are not searched
   blocks 26467449 to 26540263: 19390 found, 240 studied
-anchor parties, the address a transaction sent execTransaction to: 10, read at block 26540263: 10 proven Safes
-chosen to study: all 10 transactions with a proven Safe party, and 230 of the other 19380, taken evenly in block order
+anchor parties, the address a transaction sent execTransaction to: 27, read at block 26540263: 27 proven Safes
+party read from 5000 of 19390 of the transactions: first all 48 whose anchor log names a proven Safe, then the rest, taken evenly
+chosen to study: all 47 transactions with a proven Safe party, the 35 making the template's calls first, and 193 of the other 19343, taken evenly in block order
 sources: etherscan found 19390; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
 senders, of 240 transactions studied:
-  proven Safe: 10, from 10 Safes
+  proven Safe: 47, from 27 Safes
   contract, not a proven Safe: 0, from 0 contracts
-  EOA calling a function of the template directly: 1, from 1 EOA
-  neither: 229
-    229 calls no function the template calls (called 0x5f575529 in 122, 0xe9ae5c53 in 65, 0x99e1d016 in 25, 0x765e827f in 7, …)
+  EOA calling a function of the template directly: 9, from 9 EOAs
+  neither: 184
+    184 calls no function the template calls (called 0x5f575529 in 85, 0xe9ae5c53 in 50, 0x99e1d016 in 28, 0xda64f0f7 in 6, …)
+call traces, from drpc, of the transactions exactly the template: 2 transactions, 2 checked against the receipt both providers agree on
 by proven Safes, the whole template in one transaction:
-fit the template's shape: 0 transactions from 0 Safes; misfits: 10 from 10 Safes
+fit the template's shape: 1 transaction from 1 Safe; misfits: 46 from 27 Safes
+fields, over the 1 fitting transaction:
+  multiSend[0].to  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[0].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[0].approve._spender  [contract permit2]
+    equalled contract permit2 in 1 of 1 (1 Safe); values: permit2 in 1
+  multiSend[0].approve._value  [const 115792089237316195423570985008687907853269984665640564039457584007913129639935]
+    equalled const 115792089237316195423570985008687907853269984665640564039457584007913129639935 in 1 of 1 (1 Safe); values: 115792089237316195…(38 bytes) in 1
+  multiSend[1].to  [contract permit2]
+    equalled contract permit2 in 1 of 1 (1 Safe); values: permit2 in 1
+  multiSend[1].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[1].approve.token  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[1].approve.spender  [contract universal-router-2-1-2]
+    equalled contract universal-router-2-1-2 in 1 of 1 (1 Safe); values: universal-router-2-1-2 in 1
+  multiSend[1].approve.amount  [const 1461501637330902918203684832716283019655932542975]
+    equalled const 1461501637330902918203684832716283019655932542975 in 1 of 1 (1 Safe); values: 146150163733090291…(23.5 bytes) in 1
+  multiSend[1].approve.expiration  [at most 2592000 seconds after its block's time]
+    values: less the block's time, in seconds: 1 transaction, min 2591913, p50 2591913, p90 2591913, p99 2591913, max 2591913
+  multiSend[2].to  [contract universal-router-2-1-2]
+    equalled contract universal-router-2-1-2 in 1 of 1 (1 Safe); values: universal-router-2-1-2 in 1
+  multiSend[2].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.commands  [const 0x1004]
+    equalled const 0x1004 in 1 of 1 (1 Safe); values: 0x1004 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.actions  [const 0x0b060e]
+    equalled const 0x0b060e in 1 of 1 (1 Safe); values: 0x0b060e in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.currency  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.amount  [card sell-amount]
+    same as the other leaves bound to card sell-amount in 1 of 1; values: 7435759258 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.payerIsUser  [const true]
+    equalled const true in 1 of 1 (1 Safe); values: true in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency0  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.fee  [const 8388608]
+    equalled const 8388608 in 1 of 1 (1 Safe); values: 8388608 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.tickSpacing  [const 1]
+    equalled const 1 in 1 of 1 (1 Safe); values: 1 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.hooks  [contract stable-pair-hook]
+    equalled contract stable-pair-hook in 1 of 1 (1 Safe); values: stable-pair-hook in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.zeroForOne  [const false]
+    equalled const false in 1 of 1 (1 Safe); values: false in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountIn  [card sell-amount]
+    same as the other leaves bound to card sell-amount in 1 of 1; values: 7435759258 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountOutMinimum  [at least card min-buy]
+    values: 7392520467 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.minHopPriceX36  [free]
+    values: 1 transaction, min 0, p50 0, p90 0, p99 0, max 0
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.hookData  [const 0x]
+    equalled const 0x in 1 of 1 (1 Safe); values: 0x in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.currency  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.recipient  [the Safe]
+    equalled the Safe in 1 of 1 (1 Safe); values: the Safe in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.amount  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.inputs[1].SWEEP.token  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[1].SWEEP.recipient  [the Safe]
+    equalled the Safe in 1 of 1 (1 Safe); values: the Safe in 1
+  multiSend[2].execute.inputs[1].SWEEP.amountMin  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.deadline  [at most 1800 seconds after its block's time]
+    values: less the block's time, in seconds: 1 transaction, min 1716, p50 1716, p90 1716, p99 1716, max 1716
 misfits, by reason:
-  2 from 2 Safes: calls permit2.approve, universal-router-2-1-2.execute
-    e.g. 0x1ba17b32dd0b1c5659b7054dc55a199b91fcd1e13e67e11f5719f8a63b3fba01, 0x6c219354d9fd02da6489e979e493bfdec0b9bbbbdc799de827a680b758c8c558
-  2 from 2 Safes: multiSend[2].execute.inputs: expected 2 items, got 3 items
-    e.g. 0xb389e206b46218f71a001e362b06c04c9b24c1cb3427eb4cb6d5984a7316d0f0, 0x371a402eb852d4eea393180950c2372960f44f590c5914e33b6ae657e2091482
-  1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 1 items
-    e.g. 0x40c5a0718978da6bb0682722230e13e601d4a9d1143a3c9db59530385ca12487
+  9 from 9 Safes: calls permit2.approve, universal-router-2-1-2.execute
+    e.g. 0x5cf99adb8eaf0acfbf8646d4d5a4d3b0601951ee84c0834ea77b3910a774502a, 0x31396b7060176dfb0caf4b3a50d7a952de772b1ebb99f1472a75f1c2d290622f, 0x1ba17b32dd0b1c5659b7054dc55a199b91fcd1e13e67e11f5719f8a63b3fba01
+  9 from 6 Safes: multiSend[0].to: expected usdt, got usdc
+    e.g. 0x1f8328d5c9bb9c14e10430bc83eea95c8734aeb1176119171ed7226156f36b24, 0x48434c3480af28770e51b0d3b4f09ec09688e0202c3e7bc6afbb35e48a5dec53, 0x6e29c33728e7cba1c1bc8a22952dc28fb4f2f6504c3cf2d6092130e12a12b6d2
+  8 from 7 Safes: multiSend[2].execute.inputs: expected 2 items, got 1 items
+    e.g. 0x9e6929eac015fe90f960198d762e6eb4aca4a712a774c278dafb1657cd897eab, 0x40c5a0718978da6bb0682722230e13e601d4a9d1143a3c9db59530385ca12487, 0x0a244c5a158ec4089ef2c2b6759aab6564c9c98e7fe5e9bfcd2c94e09910c972
+  7 from 5 Safes: multiSend[2].execute.inputs: expected 2 items, got 3 items
+    e.g. 0x560c814809c298b53d4bcb9d92cf44a50d4e0d44715c28ece2823bb148afbd4a, 0x2048b7ebf90c244cd66002aca2fade75a50a23922e67388fadf256b2f911828c, 0xab5545e724e06a49b5eb2567a2fc252c3c03a782e3ae56a94654d47b70197d76
+  2 from 2 Safes: calls permit2.approve
+    e.g. 0x6de5443109b242efd51a74aa883291010b9b33fa7263ad678d9744eb77f2a5e8, 0x007ebcf34d303ee536115e63197fefea79b270ec78fc74808c6e021711ccf4aa
+  2 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 11 items
+    e.g. 0x3fb92b0bff32bf93a4bb9079f7def36f99138dcf79b5fb00b3b8d2078b3422c1, 0xed62724fdb6b315eed4405ee4e753c8729b0c7752ccd60b993fb5301c82b99a8
+  2 from 2 Safes: multiSend[2].execute.inputs: expected 2 items, got 5 items
+    e.g. 0x939c4a5c7336d185bcdf5416a69307840c843965e21a95341cf0a6e6bd66e26e, 0xd8038a3d819c81922891f71de28a08eca288e8e6f091dff673dc22300aabb250
   1 from 1 Safe: multiSend[0].to: expected usdt, got 0x58D97B57BB95320F9a05dC918Aef65434969c2B2
     e.g. 0x335f4ad12cd5f58413ab8b993f6c6955700f61bd5a6fc98a2e0c73d388388846
-  1 from 1 Safe: multiSend[0].to: expected usdt, got usdc
-    e.g. 0x7b28fc54a30e6bfa1fa23400a5fc2d29b512ed75d657c58ae602b36f7e0582f6
+  1 from 1 Safe: calls gpv2-settlement.0x15337bc0, gpv2-settlement.0x15337bc0, usdc.approve, permit2.approve, universal-router-2-1-2.execute, usdc.approve, gpv2-settlement.0xec6cb13f
+    e.g. 0xe758620a6658c463b9ad99e096b29e246ba48e323cbec78db249737f86f801ed
+  1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 4 items
+    e.g. 0x008832c53ed1fcd55b2e222004d5c3914754ad8b8fdf352f80db6fe9feacd28f
+  1 from 1 Safe: multiSend[2].execute.inputs[0].encoding: expected canonical V4_SWAP(bytes,bytes[]), got differs at byte 846
+    e.g. 0xe75755266b9482e961827402f80a2e74c0fcd30550c23a5e2cddf60fad6a6645
   1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 9 items
     e.g. 0x456a3c8d4169cc2e99567b3b4cf204eaa7fd3c41834747e967ea54e278882c10
   1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 6 items
     e.g. 0x31d06aafbe36e7d3baf41d708c35ae89961eff6a4c57b50ade07aeeec209c04f
   1 from 1 Safe: multiSend[2].execute.inputs[0].encoding: expected canonical V4_SWAP(bytes,bytes[]), got differs at byte 827
     e.g. 0xacda9dcba029e671d5210ed2fbe8fb8998744313f32f1b6dcbdf5ce92308180e
+examples that fit: 0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9
 by EOAs, call 2 of 3 (approve) as its own transaction:
-fit the call's shape: 0 transactions from 0 EOAs; misfits: 1 from 1 EOA
-misfits, by reason:
-  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 0
-    e.g. 0x1f87e991e94414496a6349d601ccae1ae5432fd03e55c7cdfc99d0a027458084
-```
-
-### `testdata/research/uniswap-swap-permit2-usdt.json`
-
-Recorded with `pnpm past-txs uniswap/swap --token 0x000000000022d473030f116ddee9f6b43ac78ba3 --anchor event --event 'Approval(address indexed,address indexed,address indexed,uint160,uint48)' --event-arg 2=0xdac17f958d2ee523a2206206994597c13d831ec7 --max-txs 240 --same-windows-as uniswap-swap-permit2-usdt --record uniswap-swap-permit2-usdt`, and studied again here with the template as it is now.
-
-```text
-past transactions for uniswap/swap
-anchor: Approval(address,address,address,uint160,uint48) logged by permit2 0x000000000022D473030F116dDEE9F6B43aC78BA3
-newest first: blocks 26271617 to 26540304 (2026-10-25 to 2026-12-02, 37.4 days), every transaction in them; the search stopped at its cap of 50 pages of up to 1000, so blocks 23912305 to 26271616 of the last year are not searched
-  blocks 26271617 to 26540304: 27847 found, 240 studied
-anchor parties, the address a transaction sent execTransaction to: 17, read at block 26540304: 17 proven Safes
-chosen to study: all 123 transactions with a proven Safe party, and 117 of the other 27724, taken evenly in block order
-sources: etherscan found 27847; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
-senders, of 240 transactions studied:
-  proven Safe: 125, from 17 Safes
-  contract, not a proven Safe: 0, from 0 contracts
-  EOA calling a function of the template directly: 7, from 7 EOAs
-  neither: 108
-    108 calls no function the template calls (called 0x5f575529 in 62, 0xe9ae5c53 in 14, 0x765e827f in 6, 0x13d79a0b in 4, …)
-call traces, from drpc, of the transactions exactly the template: 1 transaction, 1 checked against the receipt both providers agree on
-by proven Safes, the whole template in one transaction:
-another operation, making none of the template's calls: 110 transactions from 2 Safes; not counted below
-  e.g. 0xaf865575d79e27f3e00719421c5eb977a8e503cd102b1952819e2516f20a13d8: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
-  e.g. 0x95acd3d36a4e989d29246cacb4535a52ecd56c271f0a7e611c416d6c6d13dd10: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
-  e.g. 0x83b5343c7cf0c53b275208996c4be98dcaf7fa8274980c2af4c97feff5fa600c: calls 0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699.0x3aada4d2, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x90893cbe, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x115c48d5, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
-fit the template's shape: 0 transactions from 0 Safes; misfits: 15 from 15 Safes
-misfits, by reason:
-  11 from 11 Safes: a delegatecall to a contract that is not an official MultiSend
-    e.g. 0x2bee7321a9999614cbd9f2b1659dc1a9e05363cda297b636a77fd347cbf7f88b, 0xe4e3d012a5c518d5ee436308873046ebee87f81f5db36c5d7172842049ff7aec, 0xa72af266dc192fa23bce86d2467cc456e90e176cee3edad99c1ea48e379a13a7
-  1 from 1 Safe: calls 0xcf5104D094e3864CfCBDa43B82e1cEFD26A016eB.approve, 0xcf5104D094e3864CfCBDa43B82e1cEFD26A016eB.approve, 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE.0x5fd9ae2e
-    e.g. 0xde4f997c59614c50dfdf5ccf1eff48e231823e6469213a1a2f3bfcd4ce6b530e
-  1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 1 items
-    e.g. 0x2717668381eea7e63298c4ca32207a9b01136984503f01fa053bf8c49221e4bb
-  1 from 1 Safe: calls permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8
-    e.g. 0x899e8804f680c4e2cc9aee1e53d7a8583fda13ab864962643e2e3dc564cf72e5
-  1 from 1 Safe: calls 0x062D327d4866401A98b63A67f7bdb1950D4c171C.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x062D327d4866401A98b63A67f7bdb1950D4c171C.approve, usdt.approve, permit2.approve, permit2.approve
-    e.g. 0x958db22edbf56045c24546220e07d75b9742b8f23ca3b6799c9d10325d31bfc7
-by EOAs, call 2 of 3 (approve) as its own transaction:
-fit the call's shape: 1 transaction from 1 EOA; misfits: 6 from 6 EOAs
+fit the call's shape: 1 transaction from 1 EOA; misfits: 8 from 8 EOAs
 fields, over the 1 fitting transaction:
   call.to  [contract permit2]
     equalled contract permit2 in 1 of 1 (1 EOA); values: permit2 in 1
@@ -354,19 +396,142 @@ fields, over the 1 fitting transaction:
   call.approve.amount  [const 1461501637330902918203684832716283019655932542975]
     equalled const 1461501637330902918203684832716283019655932542975 in 1 of 1 (1 EOA); values: 146150163733090291…(23.5 bytes) in 1
   call.approve.expiration  [at most 2592000 seconds after its block's time]
-    values: less the block's time, in seconds: 1 transaction, min 2591984, p50 2591984, p90 2591984, p99 2591984, max 2591984
+    values: less the block's time, in seconds: 1 transaction, min 2591982, p50 2591982, p90 2591982, p99 2591982, max 2591982
 misfits, by reason:
-  2 from 2 EOAs: call.approve.spender: expected universal-router-2-1-2, got 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e
-    e.g. 0xd4a9ce178d122e13da7baa97b3e67bb21b5150e433327e5529a9d921475f1514, 0xa26a3c904a26aa783488a70fb8df769c1e9cc01c108a7a999da9a462cc69ec49
-  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 0
-    e.g. 0x44b291e82bb69083a2e4bf1d6554c7f02eb0fd006d121d73c592e842b97ee28e
-  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 1501000000
-    e.g. 0x2deebd5c0ea41cdb7478a8de847008e9f7afa47c7e66cc295f5b4f10d8230b95
-  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 159436360686
-    e.g. 0x0826457b239344db0de9e6fa94f6e7d4f75562b7fc80a64ed23e68cfe7e80555
-  1 from 1 EOA: call.approve.spender: expected universal-router-2-1-2, got 0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af
-    e.g. 0x8a084aef773ed299b0d45b337f747ac22a6565ac4174f14b64189bf810e526f3
-examples that fit: 0x6f2a8ee57c63cbf4ce86b038067515c957af61ff83ca41ce820174f80ac47f93
+  5 from 5 EOAs: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 0
+    e.g. 0x84ca7eea0b64e1cc5fed3c89703db083a665605fe638b23c8c51c6ca948758d2, 0x08c9b4363f80daa236ae89b92ed7f9eed2efa2d8c9502eebdf5b2de121ebcdb2, 0x1850adfbd2c09ee28791e244ed2b1933bb4522b3438e9d3fd789a022a30c67d9
+  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 3179015327240972021122959625348
+    e.g. 0x9826aa44448539c5528b4676520a7aea72433107ecb592b7b66faa739bd063ac
+  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 16039829723082003129731219445214
+    e.g. 0x8bad308230d53c69a1016c2a793660cc79607632f9fadec9355b954f35e4abde
+  1 from 1 EOA: call.approve.amount: expected 1461501637330902918203684832716283019655932542975, got 27202408878775302133019541617665
+    e.g. 0xb87c40a9f5217c7feb675bbb4709a8e73d25b02ee00ba27ff3484fddd79a3988
+examples that fit: 0xf6a420ca9c7c53d2b702ec2621332c249633e33512dbcc0228bca7257687d428
+```
+
+### `testdata/research/uniswap-swap-permit2-usdt.json`
+
+Recorded with `pnpm past-txs uniswap/swap --token 0x000000000022d473030f116ddee9f6b43ac78ba3 --anchor event --event 'Approval(address indexed,address indexed,address indexed,uint160,uint48)' --event-arg 2=0xdac17f958d2ee523a2206206994597c13d831ec7 --max-txs 240 --same-windows-as uniswap-swap-permit2-usdt --record uniswap-swap-permit2-usdt`, and studied again here with the template as it is now.
+
+```text
+past transactions for uniswap/swap
+anchor: Approval(address,address,address,uint160,uint48) logged by permit2 0x000000000022D473030F116dDEE9F6B43aC78BA3
+newest first: blocks 26271617 to 26540304 (2026-10-25 to 2026-12-02, 37.4 days), every transaction in them; the search stopped at its cap of 50 pages of up to 1000, so blocks 23912305 to 26271616 of the last year are not searched
+  blocks 26271617 to 26540304: 27847 found, 240 studied
+anchor parties, the address a transaction sent execTransaction to: 28, read at block 26540304: 28 proven Safes
+party read from 5000 of 27847 of the transactions: first all 37 whose anchor log names a proven Safe, then the rest, taken evenly
+chosen to study: all 156 transactions with a proven Safe party, the 10 making the template's calls first, and 84 of the other 27691, taken evenly in block order
+sources: etherscan found 27847; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
+senders, of 240 transactions studied:
+  proven Safe: 157, from 28 Safes
+  contract, not a proven Safe: 0, from 0 contracts
+  EOA calling a function of the template directly: 0, from 0 EOAs
+  neither: 83
+    83 calls no function the template calls (called 0x5f575529 in 41, 0xe9ae5c53 in 13, 0x13d79a0b in 6, 0x99e1d016 in 4, …)
+call traces, from drpc, of the transactions exactly the template: 1 transaction, 1 checked against the receipt both providers agree on
+by proven Safes, the whole template in one transaction:
+another operation, making none of the template's calls: 124 transactions from 4 Safes; not counted below
+  e.g. 0xd59ffd4dc5f0d02aee8248e20947f62627e0caca2d6c20ff180cd74792466412: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x48b90d95, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x536f6b7e, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xec7ba5d8, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x439e2e45
+  e.g. 0x247dd6a4776f9a400e8d2acd77b9c79056e306d0e1167fb4bb4e5ebc14b3c606: calls 0x7b57Ad1A0AA89583130aCfAD024241170D24C13C.0x244b0f6a
+  e.g. 0xaf865575d79e27f3e00719421c5eb977a8e503cd102b1952819e2516f20a13d8: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
+fit the template's shape: 1 transaction from 1 Safe; misfits: 32 from 23 Safes
+fields, over the 1 fitting transaction:
+  multiSend[0].to  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[0].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[0].approve._spender  [contract permit2]
+    equalled contract permit2 in 1 of 1 (1 Safe); values: permit2 in 1
+  multiSend[0].approve._value  [const 115792089237316195423570985008687907853269984665640564039457584007913129639935]
+    equalled const 115792089237316195423570985008687907853269984665640564039457584007913129639935 in 1 of 1 (1 Safe); values: 115792089237316195…(38 bytes) in 1
+  multiSend[1].to  [contract permit2]
+    equalled contract permit2 in 1 of 1 (1 Safe); values: permit2 in 1
+  multiSend[1].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[1].approve.token  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[1].approve.spender  [contract universal-router-2-1-2]
+    equalled contract universal-router-2-1-2 in 1 of 1 (1 Safe); values: universal-router-2-1-2 in 1
+  multiSend[1].approve.amount  [const 1461501637330902918203684832716283019655932542975]
+    equalled const 1461501637330902918203684832716283019655932542975 in 1 of 1 (1 Safe); values: 146150163733090291…(23.5 bytes) in 1
+  multiSend[1].approve.expiration  [at most 2592000 seconds after its block's time]
+    values: less the block's time, in seconds: 1 transaction, min 2591913, p50 2591913, p90 2591913, p99 2591913, max 2591913
+  multiSend[2].to  [contract universal-router-2-1-2]
+    equalled contract universal-router-2-1-2 in 1 of 1 (1 Safe); values: universal-router-2-1-2 in 1
+  multiSend[2].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.commands  [const 0x1004]
+    equalled const 0x1004 in 1 of 1 (1 Safe); values: 0x1004 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.actions  [const 0x0b060e]
+    equalled const 0x0b060e in 1 of 1 (1 Safe); values: 0x0b060e in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.currency  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.amount  [card sell-amount]
+    same as the other leaves bound to card sell-amount in 1 of 1; values: 7435759258 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.payerIsUser  [const true]
+    equalled const true in 1 of 1 (1 Safe); values: true in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency0  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.fee  [const 8388608]
+    equalled const 8388608 in 1 of 1 (1 Safe); values: 8388608 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.tickSpacing  [const 1]
+    equalled const 1 in 1 of 1 (1 Safe); values: 1 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.hooks  [contract stable-pair-hook]
+    equalled contract stable-pair-hook in 1 of 1 (1 Safe); values: stable-pair-hook in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.zeroForOne  [const false]
+    equalled const false in 1 of 1 (1 Safe); values: false in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountIn  [card sell-amount]
+    same as the other leaves bound to card sell-amount in 1 of 1; values: 7435759258 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountOutMinimum  [at least card min-buy]
+    values: 7392520467 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.minHopPriceX36  [free]
+    values: 1 transaction, min 0, p50 0, p90 0, p99 0, max 0
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.hookData  [const 0x]
+    equalled const 0x in 1 of 1 (1 Safe); values: 0x in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.currency  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.recipient  [the Safe]
+    equalled the Safe in 1 of 1 (1 Safe); values: the Safe in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.amount  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.inputs[1].SWEEP.token  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[1].SWEEP.recipient  [the Safe]
+    equalled the Safe in 1 of 1 (1 Safe); values: the Safe in 1
+  multiSend[2].execute.inputs[1].SWEEP.amountMin  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.deadline  [at most 1800 seconds after its block's time]
+    values: less the block's time, in seconds: 1 transaction, min 1716, p50 1716, p90 1716, p99 1716, max 1716
+misfits, by reason:
+  12 from 10 Safes: a delegatecall to a contract that is not an official MultiSend
+    e.g. 0x9bc705f148e3836660682eb4991a4a6af75cae7647377fa08c50a18686c5f2a2, 0x2bee7321a9999614cbd9f2b1659dc1a9e05363cda297b636a77fd347cbf7f88b, 0x95e74129477676fff56b1c256a346c5bfb4ac7661ed91cc46cfccf1f681b609e
+  6 from 3 Safes: multiSend[2].execute.inputs: expected 2 items, got 1 items
+    e.g. 0x2959882b64b8b53f4f6a001aecb94742782ac8044d292cf8cd54d8f7f0f1ee81, 0xc0ea36b1fc439b7e8e71d9689835b7f65d54ae1dc3e36781999a76f40d1ec498, 0x9cef7efb4d75cfa15fd652acf5632d36bcac47f81933a8a35f1d12ce434a8e19
+  3 from 2 Safes: calls permit2.approve, universal-router-2-1-2.execute
+    e.g. 0x08d86225d3759799cbfa841b1a38089082960a92cadb925fd12b3d04c1d24ce6, 0xa3d29bce8e2903b074a7e7350150144a37e5725fa795aeddf600535d1c0d3343, 0x6c219354d9fd02da6489e979e493bfdec0b9bbbbdc799de827a680b758c8c558
+  2 from 2 Safes: calls permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xdd46508f
+    e.g. 0x922315e0fd13c6a866f352b5c28e90ab1f98d2f11f0fc86e69da77d8b9b6b641, 0xb17b278cd08c3d8768f7a166705ff334dd06914c01f877a8db2ef3e1025a79d9
+  1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 4 items
+    e.g. 0xc95663da4ef8c1d5e7f157d7b8f18878391803ba3162531104d32d3eca6c979d
+  1 from 1 Safe: multiSend[2].execute.inputs: expected 2 items, got 3 items
+    e.g. 0x2bf3a56f57bbf200cceddf38f3e9e8533fce6b5f4ea11fb0ac78e385ba02473f
+  1 from 1 Safe: multiSend[2].execute.inputs[0].V4_SWAP.params: expected 3 items, got 4 items
+    e.g. 0xc3b77db1092e843fdf934d6ceb2325a850bf73f42b675c2dbd8949f7efded936
+  1 from 1 Safe: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, usdt.approve, usdt.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, usdt.approve, usdt.approve, usdt.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, permit2.approve
+    e.g. 0x7f8679e6749eb9c502c9b9a93065603b0daa36bae7bc86cf9c1ff56862c692b3
+  1 from 1 Safe: calls permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8
+    e.g. 0x899e8804f680c4e2cc9aee1e53d7a8583fda13ab864962643e2e3dc564cf72e5
+  1 from 1 Safe: calls 0x9d82A01567a21486611472202ac4EA638CFe3e36.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x9d82A01567a21486611472202ac4EA638CFe3e36.approve, usdt.approve, permit2.approve, permit2.approve
+    e.g. 0x398439f7e747d94da86528199d3b3f874935f1e4fa9de271f08949c39bddf965
+  1 from 1 Safe: calls 0x062D327d4866401A98b63A67f7bdb1950D4c171C.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x062D327d4866401A98b63A67f7bdb1950D4c171C.approve, usdt.approve, permit2.approve, permit2.approve
+    e.g. 0x958db22edbf56045c24546220e07d75b9742b8f23ca3b6799c9d10325d31bfc7
+  1 from 1 Safe: calls 0x8BebEF1c9bD24DCf9E7d4aCAB46759db8aA57968.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x8BebEF1c9bD24DCf9E7d4aCAB46759db8aA57968.approve, usdt.approve, permit2.approve, permit2.approve
+    e.g. 0x4f581cee4e138c9c5cf2fdb86281a04e538f3a81a254cb4292c446ad9285b6b6
+  1 from 1 Safe: calls 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, usdt.approve, permit2.approve, permit2.approve, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x17c627a2, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x9d51b354, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x17c627a2, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x9d51b354, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve
+    e.g. 0xf7a65246f8e6071485fe868c85dd89059c14459d460247095d4febbcb0d6c5b5
+examples that fit: 0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9
 ```
 
 ### `testdata/research/uniswap-swap-stablepair.json`
@@ -379,7 +544,8 @@ anchor: Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24) logged 
 newest first: blocks 26484532 to 26540185 (2026-11-24 to 2026-12-02, 7.8 days), every transaction in them; the search stopped at its cap of 50 pages of up to 1000, so blocks 23912186 to 26484531 of the last year are not searched
   blocks 26484532 to 26540185: 18743 found, 240 studied
 anchor parties, the address a transaction sent execTransaction to: 12, read at block 26540185: 12 proven Safes
-chosen to study: all 14 transactions with a proven Safe party, and 226 of the other 18729, taken evenly in block order
+party read from 5000 of 18743 of the transactions, taken evenly: no anchor log names a proven Safe
+chosen to study: all 14 transactions with a proven Safe party, none making the template's calls, and 226 of the other 18729, taken evenly in block order
 sources: etherscan found 18743; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
 senders, of 240 transactions studied:
   proven Safe: 14, from 12 Safes
@@ -434,110 +600,161 @@ past transactions for uniswap/swap
 anchor: Approval(address,address,uint256) logged by usdt 0xdAC17F958D2ee523a2206206994597C13D831ec7
 newest first: blocks 26426011 to 26540223 (2026-11-16 to 2026-12-02, 15.9 days), every transaction in them; the search stopped at its cap of 50 pages of up to 1000, so blocks 23912224 to 26426010 of the last year are not searched
   blocks 26426011 to 26540223: 18900 found, 240 studied
-anchor parties, the address a transaction sent execTransaction to: 15, read at block 26540223: 15 proven Safes
-chosen to study: all 106 transactions with a proven Safe party, and 134 of the other 18794, taken evenly in block order
+anchor parties, the address a transaction sent execTransaction to: 31, read at block 26540223: 31 proven Safes
+party read from 5000 of 18900 of the transactions: first all 24 whose anchor log names a proven Safe, then the rest, taken evenly
+chosen to study: all 142 transactions with a proven Safe party, the 4 making the template's calls first, and 98 of the other 18758, taken evenly in block order
 sources: etherscan found 18900; alchemy does not search an event (its eth_getLogs reads at most 10 blocks at a time on the free plan)
 senders, of 240 transactions studied:
-  proven Safe: 109, from 17 Safes
+  proven Safe: 145, from 31 Safes
   contract, not a proven Safe: 0, from 0 contracts
-  EOA calling a function of the template directly: 88, from 87 EOAs
-  neither: 43
-    43 calls no function the template calls (called 0x13d79a0b in 10, 0x2bd0dac1 in 5, 0x765e827f in 5, 0xe9ae5c53 in 4, …)
-call traces, from drpc, of the transactions exactly the template: 42 transactions, 42 checked against the receipt both providers agree on
+  EOA calling a function of the template directly: 57, from 57 EOAs
+  neither: 38
+    38 calls no function the template calls (called 0x13d79a0b in 10, 0x765e827f in 5, 0xe9ae5c53 in 4, 0x2bd0dac1 in 2, …)
+call traces, from drpc, of the transactions exactly the template: 33 transactions, 33 checked against the receipt both providers agree on
 by proven Safes, the whole template in one transaction:
-another operation, making none of the template's calls: 93 transactions from 1 Safe; not counted below
-  e.g. 0xb8111755e5ba5d9f78610e433489cc12d70c34067c82e15529b6f50d531efb47: calls 0x0a992d191DEeC32aFe36203Ad87D7d289a738F81.0x57ecfd28, 0x0a992d191DEeC32aFe36203Ad87D7d289a738F81.0x57ecfd28, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x115c48d5, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
-  e.g. 0x8f42582c0ad4867b625c5fc7b802e159f3be73dc68a14e27b74048fbad74c898: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
-  e.g. 0xb5d439c15863ca8ed3101dbf43ad8aa6ad13d5ae0dc16f818121da3a13f98f9f: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7891c043, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
-fit the template's shape: 0 transactions from 0 Safes; misfits: 16 from 16 Safes
+another operation, making none of the template's calls: 114 transactions from 1 Safe; not counted below
+  e.g. 0x9fc2180e2bf00af1d5375471f90c53182ec2a49787677061f4ff7094656b45be: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
+  e.g. 0x7d6785663e69ccb86fc6397b8eec4d173ac5bc71369a8e6984555af4269c0429: calls 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x536f6b7e, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x5acb7053, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xbcd7e46c, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
+  e.g. 0xb01fa1a5f054ef2c2827023569a4f74a95e829a3f3ca62659ed409746f1c1287: calls 0x0a992d191DEeC32aFe36203Ad87D7d289a738F81.0x57ecfd28, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7891c043, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0xde34d3dd, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x90893cbe, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x439e2e45, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x115c48d5, 0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x96122b62
+fit the template's shape: 1 transaction from 1 Safe; misfits: 30 from 29 Safes
+fields, over the 1 fitting transaction:
+  multiSend[0].to  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[0].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[0].approve._spender  [contract permit2]
+    equalled contract permit2 in 1 of 1 (1 Safe); values: permit2 in 1
+  multiSend[0].approve._value  [const 115792089237316195423570985008687907853269984665640564039457584007913129639935]
+    equalled const 115792089237316195423570985008687907853269984665640564039457584007913129639935 in 1 of 1 (1 Safe); values: 115792089237316195…(38 bytes) in 1
+  multiSend[1].to  [contract permit2]
+    equalled contract permit2 in 1 of 1 (1 Safe); values: permit2 in 1
+  multiSend[1].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[1].approve.token  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[1].approve.spender  [contract universal-router-2-1-2]
+    equalled contract universal-router-2-1-2 in 1 of 1 (1 Safe); values: universal-router-2-1-2 in 1
+  multiSend[1].approve.amount  [const 1461501637330902918203684832716283019655932542975]
+    equalled const 1461501637330902918203684832716283019655932542975 in 1 of 1 (1 Safe); values: 146150163733090291…(23.5 bytes) in 1
+  multiSend[1].approve.expiration  [at most 2592000 seconds after its block's time]
+    values: less the block's time, in seconds: 1 transaction, min 2591913, p50 2591913, p90 2591913, p99 2591913, max 2591913
+  multiSend[2].to  [contract universal-router-2-1-2]
+    equalled contract universal-router-2-1-2 in 1 of 1 (1 Safe); values: universal-router-2-1-2 in 1
+  multiSend[2].value  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.commands  [const 0x1004]
+    equalled const 0x1004 in 1 of 1 (1 Safe); values: 0x1004 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.actions  [const 0x0b060e]
+    equalled const 0x0b060e in 1 of 1 (1 Safe); values: 0x0b060e in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.currency  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.amount  [card sell-amount]
+    same as the other leaves bound to card sell-amount in 1 of 1; values: 7435759258 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.payerIsUser  [const true]
+    equalled const true in 1 of 1 (1 Safe); values: true in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency0  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1  [card sell-token]
+    same as the other leaves bound to card sell-token in 1 of 1; values: usdt in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.fee  [const 8388608]
+    equalled const 8388608 in 1 of 1 (1 Safe); values: 8388608 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.tickSpacing  [const 1]
+    equalled const 1 in 1 of 1 (1 Safe); values: 1 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.hooks  [contract stable-pair-hook]
+    equalled contract stable-pair-hook in 1 of 1 (1 Safe); values: stable-pair-hook in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.zeroForOne  [const false]
+    equalled const false in 1 of 1 (1 Safe); values: false in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountIn  [card sell-amount]
+    same as the other leaves bound to card sell-amount in 1 of 1; values: 7435759258 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountOutMinimum  [at least card min-buy]
+    values: 7392520467 in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.minHopPriceX36  [free]
+    values: 1 transaction, min 0, p50 0, p90 0, p99 0, max 0
+  multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.hookData  [const 0x]
+    equalled const 0x in 1 of 1 (1 Safe); values: 0x in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.currency  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.recipient  [the Safe]
+    equalled the Safe in 1 of 1 (1 Safe); values: the Safe in 1
+  multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.amount  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.inputs[1].SWEEP.token  [card buy-token]
+    same as the other leaves bound to card buy-token in 1 of 1; values: usdc in 1
+  multiSend[2].execute.inputs[1].SWEEP.recipient  [the Safe]
+    equalled the Safe in 1 of 1 (1 Safe); values: the Safe in 1
+  multiSend[2].execute.inputs[1].SWEEP.amountMin  [const 0]
+    equalled const 0 in 1 of 1 (1 Safe); values: 0 in 1
+  multiSend[2].execute.deadline  [at most 1800 seconds after its block's time]
+    values: less the block's time, in seconds: 1 transaction, min 1716, p50 1716, p90 1716, p99 1716, max 1716
 misfits, by reason:
-  9 from 9 Safes: a delegatecall to a contract that is not an official MultiSend
-    e.g. 0x65d9d05f75154386e69b0787ccace6ab7c873f03904d3fb8e8bcbd0d5a0a2471, 0x018d3a8a617a08e9fb0f421d72f5a6ab318afe7fb652a27ae02d857429c165fa, 0x7ec4a649abc5ee2ca3e88b88849ba16c2b61728b31e0b4f06dff227294ac9781
-  2 from 2 Safes: calls usdt.approve
-    e.g. 0x282b450a82a234c056e9c04176b186179ec16d555afd0b66931780cdd159a659, 0xe437e1b48db860aa9d3d86975852437ff8cb72d9576989c6d0f6801166c91662
+  10 from 10 Safes: calls usdt.approve
+    e.g. 0x317f53be12a6eedcbb8c9c07f55911f0fbb7c41b3b090a6e3ad87ddd83f37e66, 0x261b023bb475bd07a74981a5aaa7040468f67dad0163bd49596685a92b615afb, 0x414656b51f2e857730ee4e622999dc361a13d5154cc212e6458598e5173ce6b0
+  8 from 8 Safes: a delegatecall to a contract that is not an official MultiSend
+    e.g. 0x95c4f2af605ef4cd6998fec9262a9973b3e8bc7cd8bc69195abfe04285814364, 0xa8e0842b5c3207460d25b9ee9453d81fe984521e8f86d20d32ec16571ab2bdd2, 0x018d3a8a617a08e9fb0f421d72f5a6ab318afe7fb652a27ae02d857429c165fa
+  3 from 2 Safes: multiSend[2].execute.inputs: expected 2 items, got 1 items
+    e.g. 0x2717668381eea7e63298c4ca32207a9b01136984503f01fa053bf8c49221e4bb, 0x9e6929eac015fe90f960198d762e6eb4aca4a712a774c278dafb1657cd897eab, 0x40c5a0718978da6bb0682722230e13e601d4a9d1143a3c9db59530385ca12487
+  1 from 1 Safe: calls 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, usdt.approve, usdt.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0x9e148C5716b5aAdCFD3B71cEAE9EE7a9e22C29E2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, usdt.approve, usdt.approve, usdt.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, permit2.approve
+    e.g. 0x7f8679e6749eb9c502c9b9a93065603b0daa36bae7bc86cf9c1ff56862c692b3
   1 from 1 Safe: calls 0xEe826eDbf34f4f33DAd062405d7FbFDFdf405205 (no function: 1 bytes of data), usdt.approve, usdt.approve
     e.g. 0xad58c7bd240bb9cdfa20e79c294c0661b31de10daa1c2f03e043b1c721c9781d
   1 from 1 Safe: calls 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x558a7297, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x558a7297, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x558a7297, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x20bec12c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x20bec12c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x48a305f1, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x20bec12c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x20bec12c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x20bec12c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x52cb60ca, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xc85c3e19, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x88e1aac0, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x954de3e9, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0x954de3e9, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0x8dcC8433DF00D6ec5B1a2D00C129fef4e3001f17.0xda46098c, 0xA24329aaeE404084E5FDeFDB02CD834cA9AE4825.0xd5ee2fbe, 0xaDdD10A341daf5cC76b4f7Dc39E088641B85e52E.0xf08a0323, 0xaDdD10A341daf5cC76b4f7Dc39E088641B85e52E.0x3365582c, usdc.approve, usdt.approve, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84.approve, 0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0.approve, 0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee.approve
     e.g. 0x1a3cc8167b9585d983b8eecce3756389cb54850333479377159db2bf0bb5b736
+  1 from 1 Safe: calls 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0x610b5925, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xb3dd25c7, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x957ed2b3, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x957ed2b3, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0xf08a0323, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0x31cb6105, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0xd6d6d843, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0xd6d6d843, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0x0534dd58, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xa8ec43ee, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xa8ec43ee, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0x1d47e4a3, 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.approve, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xa8ec43ee, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xa8ec43ee, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0x1d47e4a3, usdt.approve, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xa8ec43ee, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xf8777B586f8c4129023193eDB44586577929CBc6.0xa8ec43ee, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x0c6c76b8, 0xf8777B586f8c4129023193eDB44586577929CBc6.0x7508dd98, 0xaa19C8dE362E9b14478B5d72905B01B66170F074.0x1d47e4a3, usdc.approve
+    e.g. 0x672ca3ec98b7fb078707f86a1365808d09c00941643a45ff81bdb667114f1a36
   1 from 1 Safe: calls usdt.approve, 0xe41c726421007e133a59365432fE886a73B45126.0xca931073
     e.g. 0x43d9f625e39bb250c4bacb45df9bdd6a890371f490e479063ddaa4feb7467d9a
+  1 from 1 Safe: calls 0x9d82A01567a21486611472202ac4EA638CFe3e36.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x9d82A01567a21486611472202ac4EA638CFe3e36.approve, usdt.approve, permit2.approve, permit2.approve
+    e.g. 0x398439f7e747d94da86528199d3b3f874935f1e4fa9de271f08949c39bddf965
   1 from 1 Safe: calls 0x062D327d4866401A98b63A67f7bdb1950D4c171C.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x062D327d4866401A98b63A67f7bdb1950D4c171C.approve, usdt.approve, permit2.approve, permit2.approve
     e.g. 0x958db22edbf56045c24546220e07d75b9742b8f23ca3b6799c9d10325d31bfc7
   1 from 1 Safe: calls 0x8BebEF1c9bD24DCf9E7d4aCAB46759db8aA57968.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x8BebEF1c9bD24DCf9E7d4aCAB46759db8aA57968.approve, usdt.approve, permit2.approve, permit2.approve
     e.g. 0x4f581cee4e138c9c5cf2fdb86281a04e538f3a81a254cb4292c446ad9285b6b6
+  1 from 1 Safe: calls 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, usdt.approve, usdt.approve, permit2.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, usdt.approve, permit2.approve, permit2.approve, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x17c627a2, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x9d51b354, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x17c627a2, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve, 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8, 0x9bf90A291EA7051E1661f1a86978aAF0358D25c9.0x9d51b354, 0x2fa8B39828eE4b914812BE6603a455bc595a4Be1.approve, permit2.approve
+    e.g. 0xf7a65246f8e6071485fe868c85dd89059c14459d460247095d4febbcb0d6c5b5
+examples that fit: 0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9
 by EOAs, call 1 of 3 (approve) as its own transaction:
-fit the call's shape: 42 transactions from 42 EOAs; misfits: 46 from 45 EOAs
-fields, over the 42 fitting transactions:
+fit the call's shape: 32 transactions from 32 EOAs; misfits: 25 from 25 EOAs
+fields, over the 32 fitting transactions:
   call.to  [card sell-token]
-    same as the other leaves bound to card sell-token in 42 of 42; values: usdt in 42
+    same as the other leaves bound to card sell-token in 32 of 32; values: usdt in 32
   call.value  [const 0]
-    equalled const 0 in 42 of 42 (42 EOAs); values: 0 in 42
+    equalled const 0 in 32 of 32 (32 EOAs); values: 0 in 32
   call.approve._spender  [contract permit2]
-    equalled contract permit2 in 42 of 42 (42 EOAs); values: permit2 in 42
+    equalled contract permit2 in 32 of 32 (32 EOAs); values: permit2 in 32
   call.approve._value  [const 115792089237316195423570985008687907853269984665640564039457584007913129639935]
-    equalled const 115792089237316195423570985008687907853269984665640564039457584007913129639935 in 42 of 42 (42 EOAs); values: 115792089237316195…(38 bytes) in 42
+    equalled const 115792089237316195423570985008687907853269984665640564039457584007913129639935 in 32 of 32 (32 EOAs); values: 115792089237316195…(38 bytes) in 32
 misfits, by reason:
-  12 from 12 EOAs: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 0
-    e.g. 0xe9074fd95a81f0cc1eef9719aa975bcd02447fc621b0f424dace8189e38293fe, 0x763c6fbb6d652a13c2e458a392cd421bb2b7c7feda2a0586bd13fcc78f56bdcc, 0x5f14de5fdde7b50a26a1102cb1c4a341d4751cb5026d78b244ac48b7c1f92cac
-  4 from 3 EOAs: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 10500000
-    e.g. 0x3d438037d0c5dc590559ba32da75a39cef3ac19500d18edf7e760a8a2aae1530, 0xb1223d1534f32740d17e7b8951861abdfe6574f6e097364b0e7d9f66f365f20b, 0x67934aa1f6d2050b56e5da7fdb64fbc58554dff9c61f159d446e8ef066bddcb9
-  2 from 2 EOAs: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 10000000
-    e.g. 0xd07b2721d217b2c4dc53d8d7ff8d4910f5fd751ebce9ceb11348fadf12cdd7b4, 0xc7f1f2846b79e499b46c79a53aabf66a796aea377f2716ebf3c9029555837207
-  2 from 2 EOAs: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 5000000
-    e.g. 0x30e4387c026f5f152c8383986bdd857c7325151acc7cde268018238b81bb4aff, 0x232653f54edcde93297b9e60db4c494239152d82ae16257d618066fc21e30146
+  10 from 10 EOAs: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 0
+    e.g. 0xcbbfa4bdd11bcc5e1770255283c7eceb42566526f12d64b8e3eba36861b3a37a, 0xe5b0daebdfbb300b89817b0e32c34791b10b46551283f049109e616c4e49b127, 0x29cfb9aa164149b3b7636b238d161e1613bfd8936f23f98197278866775d8dc5
+  2 from 2 EOAs: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 3000000000
+    e.g. 0x74ceb07becb75ecfec701e44dc81256ad50218e6573cc186aee79ca3bed2d01b, 0x1b2a8dca3dccd2bef7085deb8cc28e50230e48d2cede3a9b5e16f8010046b686
   1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 3507430988
     e.g. 0xf4f2b61fc513bf3f91ca9d12f9a0631332492eeb5089361bd1d76207fd603e56
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 12736355256
-    e.g. 0x99835d97a4f68e6675ac0aad74a6ad58da705d6b143253e1e34fce8f841f42e5
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 100000000000
-    e.g. 0x152e13a928e87962cc06e25a6567bcb2a90a58358c0c0a2cd050753fa7124e98
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 57827656
-    e.g. 0xbb087689820762dc44243d297321f2cc16bf15401c93931c2d46c564e6ad7717
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 3455877469
-    e.g. 0x159ba68bcb7530c9dc7c7a03164a482a10f2794478239420d17752876a07b367
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 55000000000
-    e.g. 0x728c0a918842735dbc607cc54525fe3d67d540388d73ce2abbd0f000d9226f5e
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 85116083
-    e.g. 0x06055290b143596593c806a9342cd83bc51677958c8b4c95192e21e970fc254b
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 10100000000
-    e.g. 0x6d477ffe14dca9d6c2ef2530e51beb3ac6faad5a1df7b6fb36327c6db59c28f6
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 2000000000
-    e.g. 0x68e5f9be021d0e867d47f3117b8b07226c6897e9fab1749356a71569853bfc43
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 2004321793
-    e.g. 0xc176d6c1ccbb2c578d3e61c934dee14b2617362523de133ab3f30cb9b1284dc6
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 500000
-    e.g. 0x52b081af4a7553ba27cb9b2a8d8373a392e53e3501cbcd8cf7f21fcb2190f2dc
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 200000000
-    e.g. 0xf9d137a90e15c5d0472c01bf57b9e56ee5f9804d6f90ff089dc19347f06eacd6
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 1760000000
-    e.g. 0x60ca1fa77b73c347299300af2575af05a0533c826965ca966407823ce05284a1
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 107950332
-    e.g. 0x78f6420cbc8226117dbf04670a181ea72b7d96b19b88306223bf8bbbabe85540
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 4400743
-    e.g. 0x2c2afc8e30ba3bcf4396f9b176bb6f68389da176340f40dfa49aca9004da7393
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 1464414504
-    e.g. 0xd36ecfdb6e97cd7022eacacb76662eae513117d5856e4ffbadef21659e3c5635
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 3391935943
-    e.g. 0x25597ddcf04944cfd8742d6a430ece81ad0baf785f3e28fe67a9d957465f412a
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 4000000000
-    e.g. 0x247d21143a8da9f2f377df304037573be200d14d195bad775742a3104b1255a3
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 400000000
+    e.g. 0x08b12dcd8c615a3137e60a1b8555f11bd73d785a417daf76c385f8a8155f8c45
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 2866361
+    e.g. 0xe02d4e809d3e800530c487f105587f00cc3bc40f14a46c9fff94c7c70d82eba2
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 55000000
+    e.g. 0xf5c4bdeae13861336465d6206526050880a61eaa71a589b8bb66da9a4f6533c7
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 80296691994493960
+    e.g. 0x29d54b5d868cb011b645eba202439b908f4a90a23b6cf9e3c8cf00a1dc014ced
   1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 50000000
-    e.g. 0x6c6830466839d443eef53df0a19f0fe4f0792da8930d7bb64d2fd78b34647599
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 11000000
-    e.g. 0x0247d186b7fc344133e87123613e043f547ed2ac1daac05ff4584f6f6f02138b
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 200160746502
-    e.g. 0x74010d05db42c52544dba5bc6192293fb81a47bb1860787b82ee1abecf160787
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 14372000
-    e.g. 0x2238e1078545ac08ea5c91ca21596bf2483107b61462376699e9711cfb9312fa
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 316000000
-    e.g. 0xfdc0ec3114f82c5f6a53ba3acbc425cff4b2c5b054ddaad47dc4a390a62dd1f5
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 300000000
-    e.g. 0x245e987bf888db88d1e8c4da7fe263cf7ad09a2102283135e1a1e2de2b0f73fd
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 53750000
-    e.g. 0xb2606acae1ab6cdf8df5bcad5aceec42fee6d6ae02238caad4075ec8505acd73
-  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 248085154
-    e.g. 0xe4db1324de3b5d276e1dac04f81d7173b8a6a5cca8826866bf3a04854a9814e6
-examples that fit: 0x4b83930468d23826668e2755123776aa3091b4a069cccf876abacc629133c48a, 0xea4ef599aec0ed0b4b50fef6bf82e0578fa259b96b5a214070d01e70b030725e, 0x3cfa9445f37c0ca6c22863d9d7d83082ba7c9229999e70426e56e45d3ad9d3d8
+    e.g. 0x13d6053194723213b76b6627e85c06bf414e94cab99cabec24710ea8d2fc37a2
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 1050000000
+    e.g. 0x615ea67d1c83751c8a58b7937f92dbdd3db477a1e6fe9619cf34fe86abe0d5fc
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 499730000
+    e.g. 0xc2214d058e756d83f1a1fd8d77e962cbe78349f74519c2125b9d4f145a833cb2
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 39806988
+    e.g. 0x1b06bbfbee7a90849b0ecd1ea278c3013c04321a6aa9a4ccf0f172788669f21e
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 21000000
+    e.g. 0xb35570cdc97feaae9e36fd316d38b17d3248fc5aa83f6a5d142513cf181ca777
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 31276149
+    e.g. 0x4eda0bd65687f20ef9b995ae52a1244886d8eed13c1a9a97c99fab91ea1afeac
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 5115059752
+    e.g. 0xc69b0753d80e08a29061e83e90a8c259c914918de87ebc8894da5efa2a7dc4f0
+  1 from 1 EOA: call.approve._value: expected 115792089237316195423570985008687907853269984665640564039457584007913129639935, got 18446744073709000000
+    e.g. 0x72b2745977012595cde0b4282a6d88d9a52595140d632782b936b99cd86dbfb3
+examples that fit: 0x15fa9c526118ff6ba8f8ba070f4c39c68ce0046c94a650411e81b1beb43d3983, 0x0ac0a20b235294fafc26aba65b56f86e8fb02ab01267d3954a7e588f8db302e6, 0xc3c50759ad36359bd881159c2e96bbeee804d554759fe3201f2aecd94b7a206b
 ```
 
 ## ERC-7730
@@ -716,11 +933,11 @@ permit2 0x000000000022D473030F116dDEE9F6B43aC78BA3 (allowance)
   descriptor   none: no calldata descriptor lists this address on chain 1
   index        index.calldata.json has no entry for this address
 
-uniswap-v4-pool-manager 0x000000000004444c5dc75cB358380D2e3dE08A90 (pool)
+uniswap-v4-pool-manager 0x000000000004444c5dc75cB358380D2e3dE08A90 (pool-manager)
   descriptor   none: no calldata descriptor lists this address on chain 1
   index        index.calldata.json has no entry for this address
 
-stable-pair-hook 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0 (adapter)
+stable-pair-hook 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0 (hook)
   descriptor   none: no calldata descriptor lists this address on chain 1
   index        index.calldata.json has no entry for this address
 

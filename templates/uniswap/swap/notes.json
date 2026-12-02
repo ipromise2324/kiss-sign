@@ -16,9 +16,40 @@
     }
   },
   "pastTxsConclusion": {
-    "en": "Most swaps in this pool are multi-hop EOA routes; Safes approving USDT to Permit2 mostly used other apps. No search traced this exact swap.",
-    "zh-TW": "這個池子的兌換大多是 EOA 的多跳路徑；授權 USDT 給 Permit2 的 Safe 多半用其他 app。沒有一次搜尋追蹤到剛好這種兌換。"
+    "en": "Most swaps in this pool are multi-hop EOA routes; Safes approving USDT to Permit2 mostly used other apps. The one Safe transaction of this exact swap the searches studied is the test.",
+    "zh-TW": "這個池子的兌換大多是 EOA 的多跳路徑；授權 USDT 給 Permit2 的 Safe 多半用其他 app。搜尋研究到的剛好這種兌換的 Safe 交易只有一筆，就是測試。"
   },
+  "flow": [
+    {
+      "after": 3,
+      "from": "permit2",
+      "to": "usdt",
+      "function": "transferFrom(address,address,uint256)",
+      "text": {
+        "en": "Permit2 moves the USDT from the Safe to the PoolManager with `transferFrom`, under the allowances of calls 1 and 2",
+        "zh-TW": "Permit2 用 `transferFrom` 把 USDT 從 Safe 轉進 PoolManager，用的是第 1、2 個呼叫給的授權"
+      },
+      "sources": [
+        "https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/contracts/modules/Permit2Payments.sol",
+        "https://github.com/Uniswap/permit2/blob/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/src/AllowanceTransfer.sol",
+        "https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9"
+      ]
+    },
+    {
+      "after": 3,
+      "from": "uniswap-v4-pool-manager",
+      "to": "usdc",
+      "function": "transfer(address,uint256)",
+      "text": {
+        "en": "The PoolManager pays the USDC out of the swap to the Safe with `transfer`",
+        "zh-TW": "PoolManager 用 `transfer` 把兌換得到的 USDC 付給 Safe"
+      },
+      "sources": [
+        "https://developers.uniswap.org/docs/protocols/universal-router/concepts/commands",
+        "https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9"
+      ]
+    }
+  ],
   "protocols": {
     "uniswap-v4": {
       "intro": {
@@ -47,7 +78,7 @@
         "zh-TW": "路徑：Uniswap app 在一個 MultiSend 裡送出給 Permit2 的 USDT 授權、給 Universal Router v2.1.2 的 Permit2 授權，以及它的 execute；Uniswap API 預設走 v2.1.2。2026-12-02 你的 Safe 兩個授權都沒有。"
       },
       "sources": [
-        "https://developers.uniswap.org/llms.mdx/docs/changelog/completed-notifications/sunset-of-universal-router-2-0-and-2-1-1",
+        "https://developers.uniswap.org/docs/changelog/completed-notifications/sunset-of-universal-router-2-0-and-2-1-1",
         "https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9"
       ],
       "recommendation": {
@@ -85,8 +116,8 @@
     },
     {
       "text": {
-        "en": "Tests: the pool is so busy that every past-txs search reached back only 8 to 37 days and checked only some senders for a Safe; it found no Safe transaction of this shape. pnpm survey found one, from one Safe, which is the test.",
-        "zh-TW": "測試：這個池子太忙，每次 past-txs 搜尋只回溯 8 到 37 天，而且只檢查部分發送者是不是 Safe，沒找到這種形狀的 Safe 交易。pnpm survey 找到一筆，來自一個 Safe，就是這次的測試。"
+        "en": "Tests: the pool is so busy that every past-txs search reached back only 8 to 37 days and read whether the sender is a Safe for at most 5,000 of the transactions it found. Three of the four searches studied one Safe transaction of this shape, from one Safe, which is the test; the search of the pool's swaps found it too but did not study it.",
+        "zh-TW": "測試：這個池子太忙，每次 past-txs 搜尋只回溯 8 到 37 天，而且最多只對找到的 5,000 筆交易查發送者是不是 Safe。四次搜尋中有三次研究到一筆這種形狀的 Safe 交易，來自一個 Safe，就是這次的測試；搜尋池子兌換的那次也找到它，但沒有研究它。"
       },
       "sources": [
         "https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9"
@@ -441,7 +472,7 @@
             "en": "Uniswap's StablePair deployments page lists this address as StablePairHook (hook) on Ethereum, and the USDC/USDT pool id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634 with tickSpacing 1 and the dynamic fee flag.",
             "zh-TW": "Uniswap 的 StablePair deployments 頁在 Ethereum 把這個地址列為 StablePairHook (hook)，USDC/USDT 池子 id 是 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634，tickSpacing 1，動態手續費。"
           },
-          "url": "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
+          "url": "https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
           "result": "pass"
         },
         {
