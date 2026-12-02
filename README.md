@@ -77,6 +77,8 @@ kiss-sign does both: you write down what you want first, and before you sign, it
 
 Fork this repository and clone your fork. Your fork's `main` is the program `verify` trusts. You merge each template and registry pull request into it, and merging is your confirmation; program changes your AI merges itself, behind a gate (see [Your AI](#your-ai)).
 
+Your AI runs on this computer too, and a web page it reads can steer it into sending out anything the computer holds. Use a computer, or a user account, that holds nothing you cannot afford to lose (see [Your AI](#your-ai)).
+
 ```sh
 git clone https://github.com/<you>/kiss-sign.git && cd kiss-sign
 pnpm install
@@ -238,6 +240,7 @@ Models are trained to resist prompt injection, but a page your AI reads can stil
 | Attack | Stopped by |
 |---|---|
 | The AI gets something wrong, such as a template that allows too much | **1. The program, whatever the template says.** `verify` refuses:<br>• a delegatecall other than to the official MultiSend<br>• an unlimited approval, unless the template keeps it for a registry contract that declares a standing allowance (no shipped template does)<br>• a Safe setting change other than an owner or threshold change the card declares<br>• a balance change the card does not explain<br>**2. You.** Anything else the template allows shows in its report, which you review before you approve it |
+| A page your AI reads tells it to send out what your computer holds, such as another wallet's private key, your GitHub credentials or your API keys | **Nothing in kiss-sign.** Your AI runs commands and reaches the web, so a steered AI can read any file your user account can and send it anywhere, through a web request or a push to GitHub. Any AI agent that reads the web has this risk. Keep on that computer, or that user account, nothing you cannot afford to lose: no other wallet's keys or seed phrases, and GitHub access only to your kiss-sign fork. The Alchemy, drpc and Etherscan keys kiss-sign needs are free and can be replaced. Your Safe's keys stay on your hardware wallet |
 | A steered AI changes the report, `verify`'s code or its verdict | A bad transaction must still reach your Safe, through a compromised web app or protocol app; otherwise the attack fails. A program change never shares a pull request with a template or the registry |
 | A steered AI adds a fake contract to the registry and makes the report look normal | **1. The attack also needs a bad transaction.** A fake report moves nothing by itself. An honest app sends to the real contract, which does not match the card, so `verify` refuses. A transaction to the fake contract must still reach your Safe, through a compromised web app or protocol app<br>**2. Then only you.** If it does, `verify` and the second computer pass, since the transaction matches the card. The AI must be steered and change kiss-sign's code: hard, but possible. Open the sources the report lists, check that each domain is the protocol's own and that the page lists this address |
 
