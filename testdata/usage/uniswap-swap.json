@@ -1,0 +1,12 @@
+{
+  "kind": "full",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "calls": 162,
+  "minutes": 74,
+  "input": 326,
+  "cacheWrite": 342210,
+  "cacheRead": 36086257,
+  "output": 85460
+}

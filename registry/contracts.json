@@ -2438,5 +2438,101 @@
       "hash": "0xc1df73e7176dc6415db0cdb5d8cab2b32cff972790316766f5319bb4053bd08b",
       "from": 24902073
     }
+  },
+  "permit2": {
+    "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "kind": "allowance",
+    "source": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
+    "sourceLabel": "Permit2",
+    "sourceHeading": "Permit2",
+    "moreSources": [
+      {
+        "url": "https://developers.uniswap.org/deployments",
+        "label": "Ethereum",
+        "heading": "Deployments"
+      }
+    ],
+    "defillama": "uniswap-v4",
+    "standingAllowance": {
+      "via": "erc20",
+      "why": "Permit2 has no owner and no proxy. It moves an owner's tokens only for a spender the owner approved on Permit2 itself, by the owner's own call or signature (AllowanceTransfer), or by a transfer the owner signed (SignatureTransfer), so an ERC-20 allowance to Permit2 alone lets no one move the Safe's tokens. Uniswap's app asks for an unlimited one, once per token."
+    },
+    "code": {
+      "hash": "0xc67d1657868aa5146eaf24fb879fb1fdec3d2d493b3683a61c9c2f4fb2851131",
+      "from": 15986406
+    }
+  },
+  "uniswap-v4-pool-manager": {
+    "address": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+    "kind": "pool",
+    "source": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
+    "sourceLabel": "Pool Manager",
+    "sourceHeading": "Pool Manager",
+    "moreSources": [
+      {
+        "url": "https://developers.uniswap.org/deployments",
+        "label": "Ethereum",
+        "heading": "Deployments"
+      }
+    ],
+    "defillama": "uniswap-v4",
+    "code": {
+      "hash": "0x785f1014552b7ce7d5fb7d0c970ca60edee94fd00425d7ca21609acac7ce1293",
+      "from": 21688329
+    }
+  },
+  "stable-pair-hook": {
+    "address": "0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
+    "kind": "adapter",
+    "source": "https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md",
+    "sourceLabel": "Ethereum",
+    "sourceHeading": "StablePairHook",
+    "moreSources": [
+      {
+        "url": "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
+        "label": "hook",
+        "heading": "Ethereum: 1"
+      }
+    ],
+    "defillama": "uniswap-v4",
+    "code": {
+      "hash": "0xa5659fa6440c9830926d098ec347a558447bfd8e483643e0d02398dc4cff1685",
+      "implementation": {
+        "address": "0x5f216d21b1C81346938EDDc1Df7e0111A0F64000",
+        "hash": "0x3d1bc5ca01e9acbf8b04adec8354b9c3a36df23d58f87050767ceff7bf43ae98"
+      },
+      "from": 25626560
+    }
+  },
+  "universal-router-2-1-2": {
+    "address": "0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85",
+    "kind": "router",
+    "source": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
+    "sourceLabel": "Universal Router (v2.1.2",
+    "sourceHeading": "Universal Router (v2.1.2)",
+    "moreSources": [
+      {
+        "url": "https://developers.uniswap.org/deployments",
+        "label": "Ethereum",
+        "heading": "Deployments"
+      },
+      {
+        "url": "https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts",
+        "label": "UniversalRouterVersion.V2_1_2"
+      }
+    ],
+    "defillama": "uniswap-v4",
+    "dependsOn": [
+      "uniswap-v4-pool-manager"
+    ],
+    "standingAllowance": {
+      "via": "permit2",
+      "why": "The router pulls tokens through Permit2 only from the address that called its execute, its locker (msgSender()), in every command that pulls (Permit2Payments.permit2TransferFrom with msgSender() as the owner, for V2, V3 and V4 swaps with payerIsUser, PERMIT2_TRANSFER_FROM and PERMIT2_TRANSFER_FROM_BATCH). The router has no owner and no proxy, so a Permit2 allowance from the Safe to it can be spent only by a later execute the Safe itself makes, another Safe transaction verify checks. Uniswap's app grants 2^160-1 for 30 days and leaves it open."
+    },
+    "ignoresTrailer": "The Universal Router's verified source, and the v4-periphery router code it includes, read neither msg.data nor calldatasize; execute decodes only its three arguments, so bytes the Uniswap app appends after them are never read.",
+    "code": {
+      "hash": "0x55e6b334152096d60367d7ab24241948b31e8d0e66adc8b81cba049a19f9d2ac",
+      "from": 25999984
+    }
   }
 }

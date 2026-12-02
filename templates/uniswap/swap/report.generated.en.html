@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>uniswap/swap report</title>
+<style>
+:root{
+  --bg:#0b0c0e; --sunk:#08090a; --hover:#121317; --pop:#1a1c20; --line:#212328; --line2:#30333a;
+  --fg:#eceef0; --fg2:#b0b4ba; --fg3:#8a8f97;
+  --ok:#4cb782; --warn:#eda152; --bad:#ec6a5e;
+  --shadow:rgb(4 5 8 / .55);
+  --r:6px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --t-body:16px; --t-row:15px; --t-small:14px; --t-label:13px; --t-mono:14px;
+  color-scheme:dark;
+  scrollbar-color:var(--line2) transparent;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:var(--t-body);line-height:1.65;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--line2)}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{text-decoration-color:var(--fg2)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+[data-ai]{overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:var(--t-mono);color:var(--fg);border:1px solid var(--line2);border-radius:var(--r);padding:1px 4px;overflow-wrap:anywhere}
+.addr{font-family:var(--mono);font-size:var(--t-mono);letter-spacing:.01em;overflow-wrap:anywhere;color:var(--fg)}
+.addr.line{display:block;margin-top:4px}
+.num{font-variant-numeric:tabular-nums}
+.f2{color:var(--fg2)} .f3{color:var(--fg3)}
+b,strong{font-weight:590}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 120px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.i.ok{color:var(--ok)} .i.warn{color:var(--warn)} .i.bad{color:var(--bad)} .i.mute{color:var(--fg3)}
+
+.page{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 56px;align-items:start}
+.main{display:flex;flex-direction:column;gap:72px;max-width:880px;min-width:0}
+.rail{position:sticky;top:32px;font-size:var(--t-small)}
+.rail h2{font-size:var(--t-label);font-weight:590;color:var(--fg3);margin:0 0 10px;letter-spacing:.02em}
+.rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.rail a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 6px 14px;margin-left:-1px;border-left:1px solid transparent;color:var(--fg2);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.rail a:hover{color:var(--fg);border-left-color:var(--fg2)}
+.cnt{display:inline-flex;align-items:center;gap:5px;color:var(--fg3);font-variant-numeric:tabular-nums}
+.cnt .i{width:14px;height:14px}
+.tocfold{display:none}
+@media (max-width:1040px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .main{max-width:none}
+  .tocfold{display:block;margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tocfold>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:10px 0;color:var(--fg2);font-size:var(--t-small)}
+  .tocfold>summary::-webkit-details-marker{display:none}
+  .tocfold[open]>summary .chev{transform:rotate(90deg)}
+  .tocfold ol{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 16px}
+  .tocfold a{display:flex;justify-content:space-between;gap:8px;padding:6px 0;color:var(--fg2);text-decoration:none;font-size:var(--t-small)}
+}
+
+h1{font-size:30px;line-height:1.25;font-weight:590;letter-spacing:-.02em;margin:0;overflow-wrap:break-word}
+h1 .byai{vertical-align:6px}
+h1 .aiw>:first-child{margin-right:12px}
+.opid{display:block;font-family:var(--mono);font-size:var(--t-label);color:var(--fg3);margin-top:8px}
+.sub{color:var(--fg2);margin:14px 0 0;font-size:17px}
+:is(.sub,h3,.intro,.ans,.rec,.row .t,.role,.props dd) .aiw>:first-child{margin-right:8px}
+.verdict .byai{margin-left:8px}
+.checks{list-style:none;margin:28px 0 0;padding:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.checks li{display:flex;align-items:flex-start;gap:8px;font-size:var(--t-row);position:relative}
+.checks li>.i{margin-top:4px}
+.checks .n{color:var(--fg2)}
+@media (max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:18px;font-size:var(--t-row)}
+.verdict .lbl{color:var(--fg3);flex:none}
+.verdict .i{align-self:flex-start;margin-top:4px}
+.verdict .aiw>span:first-child{flex:1 1 14em}
+@media (max-width:600px){.verdict{display:grid;grid-template-columns:auto auto minmax(0,1fr);row-gap:8px}.verdict .byai{grid-column:3;justify-self:start;margin-left:0}}
+section{scroll-margin-top:24px}
+
+.byai{display:inline-block;font-size:12px;color:var(--fg2);border:1px dashed var(--fg3);border-radius:var(--r);padding:0 6px;line-height:20px;white-space:nowrap;font-weight:400;letter-spacing:0}
+.aiw{display:contents}
+.aisrc{color:var(--fg2);font-size:var(--t-small)}
+
+.tip{position:relative;display:inline-flex;cursor:help;color:var(--fg3)}
+.tip:hover,.tip:focus-visible{color:var(--fg)}
+.tip .bub{position:absolute;left:-8px;top:calc(100% + 8px);width:max-content;max-width:min(320px,calc(100vw - 48px));background:var(--pop);border:1px solid var(--line2);color:var(--fg);font-size:var(--t-small);line-height:1.55;padding:9px 12px;border-radius:var(--r);box-shadow:0 6px 14px var(--shadow);opacity:0;visibility:hidden;transition:opacity .12s ease-out,visibility 0s linear .12s;z-index:5;pointer-events:none;font-weight:400;letter-spacing:0}
+.tip:hover .bub{opacity:1;visibility:visible;transition:opacity .12s ease-out .25s,visibility 0s linear .25s}
+.tip:focus-visible .bub{opacity:1;visibility:visible;transition:none}
+.checks .tip{position:static}
+.checks .tip .bub{left:-8px;max-width:calc(100% + 16px)}
+.checks li>.tip{align-self:center}
+.checks li>.tip>.i{margin-top:0;vertical-align:0}
+@media (max-width:600px){.tip{position:static}.tip .bub{left:0;max-width:calc(100vw - 40px)}}
+
+section{border-top:1px solid var(--line2);padding-top:28px}
+section>h2 .tip{align-self:center}
+section>h2{font-size:22px;font-weight:590;letter-spacing:-.012em;margin:0 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+section>h2 .c{font-weight:400;font-size:var(--t-small);color:var(--fg3);letter-spacing:0}
+.lead{color:var(--fg3);font-size:var(--t-small);margin:0 0 20px}
+.lead.keylead{margin-top:12px}
+.intro{color:var(--fg2);margin:0 0 20px}
+h3{font-size:16px;font-weight:590;margin:36px 0 10px}
+
+.props{margin:0;font-size:var(--t-row);border-top:1px solid var(--line)}
+.props>div{display:grid;grid-template-columns:minmax(140px,24%) minmax(0,1fr) fit-content(45%);gap:0 20px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.props dt,.props dd{margin:0}
+.props dt{color:var(--fg2)}
+.props dd.src{text-align:right;font-size:var(--t-small);color:var(--fg3)}
+.props .sub2{display:block;font-size:var(--t-small);color:var(--fg3);margin-top:2px}
+.props .pos{color:var(--ok)}
+@media (max-width:600px){.props>div{grid-template-columns:minmax(0,1fr) fit-content(55%)}.props dt{grid-column:1/-1}}
+.props.two>div{grid-template-columns:minmax(140px,24%) minmax(0,1fr)}
+.nest{margin:10px 0 0;border-left:1px solid var(--line2);padding-left:16px}
+.nest.flat{margin-top:0}
+.nest{display:grid;grid-template-columns:minmax(96px,max-content) minmax(0,1fr);gap:0 16px}
+.nest>div{display:contents}
+.nest dt,.nest dd{padding:5px 0}
+.nest dt{color:var(--fg2)}
+.srcline{font-size:var(--t-small);color:var(--fg3);margin:12px 0 0}
+.request{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--fg3)}
+.request figcaption{font-size:var(--t-small);color:var(--fg3)}
+.request blockquote{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.srcline a{color:var(--fg2)}
+@media (max-width:600px){.props.two>div{grid-template-columns:minmax(0,1fr)}.nest{grid-template-columns:minmax(0,1fr)}.nest dd{padding-top:0}}
+
+.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)}
+.diagram svg{display:block;width:100%;min-width:660px;height:auto}
+svg .life{stroke:var(--line2);stroke-dasharray:2 4}
+svg .node{fill:var(--hover);stroke:var(--line2)}
+svg .nodet{fill:var(--fg);font:590 14px var(--sans)}
+svg .nodes{fill:var(--fg3);font:12.5px var(--sans)}
+svg .call{stroke:var(--fg);stroke-width:1.4;fill:none}
+svg .inner{stroke:var(--fg3);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+svg .inner.seen{stroke:var(--fg2);stroke-dasharray:none}
+svg .nested{stroke:var(--fg2);stroke-width:1.2;fill:none}
+svg .gain{stroke:var(--ok);stroke-width:1.4;fill:none}
+svg .ah{fill:var(--fg)}
+svg .fn{fill:var(--fg);font:400 14px var(--mono)}
+svg .no{fill:var(--fg3);font:400 14px var(--mono)}
+svg .cap{margin:0;display:flex;align-items:flex-start;gap:8px;padding-top:2px;color:var(--fg2);font:14px/20px var(--sans)}
+svg .cap code{font-size:13px;padding:2px 6px;white-space:nowrap}
+.mark{font-size:17px} .mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)}
+svg .capg{fill:var(--ok);font:590 14px var(--sans)}
+svg .bar{fill:var(--line2)} svg .bar.last{fill:var(--fg2)}
+svg .barna{fill:none;stroke:var(--fg3);stroke-dasharray:3 3}
+svg .axis{stroke:var(--line2)}
+svg .tick{fill:var(--fg3);font:12px var(--sans)}
+.chart svg{min-width:0}
+@media (max-width:600px){.chart .tick{font-size:18px}.chart .thin{display:none}}
+.legend{list-style:none;margin:10px 0 14px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:var(--t-small);color:var(--fg2)}
+.scrollhint{display:none;font-size:var(--t-label);color:var(--fg3);margin-top:6px}
+@media (max-width:700px){.scrollhint{display:block}}
+
+.deciders{margin:36px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.deciders h3{margin:0 0 10px;font-size:var(--t-small);color:var(--fg2)}
+.deciders dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.deciders .grp{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 16px;align-items:start}
+.deciders .gh{font-size:var(--t-small);line-height:24px;color:var(--fg);font-weight:590}
+.deciders .defs{margin:0;display:flex;flex-direction:column;gap:6px}
+.deciders .defs>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 14px;align-items:start;font-size:var(--t-small);line-height:24px;color:var(--fg2)}
+.deciders .who{justify-self:start}
+@media (max-width:560px){.deciders .grp{grid-template-columns:minmax(0,1fr)}}
+.cb{margin-top:40px}
+.callh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.callh .no{font-family:var(--mono);color:var(--fg3);font-size:var(--t-row)}
+.callh .fnn{font-family:var(--mono);font-size:16px;font-weight:590;overflow-wrap:anywhere}
+.callh .fnn .ct{color:var(--fg2);font-weight:400}
+.callh .sel{font-family:var(--mono);font-size:var(--t-label);color:var(--fg3)}
+.callh .what{font-size:16px;font-weight:590}
+.sends{font-size:var(--t-row);color:var(--fg2);padding:10px 0;border-bottom:1px solid var(--line)}
+.doc{display:flex;gap:8px;align-items:flex-start;font-size:var(--t-small);color:var(--fg2);margin-top:4px}
+.doc>.i{width:14px;height:14px;margin-top:3px}
+.cdoc{padding:10px 0;border-bottom:1px solid var(--line)}
+.cdoc .doc{margin-top:0}
+.arg{display:grid;grid-template-columns:248px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.arg .nm{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.arg .pn{font-family:var(--mono);font-size:var(--t-mono);color:var(--fg);overflow-wrap:anywhere}
+.arg .val{min-width:0}
+.arg .mid{margin-top:6px;font-size:var(--t-small);color:var(--fg3)}
+.arg .mid .addr{font-size:13px;color:var(--fg2)}
+.arg .raw{font-family:var(--mono);font-size:var(--t-mono);color:var(--fg);overflow-wrap:anywhere;line-height:1.5}
+.arg .is{color:var(--fg);font-size:var(--t-row);margin-top:4px}
+.arg .is .f3{font-size:var(--t-small)}
+:is(.arg,.props) .ai{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:var(--t-small);color:var(--fg2);line-height:1.6}
+:is(.arg,.props) .ai .byai{flex:none}
+.props>div>.ai{grid-column:1/-1;margin-top:6px}
+.who{display:inline-flex;align-items:center;font-size:var(--t-label);line-height:22px;padding:0 8px;border-radius:var(--r);border:1px solid var(--line2);color:var(--fg3);white-space:nowrap}
+.who.you{color:var(--fg);border-color:var(--fg2);font-weight:590}
+.who.app{color:var(--warn);border-color:rgb(237 161 82 / .45)}
+.arg .who{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.parts{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:0;margin-top:12px;border-left:1px solid var(--line2);padding-left:12px}
+.plabel{grid-column:1/-1;font-size:var(--t-small);color:var(--fg2);padding:2px 0 8px}
+.part{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.part:first-child,.plabel+.part{border-top:0;padding-top:2px}
+.part .pn{font-family:var(--mono);font-size:var(--t-small);color:var(--fg2);overflow-wrap:anywhere}
+.part .pchips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--sans)}
+.part .raw{font-size:var(--t-small)}
+.part .is{font-size:var(--t-small)}
+.part .ai{margin-top:4px}
+details.fixed>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--fg2);font-size:var(--t-small)}
+details.fixed>summary::-webkit-details-marker{display:none}
+details.fixed>summary:hover{color:var(--fg)}
+details.fixed[open]>summary .chev{transform:rotate(90deg)}
+.parts>details.fixed{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.parts>details.fixed[open]::details-content{display:contents}
+.parts>details.fixed>summary{grid-column:1/-1;padding:10px 0;border-bottom:0;border-top:1px solid var(--line)}
+.parts>details.fixed:first-child>summary,.plabel+details.fixed>summary{border-top:0;padding-top:2px}
+@media (max-width:720px){
+  .arg{grid-template-columns:minmax(0,1fr)}
+  .arg .nm{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+}
+
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 8px 16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.row:hover,.ad:hover{background:var(--hover)}
+.row .i{margin-top:4px}
+.row .t{font-weight:590;font-size:var(--t-body)}
+.row .t .grade{font-weight:400;font-size:var(--t-label);color:var(--fg3);margin-right:10px;padding-right:10px;border-right:1px solid var(--line2);vertical-align:1px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row .meta{font-size:var(--t-row);color:var(--fg2);margin-top:6px}
+.row .meta a{margin-left:8px;color:var(--fg2)}
+.row .rec{font-size:var(--t-row);margin-top:8px}
+.row .rec .lbl{color:var(--fg3);margin-right:8px}
+details.more>summary{cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;margin-top:6px;color:var(--fg3);font-size:var(--t-small)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:hover{color:var(--fg)}
+details.more[open]>summary .chev{transform:rotate(90deg)}
+
+.ad{scroll-margin-top:24px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;padding:16px 8px 16px 0;border-bottom:1px solid var(--line)}
+.ad .i{margin-top:4px}
+.ad .nm{font-weight:590}
+.ad .role{color:var(--fg3);font-size:var(--t-small);margin-left:10px}
+.ad .conf{margin-left:10px}
+.ad .reviewed{margin-left:10px;color:var(--fg2)}
+.ad .body{grid-column:2;display:flex;flex-direction:column;gap:8px}
+.srcs{display:flex;flex-direction:column;gap:6px;font-size:var(--t-row)}
+.src{display:flex;flex-direction:column;gap:4px}
+.srcrow{display:flex;gap:8px;align-items:flex-start}
+.ad .srcrow>.i{width:14px;height:14px;margin-top:5px}
+.site{display:flex;gap:6px;align-items:flex-start;padding-left:22px;font-size:var(--t-small);color:var(--fg2)}
+.ad .site .i{width:14px;height:14px;margin-top:3px;flex:none}
+.src .why{padding-left:22px;font-size:var(--t-small);color:var(--fg2)}
+.src .site+.why{padding-left:42px}
+.aisrcs{font-size:var(--t-row);padding-top:8px;border-top:1px solid var(--line)}
+.aisrcs>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;font-size:var(--t-small);color:var(--fg3)}
+.aisrcs>summary::-webkit-details-marker{display:none}
+.aisrcs>summary:hover{color:var(--fg)}
+.aisrcs[open]>summary .chev{transform:rotate(90deg)}
+.aisrcs>div{margin-top:6px;overflow-wrap:anywhere}
+.aisrcs .byai{margin-right:8px}
+.aires{margin-left:8px;font-size:var(--t-small);color:var(--fg3)}
+.res{margin-left:10px;color:var(--fg2)}
+.confirmed{font-size:var(--t-small);color:var(--fg2)}
+details.fold{border-bottom:1px solid var(--line)}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;color:var(--fg2);font-size:var(--t-row)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{color:var(--fg)}
+.chev{color:var(--fg3);transition:transform .15s ease-out}
+details.fold[open]>summary .chev{transform:rotate(90deg)}
+details.fold .ad:last-child{border-bottom:0}
+
+.warnline{display:flex;gap:10px;font-size:var(--t-row);color:var(--fg2);margin-top:14px}
+.ans{margin:0 0 10px;color:var(--fg2)}
+.ans b{color:var(--fg)}
+.cap{margin:8px 0 0;font-size:var(--t-small);color:var(--fg3)}
+.lm{color:var(--warn)}
+.sh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:var(--t-small);color:var(--fg2);margin-top:18px}
+.sc{overflow-x:auto;margin:12px 0 8px}
+.pt2{border-collapse:collapse;width:100%;font-size:var(--t-small);font-variant-numeric:tabular-nums}
+.pt2 th{font-size:var(--t-label);font-weight:400;color:var(--fg3);text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--line2);white-space:nowrap}
+.pt2 td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg2)}
+.pt2 td.what{min-width:200px;color:var(--fg);overflow-wrap:anywhere}
+.pt2 .n{text-align:right}
+.pt2 th{vertical-align:bottom}
+.pt2 th.n{white-space:normal}
+.pt2 td.nw{white-space:nowrap}
+.pt2 td.v{color:var(--fg);font-weight:590}
+.pt2 .tx{min-width:104px}
+@media (max-width:760px){
+  .pt2,.pt2 tbody,.pt2 tr{display:block}
+  .pt2 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pt2 tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .pt2 td,.pt2 td.n{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:3px 0;border-bottom:0;text-align:left}
+  .pt2 td::before{content:attr(data-label);font-size:var(--t-label);font-weight:400;color:var(--fg3)}
+  .pt2 td.nw{white-space:normal}
+  .pt2 td.what{min-width:0}
+}
+@media (max-width:600px){.pg{grid-template-columns:minmax(0,1fr);padding-left:0}}
+.warnline .i{margin-top:4px;color:var(--fg3)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
+ol.steps>li{display:grid;grid-template-columns:32px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line);counter-increment:s}
+ol.steps>li::before{content:counter(s) ".";font-family:var(--mono);color:var(--fg3);font-size:var(--t-row)}
+.cmd{margin:10px 0 0;padding:10px 12px;background:var(--sunk);border:1px solid var(--line2);border-radius:var(--r);overflow-x:auto}
+.cmd code{border:0;padding:0;white-space:pre}
+.then{margin:8px 0 0;font-size:var(--t-row);color:var(--fg2)}
+.hash{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-size:var(--t-row);margin-top:10px}
+.hash span:nth-child(odd){color:var(--fg3)}
+.auto ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:var(--t-row);color:var(--fg2)}
+.auto li{display:flex;gap:10px;align-items:baseline}
+.auto li .i{width:14px;height:14px;color:var(--fg3);align-self:center}
+.ut{border-collapse:collapse;width:100%;margin:16px 0 12px;font-size:var(--t-row)}
+.ut th,.ut td{padding:9px 0;border-bottom:1px solid var(--line);font-weight:400;text-align:left;color:var(--fg2)}
+.ut thead th{font-size:var(--t-label);color:var(--fg3);border-bottom-color:var(--line2)}
+.ut th+td,.ut th+th{text-align:right;font-variant-numeric:tabular-nums}
+.ut tfoot th,.ut tfoot td{color:var(--fg);font-weight:590;border-bottom:0}
+.foot{font-size:var(--t-small);color:var(--fg3);border-top:1px solid var(--line);padding-top:16px}
+.foot code{border:0;padding:0;font-size:13px;color:var(--fg2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path style="stroke:var(--bg)" d="M5 8.2l2 2 4-4.4" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.1" r=".95" fill="currentColor"/></symbol>
+  <symbol id="bad" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path style="stroke:var(--bg)" d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="ask" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.6 1.9"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".9" fill="currentColor"/></symbol>
+  <symbol id="na" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8h5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+<div class="page">
+
+<nav class="rail" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol><li><a href="#review">To review <span class="cnt" data-state="ask"><svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>4</span></a></li><li><a href="#flow">Flow <span class="cnt">3 calls</span></a></li><li><a href="#protocol-uniswap-v4">uniswap-v4</a></li><li><a href="#wallet">Wallet display</a></li><li><a href="#addresses">Addresses <span class="cnt">6 + 4</span></a></li><li><a href="#past">Past transactions</a></li><li><a href="#next">Next steps</a></li><li><a href="#usage">AI usage</a></li></ol>
+</nav>
+
+<div class="main">
+
+<header>
+  <figure class="request"><figcaption>Your request, as you wrote it, when this template was built</figcaption><blockquote>I want to swap USDT to USDC on Uniswap. build me the template and its report
+
+Answers to the AI&#39;s questions:
+- the route is the Uniswap v4 USDC/USDT pool with the StablePair hook
+- I accept that hook being upgradeable (an upgrade makes verify refuse until re-reviewed)
+- few Safe test transactions is acceptable, ship with what exists</blockquote></figure>
+  <h1><span class="aiw" data-ai><span>Swap USDT for USDC on Uniswap v4&#39;s StablePair pool, approvals first</span><span class="byai">AI research</span></span></h1>
+  <span class="opid">uniswap/swap</span>
+  <p class="sub"><span class="aiw" data-ai><span>Sells exactly your USDT amount for at least your USDC minimum in Uniswap v4&#39;s USDC/USDT StablePair pool, through the Universal Router v2.1.2, paid to the Safe. First it lets Permit2 spend unlimited USDT and lets the router spend USDT through Permit2 for 30 days, the steps your Safe has not done. Another pool, route or router is refused.</span><span class="byai">AI research</span></span></p>
+  <ul class="checks">
+    <li data-state="ok" data-line="sources"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>Transaction addresses <span class="n num">6 / 6</span>
+      <span class="tip" tabindex="0" aria-label="Explanation" aria-describedby="t1"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t1" role="tooltip">All 6 addresses are confirmed in at least 2 places: the official page (a github.com file counts as its GitHub organization, a place apart from the docs site), the protocol API, CoinGecko, the registered factory (with each other contract its check asks), the Immunefi bug bounty scope, the pinned SDK package or a shared deployer lists the same address.</span></span></li>
+    <li data-state="ok" data-line="reference"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>Reference addresses <span class="n num">4 / 4</span>
+      <span class="tip" tabindex="0" aria-label="Explanation" aria-describedby="t2"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t2" role="tooltip">These 4 reference addresses need 1 place: the transaction never touches them, and card new only reads a number from them, which you confirm. A wrong price source lowers the minimum, and a pool&#39;s mean price checks it only when the pair has a pool.</span></span></li>
+    <li data-state="ok" data-line="abi"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>Source verified <span class="n num">8 / 8</span>
+      <span class="tip" tabindex="0" aria-label="Explanation" aria-describedby="t3"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t3" role="tooltip">The source verified on Etherscan, compiled again with a pinned compiler, gives exactly the code on chain, so the function definitions used to decode the transaction belong to these contracts. usdc, usdt, chainlink-usdc-usd, chainlink-usdt-usd: compiled again, only the metadata hash differs from the code on chain, so their function selectors and parameter types are proven and they count as passed; their parameter names are not proven. uniswap-v4-pool-manager, stable-pair-hook: no call goes to it directly and no function definition of it decodes anything, so it has no proof and is not counted; the code it runs is compared under &#34;Code unchanged&#34;.</span></span></li>
+    <li data-state="ok" data-line="code"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>Code unchanged <span class="n num">10 / 10</span>
+      <span class="tip" tabindex="0" aria-label="Explanation" aria-describedby="t4"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t4" role="tooltip">At each signing, the program checks that every contract the card uses still runs the code it was researched with. An upgrade or a replacement is stopped. Signing does not touch chainlink-usdc-usd, chainlink-usdt-usd, uniswap-v3-factory, uniswap-v3-usdc-usdt-100; only the report compares their code. No ABI proof compares the code uniswap-v4-pool-manager, stable-pair-hook runs today, so the report reads it at the latest block and compares it with the current code pin.</span></span></li>
+    <li data-state="ok" data-line="params"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>Parameter checks <span class="n num">1 / 1</span>
+      <span class="tip" tabindex="0" aria-label="Explanation" aria-describedby="t5"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t5" role="tooltip">The program changed every bound argument of 1 test transaction one by one, and each must become a MISMATCH; an argument that takes any value must give the same result with another value.</span></span></li>
+    <li data-state="ok" data-line="providers"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>Two providers
+      <span class="tip" tabindex="0" aria-label="Explanation" aria-describedby="t6"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t6" role="tooltip">Every chain read asks two providers; when they disagree, there is no result. Three research reads have one source, and none of them reaches a verdict: past transactions&#39; call traces (drpc), the search for past transactions (a transaction either Alchemy or Etherscan finds counts; only Etherscan searches for an event), and the addresses that ever received a vault&#39;s shares (Alchemy; each one&#39;s balance is still read through both).</span></span></li>
+  </ul>
+  <div class="verdict" data-state="ok"><span class="lbl">Advice</span><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span class="aiw" data-ai><span>Leaves two open USDT allowances to Uniswap contracts, and the pool&#39;s hook can be upgraded by Uniswap governance.</span><span class="byai">AI research: be careful</span></span></div>
+  <details class="tocfold"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Contents</summary>
+    <ol><li><a href="#review">To review <span class="cnt" data-state="ask"><svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>4</span></a></li><li><a href="#flow">Flow <span class="cnt">3 calls</span></a></li><li><a href="#protocol-uniswap-v4">uniswap-v4</a></li><li><a href="#wallet">Wallet display</a></li><li><a href="#addresses">Addresses <span class="cnt">6 + 4</span></a></li><li><a href="#past">Past transactions</a></li><li><a href="#next">Next steps</a></li><li><a href="#usage">AI usage</a></li></ol>
+  </details>
+</header>
+
+<section id="review">
+  <h2>To review <span class="c"> <span class="cnt" data-state="ask"><svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>4</span></span></h2>
+  <p class="lead">The AI checked each item first and gives its advice.</p>
+  <div class="rows">
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>Route: the Uniswap app sends a USDT approval to Permit2, a Permit2 approval to Universal Router v2.1.2 and its execute in one MultiSend; Uniswap&#39;s API routes to v2.1.2 by default.</span><span class="byai">AI research</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Details</summary>
+          <div class="rec"><span class="aiw" data-ai><span>On 2026-12-02 your Safe had neither approval. <a class="aisrc" href="https://developers.uniswap.org/llms.mdx/docs/changelog/completed-notifications/sunset-of-universal-router-2-0-and-2-1-1">source 1</a> <a class="aisrc" href="https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9">source 2</a></span><span class="byai">AI research</span></span></div>
+          <div class="rec"><span class="lbl">Advice</span><span class="aiw" data-ai><span>A swap through another pool, a multi-hop route or another router gets MISMATCH; so does one without the approvals. Ask for that template then.</span><span class="byai">AI research</span></span></div>
+        </details></div>
+    </div>
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>The swap leaves two USDT allowances open: unlimited to Permit2, and 2^160-1 inside Permit2 to the router for 30 days.</span><span class="byai">AI research</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Details</summary>
+          <div class="rec"><span class="aiw" data-ai><span>Only a later execute your Safe itself sends can spend them, and verify checks that transaction. <a class="aisrc" href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/contracts/modules/Permit2Payments.sol">source 1</a> <a class="aisrc" href="https://github.com/Uniswap/permit2/blob/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/src/AllowanceTransfer.sol">source 2</a></span><span class="byai">AI research</span></span></div>
+          <div class="rec"><span class="lbl">Advice</span><span class="aiw" data-ai><span>If you stop swapping USDT on Uniswap, set both allowances back to 0 in a transaction of its own.</span><span class="byai">AI research</span></span></div>
+        </details></div>
+    </div>
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>The StablePair hook is an upgradeable proxy; its admin is the Uniswap Governance Timelock.</span><span class="byai">AI research</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Details</summary>
+          <div class="rec"><span class="aiw" data-ai><span>You accepted this. Its permissions return no amounts, so it sets only the fee. An upgrade changes its code pin, and verify then refuses until it is reviewed again. <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md">source 1</a> <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/src/base/BaseDynamicFeeHook.sol">source 2</a></span><span class="byai">AI research</span></span></div>
+          <div class="rec"><span class="lbl">Advice</span><span class="aiw" data-ai><span>When verify refuses because the hook&#39;s code changed, ask the AI to restudy the hook before you sign.</span><span class="byai">AI research</span></span></div>
+        </details></div>
+    </div>
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI judgment"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>Tests: the pool is so busy that every past-txs search reached back only 8 to 37 days and checked only some senders for a Safe; it found no Safe transaction of this shape.</span><span class="byai">AI research</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Details</summary>
+          <div class="rec"><span class="aiw" data-ai><span>pnpm survey found one, from one Safe, which is the test. <a class="aisrc" href="https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9">source</a></span><span class="byai">AI research</span></span></div>
+          <div class="rec"><span class="lbl">Advice</span><span class="aiw" data-ai><span>Your own first swap is the second real test: run verify on it and read every line.</span><span class="byai">AI research</span></span></div>
+        </details></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>Flow <span class="c">3 calls</span></h2>
+  <p class="lead">Solid lines are the Safe&#39;s calls, the calls the template binds inside them, and flow lines the program saw in past transactions; dashed lines are AI research not checked; green lines are what you get.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 940 280" role="img" aria-labelledby="dt dd">
+    <title id="dt">Transaction flow</title>
+    <desc id="dd">Call 1: the Safe calls approve on usdt. Call 2: the Safe calls approve on permit2. Call 3: the Safe calls execute on universal-router-2-1-2. Result: you get usdc.</desc>
+    <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+    <line class="life" x1="90" y1="58" x2="90" y2="272"/>
+    <rect class="node" x="24" y="14" width="132" height="44" rx="6"/><text class="nodet" x="90" y="34" text-anchor="middle">your Safe</text><text class="nodes" x="90" y="50" text-anchor="middle">sender</text>
+    <line class="life" x1="280" y1="58" x2="280" y2="272"/>
+    <rect class="node" x="214" y="14" width="132" height="44" rx="6"/><text class="nodet" x="280" y="34" text-anchor="middle">usdt</text><text class="nodes" x="280" y="50" text-anchor="middle">token</text>
+    <line class="life" x1="470" y1="58" x2="470" y2="272"/>
+    <rect class="node" x="404" y="14" width="132" height="44" rx="6"/><text class="nodet" x="470" y="34" text-anchor="middle">permit2</text><text class="nodes" x="470" y="50" text-anchor="middle">allowance contract</text>
+    <line class="life" x1="660" y1="58" x2="660" y2="272"/>
+    <rect class="node" x="573" y="14" width="174" height="44" rx="6"/><text class="nodet" x="660" y="34" text-anchor="middle">universal-router-2-1-2</text><text class="nodes" x="660" y="50" text-anchor="middle">router</text>
+    <line class="life" x1="850" y1="58" x2="850" y2="272"/>
+    <rect class="node" x="784" y="14" width="132" height="44" rx="6"/><text class="nodet" x="850" y="34" text-anchor="middle">usdc</text><text class="nodes" x="850" y="50" text-anchor="middle">token</text>
+    <text class="no" x="102" y="90">1</text><text class="fn" x="120" y="90">approve</text>
+    <line class="call" x1="90" y1="104" x2="277" y2="104" marker-end="url(#head)"/>
+    <text class="no" x="102" y="142">2</text><text class="fn" x="120" y="142">approve</text>
+    <line class="call" x1="90" y1="156" x2="467" y2="156" marker-end="url(#head)"/>
+    <text class="no" x="102" y="194">3</text><text class="fn" x="120" y="194">execute</text>
+    <line class="call" x1="90" y1="208" x2="657" y2="208" marker-end="url(#head)"/>
+    <text class="capg" x="104" y="246">you get usdc</text>
+    <line class="gain" x1="850" y1="256" x2="93" y2="256" marker-end="url(#head)"/>
+  </svg>
+  </div>
+  <div class="scrollhint">Scroll the diagram sideways; usdc is at the far right</div>
+  <div class="deciders">
+    <h3>Who decides each value</h3>
+    <dl>
+      <div class="grp"><dt class="gh">You</dt><dd class="defs">
+        <div><span class="who you">you type</span><span>You type it at each signing.</span></div>
+        <div><span class="who you">you pick</span><span>You pick it from a list at each signing.</span></div></dd></div>
+      <div class="grp"><dt class="gh">kiss-sign</dt><dd class="defs">
+        <div><span class="who">computed</span><span>card new computes it from price feeds and pools at each signing, and you check it; with no independent price to use, you type it.</span></div>
+        <div><span class="who">fixed</span><span>The template sets it. Any change is a MISMATCH.</span></div></dd></div>
+      <div class="grp"><dt class="gh">The app</dt><dd class="defs">
+        <div><span class="who app">not checked here</span><span>Another value gives the same result or the transaction fails.</span></div>
+        <div><span class="who app">up to a limit</span><span>Past the limit is a MISMATCH.</span></div></dd></div>
+    </dl>
+  </div>
+  <p class="lead keylead">The transaction&#39;s calls, one by one. Each argument shows who decides it, its value or the rule it must follow, and what it does.</p>
+  
+  <div class="cb">
+    <div class="callh"><span class="no">1</span><span class="fnn"><span class="ct">usdt.</span>approve</span><span class="sel">0x095ea7b3</span></div><div class="cdoc"><div class="doc" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><span class="f3">Docs: </span><a href="https://github.com/ethereum/ERCs/blob/ae65e89408f387ffb47d220879925c4ab384dfc2/ERCS/erc-20.md">ERC-20 standard&#39;s page</a> <span class="f3">the standard defines this function; that does not mean the contract follows the standard</span></span></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 fixed values; any change is a MISMATCH</summary>
+    <div class="arg" data-field="1.approve._spender">
+      <div class="nm"><span class="pn">_spender</span><span class="who">fixed</span></div>
+      <div class="val"><div class="raw">0x000000000022D473030F116dDEE9F6B43aC78BA3</div><div class="is"><a href="#a-permit2">permit2</a></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Permit2, which holds the allowance and lets only spenders the Safe names on it pull USDT.</span></span></div></div>
+    </div>
+    <div class="arg" data-field="1.approve._value">
+      <div class="nm"><span class="pn">_value</span><span class="who">fixed</span></div>
+      <div class="val"><div class="raw">115792089237316195423570985008687907853269984665640564039457584007913129639935</div><div class="is">a fixed value</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Unlimited, as the Uniswap app asks once per token. Permit2 alone cannot move the USDT; the second call names who may.</span></span></div></div>
+    </div>
+      </details>
+  </div>
+  <div class="cb">
+    <div class="callh"><span class="no">2</span><span class="fnn"><span class="ct">permit2.</span>approve</span><span class="sel">0x87517c45</span></div><div class="cdoc"><div class="doc" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><span class="f3">Docs: </span><a href="https://developers.uniswap.org/llms.mdx/docs/protocols/permit2/concepts/allowance-transfer">developers.uniswap.org/llms.mdx/docs/protocols/permit2</a></span></div></div>
+    <div class="arg" data-field="2.approve.token">
+      <div class="nm"><span class="pn">token</span><span class="who you">you pick: token (sell-token)</span></div>
+      <div class="val"><div class="raw">0xdAC17F958D2ee523a2206206994597C13D831ec7</div><div class="is"><a href="#a-usdt">usdt</a> <span class="f3">the token (sell-token) you pick</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The token sold, USDT.</span></span></div></div>
+    </div>
+    <div class="arg" data-field="2.approve.expiration">
+      <div class="nm"><span class="pn">expiration</span><span class="who app">up to a limit</span></div>
+      <div class="val"><div class="is">at most 30 days after the block&#39;s time</div><details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>How it is counted</summary><div class="meta">Exactly 2592000 seconds. The block&#39;s time: for a transaction not yet executed, the latest block verify reads; for an executed one, the block it ran in. Later is a MISMATCH.</div></details>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>When the router&#39;s Permit2 allowance ends. The app sets 30 days; the limit is 30 days after the block verify reads, so no longer-lived allowance passes.</span></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The AI chose the limit of 30 days, not the protocol or its app; the note above says why.</span></span></div></div>
+    </div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 fixed values; any change is a MISMATCH</summary>
+    <div class="arg" data-field="2.approve.spender">
+      <div class="nm"><span class="pn">spender</span><span class="who">fixed</span></div>
+      <div class="val"><div class="raw">0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85</div><div class="is"><a href="#a-universal-router-2-1-2">universal-router-2-1-2</a></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Universal Router v2.1.2, which may pull USDT through Permit2 only from whoever calls its execute.</span></span></div></div>
+    </div>
+    <div class="arg" data-field="2.approve.amount">
+      <div class="nm"><span class="pn">amount</span><span class="who">fixed</span></div>
+      <div class="val"><div class="raw">1461501637330902918203684832716283019655932542975</div><div class="is">a fixed value</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>2^160-1, Permit2&#39;s largest amount, which it never counts down; the app grants this.</span></span></div></div>
+    </div>
+      </details>
+  </div>
+  <div class="cb">
+    <div class="callh"><span class="no">3</span><span class="fnn"><span class="ct">universal-router-2-1-2.</span>execute</span><span class="sel">0x3593564c</span></div><div class="cdoc"><div class="doc" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><span class="f3">Docs: </span><a href="https://developers.uniswap.org/llms.mdx/docs/protocols/universal-router/concepts/commands">developers.uniswap.org/llms.mdx/docs/protocols</a></span></div></div><div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The AI chose to let through at most 22 bytes after the arguments, not the protocol or its app. Why: The Uniswap app appends a 22-byte tag (the text unix and a time) after execute&#39;s arguments in every Safe transaction to this router studied; the router&#39;s code never reads past its three arguments.</span></span></div>
+    <div class="arg" data-field="3.execute.inputs">
+      <div class="nm"><span class="pn">inputs</span></div>
+      <div class="val"><div class="is">2 items</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>One input per command, in order.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">[0]</div><div><div class="is">the arguments of <code>V4_SWAP</code></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The V4_SWAP input: a list of v4 actions and one parameter block per action.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">params</div><div><div class="is">3 items</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The three actions&#39; parameters, in order.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">[0]</div><div><div class="is">the arguments of <code>SETTLE</code></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SETTLE: pays the pool manager the USDT the swap owes.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">currency<div class="pchips"><span class="who you">you pick: token (sell-token)</span></div></div><div><div class="raw">0xdAC17F958D2ee523a2206206994597C13D831ec7</div><div class="is"><a href="#a-usdt">usdt</a> <span class="f3">the token (sell-token) you pick</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The token paid in, USDT.</span></span></div></div></div>
+        <div class="part"><div class="pn">amount<div class="pchips"><span class="who you">you type: amount</span></div></div><div><div class="is">the amount you type <span class="f3">the card holds it; another value in the transaction is a MISMATCH</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Exactly the amount you sell.</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>1 fixed value; any change is a MISMATCH</summary>
+        <div class="part"><div class="pn">payerIsUser<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">true</div><div class="is">fixed to true</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>True: the router pulls the USDT through Permit2 from the Safe, the caller of execute.</span></span></div></div></div>
+      </details>
+      </div></div>
+        <div class="part"><div class="pn">[1]</div><div><div class="is">the arguments of <code>SWAP_EXACT_IN_SINGLE</code></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SWAP_EXACT_IN_SINGLE: sells an exact amount in one pool.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">params</div><div><div class="is">6 parts</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The swap&#39;s parameters: which pool, which way, how much in, the least out.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">poolKey</div><div><div class="is">5 parts</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The pool&#39;s key; these five values give pool id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">currency0<div class="pchips"><span class="who you">you pick: token (buy-token)</span></div></div><div><div class="raw">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div><div class="is"><a href="#a-usdc">usdc</a> <span class="f3">the token (buy-token) you pick</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>USDC, the lower address of the pair.</span></span></div></div></div>
+        <div class="part"><div class="pn">currency1<div class="pchips"><span class="who you">you pick: token (sell-token)</span></div></div><div><div class="raw">0xdAC17F958D2ee523a2206206994597C13D831ec7</div><div class="is"><a href="#a-usdt">usdt</a> <span class="f3">the token (sell-token) you pick</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>USDT, the higher address.</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>3 fixed values; any change is a MISMATCH</summary>
+        <div class="part"><div class="pn">fee<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">8388608</div><div class="is">fixed to 8388608</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>0x800000, the dynamic-fee flag: the hook sets the fee for each swap.</span></span></div></div></div>
+        <div class="part"><div class="pn">tickSpacing<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">1</div><div class="is">fixed to 1</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>1, the StablePair pool&#39;s tick spacing.</span></span></div></div></div>
+        <div class="part"><div class="pn">hooks<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0</div><div class="is"><a href="#a-stable-pair-hook">stable-pair-hook</a></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The StablePair hook; with the other four values it fixes this one pool.</span></span></div></div></div>
+      </details>
+      </div></div>
+        <div class="part"><div class="pn">amountIn<div class="pchips"><span class="who you">you type: amount</span></div></div><div><div class="is">the amount you type <span class="f3">the card holds it; another value in the transaction is a MISMATCH</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Exactly the amount you sell.</span></span></div></div></div>
+        <div class="part"><div class="pn">amountOutMinimum<div class="pchips"><span class="who">computed: minimum to receive</span></div></div><div><div class="is">at least the minimum to receive the program computes <span class="f3">less than this is a MISMATCH; <a href="#next-min-buy">how card new fills it in this report</a></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The router reverts when the swap gives less USDC than this; it must be at least your minimum.</span></span></div></div></div>
+        <div class="part"><div class="pn">minHopPriceX36<div class="pchips"><span class="who app">not checked here</span></div></div><div><div class="is">differs each time <span class="f3">Only the effects check limits it, and only through the card&#39;s amount rules: a value that keeps what the Safe gives and gets within them passes, even if the Safe then gets less. What tests saw: tested with other values: the same result or the transaction fails</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>An optional price floor the router checks after the swap; 0 checks nothing, and any value can only make the swap revert.</span></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Why the template leaves it open: A floor on the swap&#39;s price, scaled by 1e36, that the router checks after the swap; the app sends 0, which checks nothing. Any value can only make the swap revert; the amount out is held by amountOutMinimum, bound to your minimum.</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 fixed values; any change is a MISMATCH</summary>
+        <div class="part"><div class="pn">zeroForOne<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">false</div><div class="is">fixed to false</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>False: the swap sells currency1, USDT, for currency0, USDC.</span></span></div></div></div>
+        <div class="part"><div class="pn">hookData<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">0x</div><div class="is">fixed to 0x</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Empty: data passed to the hook, which the StablePair hook never reads.</span></span></div></div></div>
+      </details>
+      </div></div>
+      </div></div>
+        <div class="part"><div class="pn">[2]</div><div><div class="is">the arguments of <code>TAKE</code></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>TAKE: pays out the USDC the pool owes.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">currency<div class="pchips"><span class="who you">you pick: token (buy-token)</span></div></div><div><div class="raw">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div><div class="is"><a href="#a-usdc">usdc</a> <span class="f3">the token (buy-token) you pick</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The token received, USDC.</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 fixed values; any change is a MISMATCH</summary>
+        <div class="part"><div class="pn">recipient<div class="pchips"><span class="who">fixed</span></div></div><div><div class="is">your Safe</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The Safe.</span></span></div></div></div>
+        <div class="part"><div class="pn">amount<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">0</div><div class="is">fixed to 0</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>0 means all the USDC the pool owes.</span></span></div></div></div>
+      </details>
+      </div></div>
+      </div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>1 fixed value; any change is a MISMATCH</summary>
+        <div class="part"><div class="pn">actions<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">0x0b060e</div><div class="is">fixed to 0x0b060e</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SETTLE (0x0b), SWAP_EXACT_IN_SINGLE (0x06), TAKE (0x0e): pay in, swap in one pool, take out.</span></span></div></div></div>
+      </details>
+      </div></div>
+        <div class="part"><div class="pn">[1]</div><div><div class="is">the arguments of <code>SWEEP</code></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The SWEEP input: sends any USDC left in the router to the Safe.</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">token<div class="pchips"><span class="who you">you pick: token (buy-token)</span></div></div><div><div class="raw">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div><div class="is"><a href="#a-usdc">usdc</a> <span class="f3">the token (buy-token) you pick</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>USDC.</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 fixed values; any change is a MISMATCH</summary>
+        <div class="part"><div class="pn">recipient<div class="pchips"><span class="who">fixed</span></div></div><div><div class="is">your Safe</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The Safe.</span></span></div></div></div>
+        <div class="part"><div class="pn">amountMin<div class="pchips"><span class="who">fixed</span></div></div><div><div class="raw">0</div><div class="is">fixed to 0</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>0: the router normally holds none, since TAKE pays the Safe directly.</span></span></div></div></div>
+      </details>
+      </div></div>
+      </div>
+    </div>
+    <div class="arg" data-field="3.execute.deadline">
+      <div class="nm"><span class="pn">deadline</span><span class="who app">up to a limit</span></div>
+      <div class="val"><div class="is">at most 30 minutes after the block&#39;s time</div><details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>How it is counted</summary><div class="meta">Exactly 1800 seconds. The block&#39;s time: for a transaction not yet executed, the latest block verify reads; for an executed one, the block it ran in. Later is a MISMATCH.</div></details>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The router reverts after this time. The app sets 30 minutes; the limit is 30 minutes after the block verify reads.</span></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>The AI chose the limit of 30 minutes, not the protocol or its app; the note above says why.</span></span></div></div>
+    </div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>1 fixed value; any change is a MISMATCH</summary>
+    <div class="arg" data-field="3.execute.commands">
+      <div class="nm"><span class="pn">commands</span><span class="who">fixed</span></div>
+      <div class="val"><div class="raw">0x1004</div><div class="is">fixed to 0x1004</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Two router commands: V4_SWAP (0x10), then SWEEP (0x04). Any other command list is refused.</span></span></div></div>
+    </div>
+      </details>
+  </div>
+  <h3>After the transaction</h3>
+  <dl class="props">
+    <div><dt>Safe&#39;s usdt</dt><dd class="">the amount you type</dd><dd class="src">exactly the amount you type</dd></div>
+    <div><dt>Safe&#39;s usdc</dt><dd class="pos">at least the minimum to receive the program computes</dd><dd class="src">receives no less than the minimum to receive the program computes; <a href="#next-min-buy">how card new fills it in this report</a></dd></div>
+    <div><dt>usdt allowance for <a href="#a-permit2">permit2</a></dt><dd class="">may remain, any amount</dd><dd class="src">the registry says why this contract may keep an allowance</dd></div>
+    <div><dt>usdt allowance through Permit2 for <a href="#a-universal-router-2-1-2">universal-router-2-1-2</a></dt><dd class="">may remain, any amount</dd><dd class="src">its expiry is kept in Permit2; the verify page shows it</dd></div>
+  </dl>
+</section>
+
+<section id="protocol-uniswap-v4">
+  <h2>uniswap-v4</h2>
+  <p class="intro"><span class="aiw" data-ai><span>Uniswap v4: one PoolManager contract holds every pool; a pool may name a hook contract that runs around its swaps, here the StablePair hook that sets the fee.</span><span class="byai">AI research</span></span></p>
+  <dl class="props two">
+    <div><dt>TVL</dt><dd><span><span class="num">$1.02 B</span></span><span class="sub2">on Ethereum <span class="num">$650.09 M</span></span></dd></div>
+    <div><dt>Listed</dt><dd><span><span class="num">2025-01-29</span></span><span class="sub2">the date DefiLlama first listed it</span></dd></div>
+    <div><dt>proxy</dt><dd><span>3 contracts</span><span class="sub2">read from the code pin</span>
+      <dl class="nest">
+        <div><dt><a href="#a-permit2">permit2</a></dt><dd>not a proxy</dd></div>
+        <div><dt><a href="#a-universal-router-2-1-2">universal-router-2-1-2</a></dt><dd>not a proxy</dd></div>
+        <div><dt><a href="#a-uniswap-v4-pool-manager">uniswap-v4-pool-manager</a></dt><dd>not a proxy</dd></div>
+      </dl></dd></div>
+    <div><dt>Audits</dt><dd><span class="aiw" data-ai><span>v4-core was audited by OpenZeppelin and Trail of Bits, with draft reports from ABDK, Certora and Spearbit; the v4 periphery and Universal Router by OpenZeppelin, with drafts from ABDK and Spearbit; Permit2 by ABDK and ChainSecurity; the StablePair hook by OpenZeppelin (March 2026). The reports are in each repository&#39;s audits folder at the pinned commits. <a class="aisrc" href="https://github.com/Uniswap/v4-core/tree/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits">source 1</a> <a class="aisrc" href="https://github.com/Uniswap/v4-periphery/tree/c6e4754dab11bd38c6f08ac51c3c868569e93d64/audits">source 2</a> <a class="aisrc" href="https://github.com/Uniswap/permit2/tree/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/audits">source 3</a> <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/docs/audits/openzeppelin-stablepair.pdf">source 4</a></span><span class="byai">AI research</span></span></dd></div>
+    <div><dt>Incidents</dt><dd><span>0</span><span class="sub2">DefiLlama hacks listed under this protocol or its parent</span></dd></div>
+  </dl>
+  <p class="srcline">On 2026-12-02 the program read <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://defillama.com/hacks">DefiLlama hacks</a> and the chain. What is tagged AI research, the AI looked up.</p>
+</section>
+
+<section id="wallet">
+  <h2>Wallet display <span class="c">ERC-7730 descriptors</span></h2>
+  <p class="lead">This Safe transaction packs 3 calls with MultiSend, and no descriptor decodes the calls inside, so compare the domain hash and the message hash on the device with the ones on the page <code>verify</code> writes.</p>
+  <dl class="props two">
+    <div><dt>The Safe transaction (SafeTx)</dt><dd>
+      <dl class="nest flat">
+        <div><dt><code>to</code></dt><dd>the official MultiSend, one of these 8 Safe deployments:<span class="addr line">0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761</span><span class="addr line">0x998739BFdAAdde7C933B942a68053933098f9EDa</span><span class="addr line">0x40A2aCCbd92BCA938b02010E17A5b8929b49130D</span><span class="addr line">0xA1dabEF33b3B82c7814B6D82A79e50F4AC44102B</span><span class="addr line">0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526</span><span class="addr line">0x9641d764fc13c8B624c04430C7356C1C7C8102e2</span><span class="addr line">0x218543288004CD07832472D464648173c77D7eB7</span><span class="addr line">0xA83c336B20401Af773B6219BA5027174338D1836</span></dd></div>
+        <div><dt><code>value</code></dt><dd><span class="addr">0</span></dd></div>
+        <div><dt><code>operation</code></dt><dd>Delegate Call (1), to the official MultiSend</dd></div>
+        <div><dt><code>data</code></dt><dd>the calls MultiSend packs, shown only as raw data</dd></div>
+        <div><dt><code>baseGas</code></dt><dd><span class="addr">0</span></dd></div>
+        <div><dt><code>gasPrice</code></dt><dd><span class="addr">0</span></dd></div>
+        <div><dt><code>gasToken</code></dt><dd>none (zero address)</dd></div>
+        <div><dt><code>refundReceiver</code></dt><dd>none (zero address)</dd></div>
+      </dl></dd></div>
+  </dl>
+  <div class="warnline"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>your Safe is a proxy: a Ledger resolves it to safe-1.3.0 or safe-1.4.1 through Ledger&#39;s own server to use these descriptors; a wallet that does not resolve proxies shows only raw data.</span></div>
+  <div class="warnline"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>SafeTx: the wallet does not show <code>safeTxGas</code>, <code>nonce</code>; only the hashes cover them.</span></div>
+  <div class="warnline"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>On a Ledger, first turn on &#34;Transaction hash&#34; in the Ethereum app&#39;s settings: with a descriptor applied, the device shows the domain hash and the message hash only when it is on. Comparing those hashes is the check kiss-sign relies on, however right the decoded fields look.</span></div>
+</section>
+
+<section id="addresses">
+  <h2>Addresses <span class="c">6 + 4</span><span class="tip" tabindex="0" aria-label="About confidence" aria-describedby="t7"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t7" role="tooltip">Each address must be confirmed in at least two places: the official page (a github.com file counts as its GitHub organization, a place apart from the docs site), the protocol API, CoinGecko, the registered factory (with each other contract its check asks), the Immunefi bug bounty scope, the pinned SDK package or a shared deployer lists the same address. High confidence: no result for you to review, an official page among the confirmations, and the code pin confirmed on chain. Medium confidence: no result for you to review, but no official page among the confirmations, or no code pin confirmation. Low confidence: a result for you to review. A source marked &#34;–&#34; had nothing to compare: it does not count as a confirmation, but it is not a problem; a &#34;site&#34; line under a source marked &#34;–&#34; does not change whether that source counts. What the AI also checked does not change the confidence.</span></span></h2>
+  <h3>Addresses the transaction touches 6</h3>
+  <div class="rows">
+    <div class="ad" id="a-uniswap-v4-pool-manager" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">uniswap-v4-pool-manager</span><span class="role"><span class="aiw" data-ai><span>Uniswap v4&#39;s PoolManager, the one contract that holds every v4 pool&#39;s tokens, the StablePair pool&#39;s included</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x000000000004444c5dc75cB358380D2e3dE08A90</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>)</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x000000000004444c5dc75cb358380d2e3de08a90">deployer</a><span class="res">not proven</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page, developers.uniswap.org/deployments</div>
+        <div class="confirmed">No call goes to this contract directly, so it has no ABI proof. At each signing that touches <a href="#a-universal-router-2-1-2">universal-router-2-1-2</a>, the program also checks that its code is still the code pin&#39;s.</div>
+        <details class="aisrcs" open><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 4 places · AI judgment: needs attention</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts deployments/1.md at a pinned commit: under the heading Pool Manager, Address is this address. <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s deployments page lists this address under PoolManager for Ethereum. <a class="aisrc" href="https://developers.uniswap.org/deployments">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s sdk-core addresses.ts at a pinned commit gives this address as v4PoolManagerAddress on mainnet. <a class="aisrc" href="https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/sdk-core/src/addresses.ts">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified PoolManager. find-sources could not prove its creation: it was made by CREATE2 in block 21688329, not by a plain CREATE from 0x48E516B34A1274f49457b9C6182097796D0498Cb. <a class="aisrc" href="https://etherscan.io/address/0x000000000004444c5dc75cB358380D2e3dE08A90#code">source</a></span></span><span class="aires">AI judgment: needs attention</span></div>
+        </details></div>
+    </div>
+    <details class="fold">
+      <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>5 more addresses have no result for you to review</summary>
+    <div class="ad" id="a-usdc" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">usdc</span><span class="role"><span class="aiw" data-ai><span>The token you receive: USDC, issued by Circle</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://developers.circle.com/stablecoins/usdc-contract-addresses">developers.circle.com/stablecoins</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to circle-usdc (compared with <a href="https://defillama.com/protocol/circle-usdc">DefiLlama</a>)</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x95ba4cf87d6723ad9c0db21737d862be80e93911">deployer 0x95Ba4cF87D6723ad9C0Db21737D862bE80e93911</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page, CoinGecko</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 3 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Circle&#39;s USDC contract addresses page lists this address next to Ethereum under Mainnet. <a class="aisrc" href="https://developers.circle.com/stablecoins/usdc-contract-addresses">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>CoinGecko&#39;s coin usd-coin lists this address on Ethereum. <a class="aisrc" href="https://www.coingecko.com/en/coins/usd-coin">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified FiatTokenProxy, creator 0x95Ba4cF87D6723ad9C0Db21737D862bE80e93911. <a class="aisrc" href="https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-usdt" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">usdt</span><span class="role"><span class="aiw" data-ai><span>The token you sell: USDT, issued by Tether</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0xdAC17F958D2ee523a2206206994597C13D831ec7</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://tether.to/en/supported-protocols/">tether.to/en/supported-protocols</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to tether (compared with <a href="https://defillama.com/protocol/tether">DefiLlama</a>)</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://www.coingecko.com/en/coins/tether">CoinGecko</a></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x36928500bc1dcd7af6a2b4008875cc336b927d57">deployer 0x36928500Bc1dCd7af6a2B4008875CC336b927D57</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page, CoinGecko</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 3 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Tether&#39;s supported protocols page shows this address as the USD₮ contract address on Ethereum. <a class="aisrc" href="https://tether.to/en/supported-protocols/">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>CoinGecko&#39;s coin tether lists this address on Ethereum. <a class="aisrc" href="https://www.coingecko.com/en/coins/tether">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified TetherToken, creator 0x36928500Bc1dCd7af6a2B4008875CC336b927D57. <a class="aisrc" href="https://etherscan.io/address/0xdAC17F958D2ee523a2206206994597C13D831ec7#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-permit2" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">permit2</span><span class="role"><span class="aiw" data-ai><span>Uniswap&#39;s Permit2: holds the Safe&#39;s USDT allowance and lets only the spenders the Safe names on it move USDT</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x000000000022D473030F116dDEE9F6B43aC78BA3</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>)</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0xd32ff78579352ca78f416120a9f68b65c410871b">deployer 0xD32Ff78579352cA78f416120A9f68b65c410871b</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page, developers.uniswap.org/deployments</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 4 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts deployments/1.md at a pinned commit: under the heading Permit2, Address is this address. <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s deployments page lists this address under Permit2 for Ethereum. <a class="aisrc" href="https://developers.uniswap.org/deployments">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>universal-router&#39;s DeployMainnet.s.sol at a pinned commit sets permit2 to this address. <a class="aisrc" href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/script/deployParameters/DeployMainnet.s.sol">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified Permit2, created in transaction 0xf2f1fe96c16ee674bb7fcee166be52465a418927d124f5f1d231b36eae65d377 sent by 0xD32Ff78579352cA78f416120A9f68b65c410871b. <a class="aisrc" href="https://etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-stable-pair-hook" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">stable-pair-hook</span><span class="role"><span class="aiw" data-ai><span>Uniswap Labs&#39; StablePair hook: sets the USDC/USDT pool&#39;s fee before each swap; an upgradeable proxy</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md">github.com/Uniswap/v4-hooks-public</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments">developers.uniswap.org/llms.mdx/docs/protocols</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>)</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0xe49acc3b16c097ec88dc9352ce4cd57ab7e35b95">deployer 0xE49ACc3B16c097ec88Dc9352CE4Cd57aB7e35B95</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page, developers.uniswap.org/llms.mdx/docs/protocols</div>
+        <div class="confirmed">No call goes to this contract directly, so it has no ABI proof. At each signing whose card uses it, the program checks that its code is still the code pin&#39;s.</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 5 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/v4-hooks-public README at a pinned commit: StablePairHook, Ethereum row, proxy (hook) is this address, implementation 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000. <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s StablePair deployments page lists this address as StablePairHook (hook) on Ethereum, and the USDC/USDT pool id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634 with tickSpacing 1 and the dynamic fee flag. <a class="aisrc" href="https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s deployments page lists this address under StablePairHook for Ethereum. <a class="aisrc" href="https://developers.uniswap.org/deployments">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>The PoolManager&#39;s Initialize log for this pool id names this hook, USDC, USDT, fee 0x800000 and tickSpacing 1 (block 25947644). <a class="aisrc" href="https://etherscan.io/tx/0x114c707c6d8de91faf911387766f977e8958b9b2b9dcb25c2bf21a692d6330dd#eventlog">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified ERC1967Proxy, created in transaction 0x09688cef7e724472f0d822cec48fcc47ecca5ddb9365488bd0d44345f2490ff7 by 0xE49ACc3B16c097ec88Dc9352CE4Cd57aB7e35B95, which also created its StablePairHook implementation. <a class="aisrc" href="https://etherscan.io/address/0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-universal-router-2-1-2" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">universal-router-2-1-2</span><span class="role"><span class="aiw" data-ai><span>Uniswap&#39;s Universal Router v2.1.2, the contract the Uniswap app&#39;s swap transaction calls</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>)</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts">github.com/Uniswap/sdks</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v4 (compared with <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x2179a60856e37dfeaaca0ab043b931fe224b27b6">deployer 0x2179a60856E37dfeAacA0ab043B931fE224b27B6</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page + github.com/Uniswap/sdks (github.com/uniswap), developers.uniswap.org/deployments</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 5 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts deployments/1.md at a pinned commit: under the heading Universal Router (v2.1.2), Address is this address. <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s deployments page lists this address under UniversalRouter for Ethereum. <a class="aisrc" href="https://developers.uniswap.org/deployments">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>universal-router&#39;s deploy-addresses/mainnet.json at a pinned commit names it UniversalRouterV2_1_2. <a class="aisrc" href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/deploy-addresses/mainnet.json">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s SDK constants.ts at a pinned commit gives this address for UniversalRouterVersion.V2_1_2 on mainnet. <a class="aisrc" href="https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified UniversalRouter, created in transaction 0x350510f7398242ffc778c086ae6bbe9cc744c33a04468f1a7978e54164638257 sent by 0x2179a60856E37dfeAacA0ab043B931fE224b27B6, the sender that also created Universal Router v2.0. <a class="aisrc" href="https://etherscan.io/address/0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    </details>
+  </div>
+  <h3>Reference addresses 4 (not in the transaction)</h3>
+  <p class="lead">When you fill in the card, the program reads prices from these addresses. The transaction never touches them.</p>
+  <div class="rows">
+    <div class="ad" id="a-uniswap-v3-usdc-usdt-100" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">uniswap-v3-usdc-usdt-100</span><span class="role"><span class="aiw" data-ai><span>Uniswap v3 USDC/USDT 0.01% pool, a second price for card new. minLiquidity 6,660,000,000,000: just under the lowest measured over a year (stressed day), so it prices in a stress like that.</span><span class="byai">AI research</span></span><span class="conf">medium confidence</span></span></div>
+      <div class="body"><span class="addr">0x3416cF6C708Da44DB2624D63ea0AAef7113527C6</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Factory.sol">github.com/Uniswap/v3-core</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v3 (compared with <a href="https://defillama.com/protocol/uniswap-v3">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>newest version (main): address not listed</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://etherscan.io/address/0x1f98431c8ad98523631ae4a59f267346ea31f984">factory</a></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x3416cf6c708da44db2624d63ea0aaef7113527c6">deployer</a><span class="res">not proven</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 1 place: factory</div>
+        <div class="confirmed">Needs 1 place: it is the price source for the minimum to receive, and you confirm the number card new prints.</div>
+        <details class="aisrcs" open><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 3 places · AI judgment: needs attention</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>The factory&#39;s getPool(USDC, USDT, 100) answers this address, through both providers. <a class="aisrc" href="https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Factory.sol">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>2026-12-02, pnpm pool-depth uniswap-v3-usdc-usdt-100 --auto --min 6660000000000: calm 38828779206544468 (block 25546713), stressed 5248584604871476 (block 26309913), lowest 289240846653878, 30 min; 0 of 366 days under. With --blocks 25546713,26301108: 6660026988514. <a class="aisrc" href="https://etherscan.io/address/0x3416cF6C708Da44DB2624D63ea0AAef7113527C6">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>No official page lists the pool&#39;s address; Etherscan shows a verified UniswapV3Pool. <a class="aisrc" href="https://etherscan.io/address/0x3416cF6C708Da44DB2624D63ea0AAef7113527C6#code">source</a></span></span><span class="aires">AI judgment: needs attention</span></div>
+        </details></div>
+    </div>
+    <details class="fold">
+      <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>3 more addresses have no result for you to review</summary>
+    <div class="ad" id="a-chainlink-usdc-usd" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">chainlink-usdc-usd</span><span class="role"><span class="aiw" data-ai><span>Chainlink&#39;s USDC / USD feed, which card new reads to compute the least USDC or USDT to receive.</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">github.com/smartcontractkit/hardhat-chainlink</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to chainlink-requests (compared with <a href="https://www.coingecko.com/en/coins/chainlink">CoinGecko</a>, <a href="https://github.com/smartcontractkit">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://immunefi.com/bug-bounty/chainlink/">Immunefi bug bounty scope</a><span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x536ee6348b3790ec74c21fcbe3d990066e9b8ec7">deployer 0x536Ee6348B3790EC74c21FCbe3D990066E9B8eC7</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 1 place: official page</div>
+        <div class="confirmed">Needs 1 place: it is the price source for the minimum to receive, and you confirm the number card new prints.</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 3 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Chainlink&#39;s DataFeeds.json in smartcontractkit/hardhat-chainlink: USDC / USD, chain 1, proxyAddress is this address. <a class="aisrc" href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Chainlink&#39;s feed list (vercel host its docs load): USDC / USD, heartbeat 82800 s, deviation 0.25%, 8 decimals, attributeType cex_price. <a class="aisrc" href="https://reference-data-directory.vercel.app/feeds-mainnet.json">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>On chain, description() answers USDC / USD and decimals() 8. Etherscan: verified EACAggregatorProxy. <a class="aisrc" href="https://etherscan.io/address/0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-chainlink-usdt-usd" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">chainlink-usdt-usd</span><span class="role"><span class="aiw" data-ai><span>Chainlink&#39;s USDT / USD feed, which card new reads to compute the least USDC or USDT to receive.</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x3E7d1eAB13ad0104d2750B8863b489D65364e32D</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">github.com/smartcontractkit/hardhat-chainlink</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to chainlink-requests (compared with <a href="https://www.coingecko.com/en/coins/chainlink">CoinGecko</a>, <a href="https://github.com/smartcontractkit">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://immunefi.com/bug-bounty/chainlink/">Immunefi bug bounty scope</a><span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x536ee6348b3790ec74c21fcbe3d990066e9b8ec7">deployer 0x536Ee6348B3790EC74c21FCbe3D990066E9B8eC7</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 1 place: official page</div>
+        <div class="confirmed">Needs 1 place: it is the price source for the minimum to receive, and you confirm the number card new prints.</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 3 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Chainlink&#39;s DataFeeds.json in smartcontractkit/hardhat-chainlink: USDT / USD, chain 1, proxyAddress is this address. <a class="aisrc" href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Chainlink&#39;s feed list (vercel host its docs load): USDT / USD, heartbeat 86400 s, deviation 0.25%, 8 decimals, attributeType cex_price. <a class="aisrc" href="https://reference-data-directory.vercel.app/feeds-mainnet.json">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>On chain, description() answers USDT / USD and decimals() 8. Etherscan: verified EACAggregatorProxy. <a class="aisrc" href="https://etherscan.io/address/0x3E7d1eAB13ad0104d2750B8863b489D65364e32D#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-uniswap-v3-factory" data-state="ok">
+      <svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg>
+      <div><span class="nm">uniswap-v3-factory</span><span class="role"><span class="aiw" data-ai><span>Uniswap v3&#39;s factory, asked whether it made the USDC/USDT pool card new reads.</span><span class="byai">AI research</span></span><span class="conf">high confidence</span></span></div>
+      <div class="body"><span class="addr">0x1F98431c8aD98523631AE4a59f267346ea31F984</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/064a8db9b34117c3abb9d7ca90ff51f91430e83d/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v3 (compared with <a href="https://defillama.com/protocol/uniswap-v3">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>, <a href="https://github.com/uniswap">GitHub verified domains</a>)</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>newest version (main) lists it too</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="pass"><use href="#ok"/></svg><span>site belongs to uniswap-v3 (compared with <a href="https://defillama.com/protocol/uniswap-v3">DefiLlama</a>, <a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>)</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span>Immunefi bug bounty scope<span class="res">address not listed</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="nothing to compare"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x6c9fc64a53c1b71fb3f9af64d1ae3a4931a5f4e9">deployer 0x6C9FC64A53c1b71FB3f9Af64d1ae3A4931A5f4E9</a><span class="res">no confirmed contract shares it</span></span></span></div></div>
+        <div class="confirmed">Confirmed in 2 places: official page, developers.uniswap.org/deployments</div>
+        <div class="confirmed">Needs 1 place: it supports the price source for the minimum to receive, and you confirm the number card new prints.</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI also checked 3 places · AI judgment: no problem</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts deployments/1.md at a pinned commit: Uniswap V3 Factory is this address. <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/064a8db9b34117c3abb9d7ca90ff51f91430e83d/deployments/1.md">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap&#39;s deployments page lists this address for Ethereum. <a class="aisrc" href="https://developers.uniswap.org/deployments">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan: verified UniswapV3Factory, creator 0x6C9FC64A53c1b71FB3f9Af64d1ae3A4931A5f4E9. <a class="aisrc" href="https://etherscan.io/address/0x1F98431c8aD98523631AE4a59f267346ea31F984#code">source</a></span></span><span class="aires">AI judgment: no problem</span></div>
+        </details></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section id="past">
+  <h2>Past transactions</h2>
+  <h3>1. Has this template&#39;s transaction worked before?</h3>
+  <p class="ans"><b>Not by a Safe, in what was studied.</b> EOA: 43 times, from 43 addresses, each sending one of the template&#39;s calls. The newest: 2026-12-01. All of them succeeded. The newest 3: <a href="https://etherscan.io/tx/0xad817f036d6ecaffaf6cbc740d13bf705be17ea57ad1dc9c1f25ebb655692746">0xad817f03…</a> <a href="https://etherscan.io/tx/0x461bdfe531a55c25ab01334d7dc9437743859d323c46025635e84feed6a862e7">0x461bdfe5…</a> <a href="https://etherscan.io/tx/0x481dc5d832ce8c49ef6c364a406d6d86960b7d96e7db00e69e3bdb3577c6e54f">0x481dc5d8…</a></p>
+  <h3>2. What values are normal in what the app fills?</h3>
+  <div class="sh"><code>expiration</code><span>how far ahead it was set, counted from the block the transaction ran in</span></div><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">Transactions</th><th scope="col" class="n">Count</th><th scope="col" class="nw v">Shortest</th><th scope="col" class="nw v">Half at or under</th><th scope="col" class="nw v">Longest</th></tr></thead><tbody>
+    <tr><td class="what" data-label="Transactions"><span>Safe, matches the template</span></td><td class="n" data-label="Count"><span><span class="num">0</span></span></td><td class="nw v" data-label="Shortest"><span>none</span></td><td class="nw v" data-label="Half at or under"><span>none</span></td><td class="nw v" data-label="Longest"><span>none</span></td></tr>
+    <tr><td class="what" data-label="Transactions"><span>Safe, differs elsewhere</span></td><td class="n" data-label="Count"><span><span class="num">21</span></span></td><td class="nw v" data-label="Shortest"><span><span class="num">56 years 349 days before</span></span></td><td class="nw v" data-label="Half at or under"><span><span class="num">7 days</span></span></td><td class="nw v" data-label="Longest"><span><span class="num">30 days</span></span></td></tr>
+    <tr><td class="what" data-label="Transactions"><span>EOA, its call matches the template</span></td><td class="n" data-label="Count"><span><span class="num">1</span></span></td><td class="nw v" data-label="Shortest"><span><span class="num">29 days 23 hours</span></span></td><td class="nw v" data-label="Half at or under"><span><span class="num">30 days</span></span></td><td class="nw v" data-label="Longest"><span><span class="num">30 days</span></span></td></tr>
+    <tr><td class="what" data-label="Transactions"><span>EOA, differs elsewhere</span></td><td class="n" data-label="Count"><span><span class="num">7</span></span></td><td class="nw v" data-label="Shortest"><span><span class="num">59 minutes 27 seconds</span></span></td><td class="nw v" data-label="Half at or under"><span><span class="num">30 days</span></span></td><td class="nw v" data-label="Longest"><span><span class="num">8,925,456 years 9 days</span></span></td></tr></tbody></table></div>
+  <p class="cap">Template limit: <b class="lm">30 days</b>. Longer is a MISMATCH.</p>
+  <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Exact numbers</summary><div class="meta"><code>approve.expiration</code>, in seconds: Safe, differs elsewhere: -1796097983 / 604766 / 2591977; EOA, its call matches the template: 2591984 / 2591984 / 2591984; EOA, differs elsewhere: 3567 / 2591511 / 281473181190592</div></details>
+  <div class="sh"><code>minHopPriceX36</code><span>the value that was set</span></div><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">Value</th><th scope="col" class="n">Safe, matches the template</th><th scope="col" class="n">EOA, differs elsewhere</th></tr></thead><tbody>
+    <tr><td class="what" data-label="Value"><span><span class="num">0</span></span></td><td class="n" data-label="Safe, matches the template"><span><span class="num">0</span></span></td><td class="n" data-label="EOA, differs elsewhere"><span><span class="num">1</span></span></td></tr></tbody></table></div>
+  <div class="sh"><code>deadline</code><span>how far ahead it was set, counted from the block the transaction ran in</span></div><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">Transactions</th><th scope="col" class="n">Count</th><th scope="col" class="nw v">Shortest</th><th scope="col" class="nw v">Half at or under</th><th scope="col" class="nw v">Longest</th></tr></thead><tbody>
+    <tr><td class="what" data-label="Transactions"><span>Safe, matches the template</span></td><td class="n" data-label="Count"><span><span class="num">0</span></span></td><td class="nw v" data-label="Shortest"><span>none</span></td><td class="nw v" data-label="Half at or under"><span>none</span></td><td class="nw v" data-label="Longest"><span>none</span></td></tr>
+    <tr><td class="what" data-label="Transactions"><span>EOA, differs elsewhere</span></td><td class="n" data-label="Count"><span><span class="num">1</span></span></td><td class="nw v" data-label="Shortest"><span><span class="num">29.2 minutes</span></span></td><td class="nw v" data-label="Half at or under"><span><span class="num">29.2 minutes</span></span></td><td class="nw v" data-label="Longest"><span><span class="num">29.2 minutes</span></span></td></tr></tbody></table></div>
+  <p class="cap">Template limit: <b class="lm">30 minutes</b>. Longer is a MISMATCH.</p>
+  <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>Exact numbers</summary><div class="meta"><code>execute.deadline</code>, in seconds: EOA, differs elsewhere: 1752 / 1752 / 1752</div></details>
+  <h3>3. How did the others differ?</h3>
+  <p class="ans">120 transactions did something this template refuses.</p>
+  <p class="ans"><span class="aiw" data-ai><span>Most swaps in this pool are multi-hop EOA routes; Safes approving USDT to Permit2 mostly used other apps. No search traced this exact swap.</span><span class="byai">AI research</span></span></p>
+  <details class="fold"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><span>Show the 28 kinds of difference</span></summary><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">What was different</th><th scope="col" class="n">Safe</th><th scope="col" class="n">EOA</th><th scope="col" class="nw">Newest</th><th scope="col" class="tx">Examples (up to 3)</th></tr></thead><tbody>
+    <tr><td class="what" data-label="What was different"><span><code>approve._value</code> was 30 other values, the template wants <span class="addr">uint256 max (2^256 - 1)</span></span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">46</span></span></td><td class="nw" data-label="Newest"><span>2026-12-02</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x8055079def7a047fcfc0aba09507e5bb47c04845879b5b0a6a3759aae56ceb22">0x8055079d…</a> <a href="https://etherscan.io/tx/0xe4db1324de3b5d276e1dac04f81d7173b8a6a5cca8826866bf3a04854a9814e6">0xe4db1324…</a> <a href="https://etherscan.io/tx/0xc507786aa027f2fc4625f8bcc9cc1299f1058d095085d7ce9071bbba6409a2a7">0xc507786a…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>A delegatecall to a contract that is not the official MultiSend</span></td><td class="n" data-label="Safe"><span><span class="num">24</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x17f6e49a487c5cee8e2719f626b584177b9d35cdfc07cf3e15b1006205a916fa">0x17f6e49a…</a> <a href="https://etherscan.io/tx/0x0c4b21bbc9d22f5a37461b3161df38bf4d7cc770b670a7761ff5eb416326a946">0x0c4b21bb…</a> <a href="https://etherscan.io/tx/0x7a7371d083f3039bbc5b21b92df5eae90c178d56a8d140c901afdde3ceffa956">0x7a7371d0…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 4 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">5</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x6482def4cce1300d709d3cc33760d5dacdcf513dc5fc310adb3888f96620b572">0x6482def4…</a> <a href="https://etherscan.io/tx/0x59d5b72645e98fc1f4c6f6ab7f6f4a7540ffbd4b3105ed946718f47789c8e0c3">0x59d5b726…</a> <a href="https://etherscan.io/tx/0xcd2aeb886c9f0c9f5cf5d76f5b19b31a1fdd7e8d8f1fbc13f054edfab81986c1">0xcd2aeb88…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 3 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">5</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x1da7fe6e37a74c44387063e8b03081b2679c38307dd7aff296ee6e8a0ff1deea">0x1da7fe6e…</a> <a href="https://etherscan.io/tx/0xceda8e76f1899e8630fd529a076aa901caab8c62313c5678bde2a1117284a54f">0xceda8e76…</a> <a href="https://etherscan.io/tx/0x86ba8b8760aae136fd760bc5050fb7e914ff4697a743ce3b9ce32a5084d2f293">0x86ba8b87…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>approve.amount</code> was 3 other values, the template wants <span class="addr">uint160 max (2^160 - 1)</span></span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">4</span></span></td><td class="nw" data-label="Newest"><span>2026-11-27</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x1f87e991e94414496a6349d601ccae1ae5432fd03e55c7cdfc99d0a027458084">0x1f87e991…</a> <a href="https://etherscan.io/tx/0x0826457b239344db0de9e6fa94f6e7d4f75562b7fc80a64ed23e68cfe7e80555">0x0826457b…</a> <a href="https://etherscan.io/tx/0x2deebd5c0ea41cdb7478a8de847008e9f7afa47c7e66cc295f5b4f10d8230b95">0x2deebd5c…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>No <code>approve</code> in it: only <code>permit2.approve → universal-router-2-1-2.execute</code></span></td><td class="n" data-label="Safe"><span><span class="num">3</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x6c219354d9fd02da6489e979e493bfdec0b9bbbbdc799de827a680b758c8c558">0x6c219354…</a> <a href="https://etherscan.io/tx/0xcbf4698671aa806947e71c748b95cba584f296e130d82655b2244c787ff6f164">0xcbf46986…</a> <a href="https://etherscan.io/tx/0x1ba17b32dd0b1c5659b7054dc55a199b91fcd1e13e67e11f5719f8a63b3fba01">0x1ba17b32…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>approve.spender</code> was 2 other addresses, not the template&#39;s universal-router-2-1-2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">3</span></span></td><td class="nw" data-label="Newest"><span>2026-11-29</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xa26a3c904a26aa783488a70fb8df769c1e9cc01c108a7a999da9a462cc69ec49">0xa26a3c90…</a> <a href="https://etherscan.io/tx/0x8a084aef773ed299b0d45b337f747ac22a6565ac4174f14b64189bf810e526f3">0x8a084aef…</a> <a href="https://etherscan.io/tx/0xd4a9ce178d122e13da7baa97b3e67bb21b5150e433327e5529a9d921475f1514">0xd4a9ce17…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>A batch of more than 4 calls</span></td><td class="n" data-label="Safe"><span><span class="num">3</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x4f581cee4e138c9c5cf2fdb86281a04e538f3a81a254cb4292c446ad9285b6b6">0x4f581cee…</a> <a href="https://etherscan.io/tx/0x958db22edbf56045c24546220e07d75b9742b8f23ca3b6799c9d10325d31bfc7">0x958db22e…</a> <a href="https://etherscan.io/tx/0x1a3cc8167b9585d983b8eecce3756389cb54850333479377159db2bf0bb5b736">0x1a3cc816…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 7 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">3</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x1836a53a2c066684c25063395aeb14ff7ce52646aec1c5ee60dacd093bd13d9e">0x1836a53a…</a> <a href="https://etherscan.io/tx/0x21760d99d5b94fcc63996c6fd9cf1fff2c96b7bd5ae90a7b4e290491b38c3e1e">0x21760d99…</a> <a href="https://etherscan.io/tx/0x8ddb4ecef2bcd5b28550131a063e3681e412775a16698ece567c38bf28aa4d53">0x8ddb4ece…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 1 item; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-25</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x40c5a0718978da6bb0682722230e13e601d4a9d1143a3c9db59530385ca12487">0x40c5a071…</a> <a href="https://etherscan.io/tx/0x2717668381eea7e63298c4ca32207a9b01136984503f01fa053bf8c49221e4bb">0x27176683…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>to</code> was 2 other addresses, not the template&#39;s usdt</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-27</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x7b28fc54a30e6bfa1fa23400a5fc2d29b512ed75d657c58ae602b36f7e0582f6">0x7b28fc54…</a> <a href="https://etherscan.io/tx/0x335f4ad12cd5f58413ab8b993f6c6955700f61bd5a6fc98a2e0c73d388388846">0x335f4ad1…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 3 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x371a402eb852d4eea393180950c2372960f44f590c5914e33b6ae657e2091482">0x371a402e…</a> <a href="https://etherscan.io/tx/0xb389e206b46218f71a001e362b06c04c9b24c1cb3427eb4cb6d5984a7316d0f0">0xb389e206…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 5 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">2</span></span></td><td class="nw" data-label="Newest"><span>2026-11-28</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xf07ffc0d795ebb19d234963dd803dddbc7d78b62ae1e1485460d3bfefda9df8f">0xf07ffc0d…</a> <a href="https://etherscan.io/tx/0x1bd412746fa2d8facfc261e2b5825146a474345338672f0451d0c35b01508093">0x1bd41274…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>No <code>approve, execute</code> in it: only <code>usdt.approve</code></span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xe437e1b48db860aa9d3d86975852437ff8cb72d9576989c6d0f6801166c91662">0xe437e1b4…</a> <a href="https://etherscan.io/tx/0x282b450a82a234c056e9c04176b186179ec16d555afd0b66931780cdd159a659">0x282b450a…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 9 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x456a3c8d4169cc2e99567b3b4cf204eaa7fd3c41834747e967ea54e278882c10">0x456a3c8d…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 6 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x31d06aafbe36e7d3baf41d708c35ae89961eff6a4c57b50ade07aeeec209c04f">0x31d06aaf…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>The data is not the standard encoding of <code>V4_SWAP(bytes,bytes[])</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xacda9dcba029e671d5210ed2fbe8fb8998744313f32f1b6dcbdf5ce92308180e">0xacda9dcb…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>Called other functions: <code>0xcf5104D094e3864CfCBDa43B82e1cEFD26A016eB.approve → 0xcf5104D094e3864CfCBDa43B82e1cEFD26A016eB.approve → 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE.0x5fd9ae2e</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-12</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xde4f997c59614c50dfdf5ccf1eff48e231823e6469213a1a2f3bfcd4ce6b530e">0xde4f997c…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>Called other functions: <code>permit2.approve → 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-24</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x899e8804f680c4e2cc9aee1e53d7a8583fda13ab864962643e2e3dc564cf72e5">0x899e8804…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>Called other functions: <code>0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84.approve → 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE.0x5fd9ae2e</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-25</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xecc6088e9bbd65d94850c422a0a02f0c2c276938c3af40d75f101d82e21031a7">0xecc6088e…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 8 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="Newest"><span>2026-11-25</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xab976644b4acc74a07699b4ed11c3b3583048f97b6fba076b69733d4299dea06">0xab976644…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs[0].V4_SWAP.params</code> has 8 items; the template has 3</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="Newest"><span>2026-11-27</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x1ea406ef4398b11b3ccab746d8a2cb6e01574f1c6fdbc0b3552358a39afcfefd">0x1ea406ef…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 6 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="Newest"><span>2026-11-28</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x0a976b1f8b3ee0c2e2403f1efd1bb23755808d4746f1c0bb71885aa8ebf3f240">0x0a976b1f…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs</code> has 10 items; the template has 2</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="Newest"><span>2026-11-29</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xa753bd28bf2eb75f55b4e3c190e01ffbbb1da231e97dbd7a029d6fcbe8a50c24">0xa753bd28…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs[0].V4_SWAP.params</code> has 4 items; the template has 3</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="Newest"><span>2026-11-30</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x68625842226a54850fceec307c6f42f0e6da06ed31382b573fb2be7cd136d23d">0x68625842…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span><code>execute.inputs[0].V4_SWAP.params[0].SETTLE.currency</code> differs from <code>execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1</code>; the template wants them the same</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="Newest"><span>2026-12-01</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x8d9dcd265c5a46bb580395039c01b3b49552e3179f067c8fe87185955048e272">0x8d9dcd26…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>Called other functions: <code>0xEe826eDbf34f4f33DAd062405d7FbFDFdf405205 (no function: 1 bytes of data) → usdt.approve → usdt.approve</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-21</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0xad58c7bd240bb9cdfa20e79c294c0661b31de10daa1c2f03e043b1c721c9781d">0xad58c7bd…</a></span></td></tr>
+    <tr><td class="what" data-label="What was different"><span>Called other functions: <code>usdt.approve → 0xe41c726421007e133a59365432fE886a73B45126.0xca931073</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="Newest"><span>2026-11-30</span></td><td class="tx" data-label="Examples (up to 3)"><span><a href="https://etherscan.io/tx/0x43d9f625e39bb250c4bacb45df9bdd6a890371f490e479063ddaa4feb7467d9a">0x43d9f625…</a></span></td></tr></tbody></table></div>
+  </details>
+  <details class="fold"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><span>How the program searched</span></summary>
+  <h3>Search of permit2 Approval: 19390 found, 240 studied, all 10 with a proven Safe party</h3>
+  <p class="cap">Every transaction from block 26467449 (2026-11-22) to block 26540263 (2026-12-02) was searched, newest first, 72815 blocks, about 10 days 3 hours, with no gap; the search stops at its cap of 50 pages of 1,000, so the year&#39;s older transactions were not searched. Only Etherscan searches an event, and found <span class="num">19390</span>; Alchemy&#39;s eth_getLogs reads at most 10 blocks at a time on the free plan.</p>
+  <p class="cap">These transactions were found through event logs, and a failed transaction leaves none.</p>
+  <p class="cap">229 more are other operations, not counted: <code>0x881D40237659C251811CEC9c364ef91dC08D300C.0x5f575529</code> 122, <code>0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108.0x765e827f</code> 7, <code>0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3.0xcef6d209</code> 4, <code>0xb5DE4ACC9b60be5DBAe63CA4bE460f5b20950EBb.0x99e1d016</code> 2, and others.</p>
+  <h3>Search of permit2 Approval: 27847 found, 240 studied, all 123 with a proven Safe party</h3>
+  <p class="cap">Every transaction from block 26271617 (2026-10-25) to block 26540304 (2026-12-02) was searched, newest first, 268688 blocks, about 37 days 10 hours, with no gap; the search stops at its cap of 50 pages of 1,000, so the year&#39;s older transactions were not searched. Only Etherscan searches an event, and found <span class="num">27847</span>; Alchemy&#39;s eth_getLogs reads at most 10 blocks at a time on the free plan.</p>
+  <p class="cap">218 more are other operations, not counted: <code>0x881D40237659C251811CEC9c364ef91dC08D300C.0x5f575529</code> 62, <code>0xc953972Cd006d1f12686fd7185c6D443b15900Cd.0x7a1a0d66</code> 27, <code>0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66</code> 24, <code>0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699.0x3aada4d2</code> 22, and others.</p>
+  <h3>Search of uniswap-v4-pool-manager Swap: 18743 found, 240 studied, all 14 with a proven Safe party</h3>
+  <p class="cap">Every transaction from block 26484532 (2026-11-24) to block 26540185 (2026-12-02) was searched, newest first, 55654 blocks, about 7 days 18 hours, with no gap; the search stops at its cap of 50 pages of 1,000, so the year&#39;s older transactions were not searched. Only Etherscan searches an event, and found <span class="num">18743</span>; Alchemy&#39;s eth_getLogs reads at most 10 blocks at a time on the free plan.</p>
+  <p class="cap">212 more are other operations, not counted: <code>gpv2-settlement.0x13d79a0b</code> 11, <code>0x0000000000001fF3684f28c67538d4D072C22734.0x2213bc0b</code> 9, <code>0x5567954cD026CEbFE486062cb75848e0f1c12E58.0xf9e4bab4</code> 7, <code>0x0000000071727De22E5E9d8BAf0edAc6f37da032.0x765e827f</code> 6, and others.</p>
+  <h3>Search of usdt Approval: 18900 found, 240 studied, all 106 with a proven Safe party</h3>
+  <p class="cap">Every transaction from block 26426011 (2026-11-16) to block 26540223 (2026-12-02) was searched, newest first, 114213 blocks, about 15 days 21 hours, with no gap; the search stops at its cap of 50 pages of 1,000, so the year&#39;s older transactions were not searched. Only Etherscan searches an event, and found <span class="num">18900</span>; Alchemy&#39;s eth_getLogs reads at most 10 blocks at a time on the free plan.</p>
+  <p class="cap">136 more are other operations, not counted: <code>0xc953972Cd006d1f12686fd7185c6D443b15900Cd.0x7a1a0d66</code> 43, <code>0xc953972Cd006d1f12686fd7185c6D443b15900Cd.0x536f6b7e</code> 22, <code>0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699.0x3aada4d2</code> 13, <code>gpv2-settlement.0x13d79a0b</code> 10, and others.</p>
+  </details>
+</section>
+
+<section id="next">
+  <h2>Next steps</h2>
+  <ol class="steps">
+    <li><div>Before you approve, open each address&#39;s sources in <a href="#addresses">Addresses</a> and check that each domain is the protocol&#39;s own and that the page lists the address.</div></li>
+    <li><div>The first time you use this template, or after it changes, approve it<pre class="cmd"><code>pnpm kiss-sign template approve uniswap/swap</code></pre>
+      <p class="then">It prints the template, the commit of main on GitHub and the template&#39;s keccak256. Answer <code>y</code> only if it is the one you reviewed.</p></div></li>
+    <li><div>Make the card<pre class="cmd"><code>pnpm kiss-sign card new uniswap/swap</code></pre>
+      <p class="then">When <code>templates/</code> or <code>registry/</code> in your clone differs from main on GitHub, it stops before asking anything and tells you to run <code>git pull</code> first.</p></div></li>
+    <li id="next-sell-token"><div>token (<code>sell-token</code>): it lists the contracts you can pick, each with its full address. Pick <a href="#a-usdt">usdt</a>, address <span class="addr">0xdAC17F958D2ee523a2206206994597C13D831ec7</span>
+      <p class="then">The numbers in the list may differ from someone else&#39;s, so pick by name; you can also type the name <code>usdt</code>.</p></div></li>
+    <li id="next-buy-token"><div>token (<code>buy-token</code>): it lists the contracts you can pick, each with its full address. Pick <a href="#a-usdc">usdc</a>, address <span class="addr">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span>
+      <p class="then">The numbers in the list may differ from someone else&#39;s, so pick by name; you can also type the name <code>usdc</code>.</p></div></li>
+    <li id="next-sell-amount"><div>amount (<code>sell-amount</code>): type the amount of usdt in whole tokens, such as <code>1250.5</code>; thousands commas are allowed, such as <code>1,000,611.448606</code>.
+      <p class="then">The card it shows before asking [y/N] gives it both in whole tokens and in base units; check that the number is what you want.</p></div></li>
+    <li id="next-min-buy"><div>minimum to receive (<code>min-buy</code>): the program computes the least to receive for <code>sell-amount</code> from an independent price of the two tokens you picked.
+      <p class="then">usdt for usdc: computed when the live checks pass, from the price feeds chainlink-usdt-usd, chainlink-usdc-usd; the pool uniswap-v3-usdc-usdt-100 (liquidity at least 6660000000000) is a second source.</p>
+      <p class="then">When both tokens have a price feed and share a peg, it asks the slippage the app shows (Enter is 0.50%, at most 1.00%), prints the prices it read, and takes the stricter one less the slippage and a 0.25% margin, rounded down. The margin is the program&#39;s, the same for every pair: room for the feeds&#39; own error and a fee inside the app&#39;s minimum. Check that the app&#39;s minimum received is not below the amount of usdc it prints.</p>
+      <p class="then">&#34;Computed&#34; holds only when card new&#39;s live checks pass at signing: each feed recent enough, each pegged token near its peg, the feeds and pools agreeing, and each pool deep enough and answering. When any fails, it says which, and you type the minimum received the app shows instead, twice.</p>
+      <p class="then"><span class="aiw" data-ai><span class="byai">AI</span><span>The AI chose the minimum liquidity 6660000000000 of the pool uniswap-v3-usdc-usdt-100, not the protocol or its app. Why: Kept at 6,660,000,000,000, just under the pool&#39;s depth in the 2026-10-29 stress (block 26301108); today&#39;s daily samples missed that day, and their thinnest day is 43 times deeper.</span></span></p></div></li>
+    <li><div>It prints the whole card, each name with its full address, and asks <code>Is this what you mean to do? [y/N]</code>. Type <code>y</code> only if all of it is what you want.
+      <p class="then">It prints <code>Sealed card 0x…</code>, the card&#39;s hash, which the next step uses.</p></div></li>
+    <li><div>Propose the transaction in the Safe web app (the first time you use this template, start with a small amount), copy its safeTxHash, then run<pre class="cmd"><code>pnpm kiss-sign verify --card &#60;card hash&#62; --safe-tx-hash &#60;safeTxHash&#62;</code></pre>
+      <p class="then"><code>MATCH</code>: it prints the safeTxHash and the path of a page with the domain hash, the message hash and the checklist. Go on.</p>
+      <p class="then"><code>MISMATCH</code> or <code>UNVERIFIABLE</code>: do not sign. Read the checks it lists, then the AI judgment under &#34;<a href="#review">To review</a>&#34; in this report, which may explain why.</p></div></li>
+    <li><div>Hardened tier: on an independent computer, run<pre class="cmd"><code>./check.sh &#60;nonce&#62;</code></pre>
+      <p class="then">Compare the hashes it computes with the hardware wallet, and its page&#39;s checklist row by row with the <code>verify</code> page.</p></div></li>
+    <li><div>Compare the domain hash and the message hash on the hardware wallet character by character with the <code>verify</code> page. Sign only if they are the same.
+      <p class="then">On a Ledger, first turn on &#34;Transaction hash&#34; in the Ethereum app&#39;s settings: with a descriptor applied, the device shows the domain hash and the message hash only when it is on. Comparing those hashes is the check kiss-sign relies on, however right the decoded fields look.</p>
+      <div class="hash"><span>Compare</span><span class="f2">the domain hash and the message hash, each 0x followed by 64 characters</span></div></div></li>
+  </ol>
+  <div class="auto"><h3>What the program does at each signing</h3>
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>The transaction has only these 3 calls, counting each call inside a MultiSend</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>Every argument follows the rules above, and encoding them again gives exactly the same bytes</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>After simulation, the usdt the Safe gives is exactly the amount you type</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>After simulation, the Safe receives usdc, no less than the minimum to receive the program computes</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>No allowance is higher after the transaction, except those &#34;After the transaction&#34; above lists as allowed to remain</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>Every registry contract the card uses still runs the code its code pin records</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="usage">
+  <h2>AI usage</h2>
+  <p class="lead">Opus 5.5 made this report in 162 calls over 74 minutes.</p>
+  <table class="ut"><thead><tr><th scope="col">Item</th><th scope="col">Tokens</th></tr></thead><tbody><tr><th scope="row">Re-read (cache reads)</th><td class="num">36.1M</td></tr><tr><th scope="row">Newly read (input and cache writes)</th><td class="num">0.34M</td></tr><tr><th scope="row">Output</th><td class="num">0.09M</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td class="num">36.5M</td></tr></tfoot></table>
+  <p class="cap">Source: the usage the API reported, in Claude Code&#39;s transcripts, without the coordinator. No program checks these numbers.</p>
+</section>
+
+<footer class="foot">Written by <code>pnpm report uniswap/swap --record</code> from <code>templates/uniswap/swap/template.json</code>, <code>templates/uniswap/swap/docs.json</code>, <code>registry/contracts.json</code>, <code>testdata/report/uniswap-swap.json</code>, <code>testdata/abi</code>, <code>testdata/research/uniswap-swap-permit2-router.json</code>, <code>testdata/research/uniswap-swap-permit2-usdt.json</code>, <code>testdata/research/uniswap-swap-stablepair.json</code>, <code>testdata/research/uniswap-swap-usdt-permit2.json</code>, <code>testdata/perturb</code>, <code>testdata/safe-tx</code>, <code>templates/uniswap/swap/notes.json</code>, <code>testdata/usage/uniswap-swap.json</code>; the data was read on 2026-12-02. Do not edit it by hand; <code>pnpm test</code> computes it again and compares. notes.json is written by the AI; no program checks the text tagged AI or the usage numbers.</footer>
+
+</div>
+</div>
+</div>
+</body>
+</html>

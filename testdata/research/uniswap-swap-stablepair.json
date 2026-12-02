@@ -1,0 +1,2164 @@
+{
+ "query": {
+  "template": "uniswap/swap",
+  "token": "0x000000000004444c5dc75cb358380d2e3de08a90",
+  "anchor": "event",
+  "event": "Swap(bytes32 indexed,address indexed,int128,int128,uint160,uint128,int24,uint24)",
+  "eventArg": {
+   "position": 1,
+   "bytes32": "0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634"
+  },
+  "txParty": true,
+  "head": "26540249",
+  "maxPages": 50,
+  "maxTxs": 240
+ },
+ "head": "26540249",
+ "studiedWith": {
+  "template": "0x667ad95397286de499ee8e7393413fe80261449315709b36060b376762ae01d3",
+  "registry": "0x619eb98ccd01ca7d491484f1dbe728c281bb7b93d8c1d21663eba177b366a2a5",
+  "study": "0xef67d0dae43f68c4e86abd104e2885af9e1afd4dd20f23905859685ef0259cb5"
+ },
+ "search": {
+  "coverage": {
+   "kind": "recent",
+   "range": {
+    "fromBlock": "26484532",
+    "toBlock": "26540185"
+   },
+   "pages": 50,
+   "time": {
+    "from": "1795517459",
+    "to": "1796187467"
+   }
+  },
+  "safesFirst": {
+   "check": {
+    "kind": "checked",
+    "noun": "the address a transaction sent execTransaction to",
+    "block": "26540185",
+    "parties": 12,
+    "safes": 12,
+    "unreadable": 0
+   },
+   "selection": {
+    "safes": 14,
+    "safesChosen": 14,
+    "rest": 18729,
+    "restChosen": 226
+   }
+  },
+  "found": {
+   "total": 18743,
+   "only": {
+    "alchemy": [],
+    "etherscan": []
+   }
+  },
+  "otherEmitter": []
+ },
+ "studies": [
+  {
+   "kind": "not-studied",
+   "hash": "0x15c38dd1d41f0af7cab6b13ca7de8561f7d232a211f09d8cc78bae6998188e53",
+   "why": "calls no function the template calls",
+   "to": "0x7d96d9805433a9c1ea09530830f9d7bcf699a3e2",
+   "selector": "0x3a276523"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xb998dac56e8ff95702ba2dd7e38acc0ab93fc772e4806e6f3833f1166cafa12e",
+   "block": "26484544",
+   "sender": {
+    "kind": "safe",
+    "address": "0xdbef6d43d7e7143b178edfbb413d84b50f69ff01"
+   },
+   "reason": {
+    "kind": "foreign-delegatecall"
+   },
+   "free": [],
+   "time": "1795517603"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x31c3603346a050824b8015190da1132b2e31d81da9b65d178ae5d0bb8e7b1b12",
+   "why": "calls no function the template calls",
+   "to": "0xe579010f852a0bb0a4d7a8af556837cc031d75b8",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfca54012c296ce50bec0f164cbb956607d9ce3b5d03e110f81ff02ebd284701b",
+   "why": "calls no function the template calls",
+   "to": "0x1b9161f7b3b14b8ab8e3e980bd66fbc38f2bb12d",
+   "selector": "0x34fcd5be"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x04eaecbd4a1f429f7ba2aaf7144308d1f83a200dbdb2901db5e61e52733fc089",
+   "why": "calls no function the template calls",
+   "to": "0xaa700e1ea7dadb5d426fab0b70f88013c2cd13bc",
+   "selector": "0x00000008"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x773147fc446ac2741fba39a69018dcbd0f41365f1e5494b8a3d9396da1c8e2dc",
+   "why": "calls no function the template calls",
+   "to": "0x5ec72d014d76bed6da4900b0f5b94703c8952811",
+   "selector": "0x4f6b7df0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x96c8c8c28a9aee35d3f8f7b0520088a2ea888f7090c804d3d93e475218d1fa56",
+   "why": "calls no function the template calls",
+   "to": "0x862e7c39dcdf18d6c153476a60222af0382ff8ae",
+   "selector": "0x9265bb9d"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x29710c32ac4f9aaffffaeaacdec920a5013f666c8160698390b7821e69823335",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6fd17d85f12c550c4d5eaf571213e81f199f1ab9ad757e1a08f8d6981de0e539",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4715c9dc51d5bacad229d1f23f3363a5f7c230e66127d04927c81e75e13acd9b",
+   "why": "calls no function the template calls",
+   "to": "0xaddc26a3854feabfd20d6bf658254088d83a425a",
+   "selector": "0x1fff991f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x09d93613d4cad99bbe34580182d4d612e5886f72e2306c27ba356d023e31722f",
+   "why": "calls no function the template calls",
+   "to": "0xad835e7dc37d6d19bb9dcb8848d00b48eb639523",
+   "selector": "0x6d6a0342"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1065867bb9d4b168b13aa674a0e54766a6015e4db0748916871454ff5c7fc075",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb0ea72c3dc76239b87453dfffd3ed3b9e1d4d3b41deda227861afe80de32b9ac",
+   "why": "calls no function the template calls",
+   "to": "0xafe6b775d01a9dbb18d994004c346cc17f412119",
+   "selector": "0x0326c02a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xdcc728425f9c4d3f6dbdcb4f6d4008b34c0dd14960319911d31803f1a27bf5d8",
+   "why": "calls no function the template calls",
+   "to": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+   "selector": "0x736eac0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc88b81accc375d72c9bd89aa5a8951714d88468835ceead229d79b2d6975b870",
+   "why": "calls no function the template calls",
+   "to": "0x7d96d9805433a9c1ea09530830f9d7bcf699a3e2",
+   "selector": "0x3a276523"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x854207bfbd167983c42d8f9ab66d878f77bc3f50c60c2bc25fd92aba672fa716",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xca5f59dc1f5c1899ca32faf6b9091ced8aea17250d8da420b720f2631c327648",
+   "why": "calls no function the template calls",
+   "to": "0x3ffe25727429bb7fd91cab16ab003f7013b25a43",
+   "selector": "0x08270746"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc534f389adf5fc94ef9c10bcee8ac590658063fd3174585580969803dde53da7",
+   "why": "calls no function the template calls",
+   "to": "0x865fb3c010d6a682022812b982ded3d9ae727c75",
+   "selector": "0x252a9f74"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3c09650715f59c2fe83220610c67849f70d2a93fec1091e7faf3620673fc6434",
+   "why": "calls no function the template calls",
+   "to": "0x7d96d9805433a9c1ea09530830f9d7bcf699a3e2",
+   "selector": "0x3a276523"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7d2bc98c8a75adf256762d23987f640a8900c131643a1dbb49cdfd654133b463",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1c2be622393eb9899b74084f982450a394c3272f040f30bbdadfb52385c1bf42",
+   "why": "calls no function the template calls",
+   "to": "0x88cc0800464fcef3e643a369e8a0532990995eee",
+   "selector": "0xd6144333"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x381f383f41d6ce04d67608f557545dad51b1a6c6b66381edd2de06e429da8d0a",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xde61c9eeba3c03b4bed0f8e9cc13571c79806b7b723e6caafb7137bc2c9b43bf",
+   "why": "calls no function the template calls",
+   "to": "0x8295fdc8da42972ddbf662eb2eeb67e821c32da2",
+   "selector": "0xc3c16ee4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe98d9ae1e6e851abf91a818ba6b4d3e3a1b162f3fd7288fdab14e24e58e4be32",
+   "why": "calls no function the template calls",
+   "to": "0x5c3593481cba011737e36ded62f1797c9f6afce1",
+   "selector": "0x1cff79cd"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb43cdf41c15de355445177915721340d13144f32e19ef86377eacd14d21a4805",
+   "why": "calls no function the template calls",
+   "to": "0xaa700e1ea7dadb5d426fab0b70f88013c2cd13bc",
+   "selector": "0x00000008"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb481c6d53df7c5b0357d16a0515afba6ab761ff69eb2de5303d482639962b1c0",
+   "why": "calls no function the template calls",
+   "to": "0x8feab81d36e7576107d5de0758c1b839be31b4f6",
+   "selector": "0xf2c42696"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc6189bad3627171642c111bafbe002038a88c5d7234af6572f648e961246285c",
+   "why": "calls no function the template calls",
+   "to": "0x442be06bb5d13711a22ccd3fa382b72a874c5135",
+   "selector": "0xf7b5c341"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2acef1fc786ca2dbb43b80e435cd1134c51a0236366f9eb3bc4f62ee95a524cb",
+   "why": "calls no function the template calls",
+   "to": "0xbfa23e39ebcb074696414fdd75ed2c9effbde688",
+   "selector": "0xfd3ad6d4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xad15d03ce52d8be46cd13475d30295a23019aaf3145c97de76f062714cf5b007",
+   "why": "calls no function the template calls",
+   "to": "0x613dcf6a0af194705c165528472efc8570a975f9",
+   "selector": "0x00000008"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbbe422fae40c36af2a211be3a5cefe25a6b1cbeaddf11aab247a7b44267989f9",
+   "why": "calls no function the template calls",
+   "to": "0x3ffe25727429bb7fd91cab16ab003f7013b25a43",
+   "selector": "0x082700d2"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x32694bed3cfbfb1dd8d0d07cf17a51fd8a1a632d0497add3748dc42ed1f9d0b8",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe42f278c6fad1e43ed932430b72d2d29ee17c11eb869adc03c5c8dfaa7cebaa1",
+   "why": "calls no function the template calls",
+   "to": "0x402b636cb31211eb07f9df79add0fb4ebabf4f77",
+   "selector": "0x0c5a0e10"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xecc6088e9bbd65d94850c422a0a02f0c2c276938c3af40d75f101d82e21031a7",
+   "block": "26491966",
+   "sender": {
+    "kind": "safe",
+    "address": "0x237dee529a47750becdfa8a59a1d766e3e7b5f91"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+      "selector": "0x095ea7b3"
+     },
+     {
+      "to": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+      "selector": "0x5fd9ae2e"
+     }
+    ]
+   },
+   "free": [],
+   "time": "1795606943"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xaf07c5ffd52fd9602078d4f6598bff9bfb97722797c53a75d0a49df9e9882eb7",
+   "why": "calls no function the template calls",
+   "to": "0xf5e8e3f78948e2935784a6142d2b040c924880dd",
+   "selector": "0xc3c16ee4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9d11156d73549375adc3ed0f98a0541f9871e1c4163bacdfef2926880de6043e",
+   "why": "calls no function the template calls",
+   "to": "0x2416be75b1e0b8b46faaf33df162ee4984d80634",
+   "selector": "0x0c5509c0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb84b690c73e23d07772c4c85fc10bcda00137353b2e86ff8e3e80a98bb81fdba",
+   "why": "calls no function the template calls",
+   "to": "0x702909bafd045f5c29b96fffe2ee6f94e693d2dd",
+   "selector": "0x9f38394e"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x58f3a286c86b2362c9ac76aa1ab2811c2d5014ed7f258c0df18cd568e0db070c",
+   "why": "calls no function the template calls",
+   "to": "0x2d83ff1cb1c79c68fe530d35f439a92a645faded",
+   "selector": "0x07ed2379"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x8de06cdf17a28429cd949c71bade590604e0277bcee4c569fe593c5eef7f9ad0",
+   "block": "26492876",
+   "sender": {
+    "kind": "safe",
+    "address": "0x4025088939d15ec7f6e76831fb1dd83784f9d785"
+   },
+   "reason": {
+    "kind": "foreign-delegatecall"
+   },
+   "free": [],
+   "time": "1795617887"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xab976644b4acc74a07699b4ed11c3b3583048f97b6fba076b69733d4299dea06",
+   "block": "26492978",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x4a2796a818a0dfb308957099a5557c161ad9321d",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 8
+   },
+   "free": [],
+   "time": "1795619111"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xfee4ac005be40d64d3f3c6bf07f887f75f29ddd687b86b27194468f6a3dc5c00",
+   "block": "26493125",
+   "sender": {
+    "kind": "safe",
+    "address": "0x9745f161b0160a99924845befce1d7b9daee6899"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x31b7d5a2b1ce1871dd642f6aecc0ef68d126b95a",
+      "selector": "0xa6df3a8d"
+     },
+     {
+      "to": "0x31b7d5a2b1ce1871dd642f6aecc0ef68d126b95a",
+      "selector": "0xa6df3a8d"
+     },
+     {
+      "to": "0x31b7d5a2b1ce1871dd642f6aecc0ef68d126b95a",
+      "selector": "0xa6df3a8d"
+     },
+     {
+      "to": "0xc99daa2dc366cfd115130a0b7d21df01cb5fcf7b",
+      "selector": "0xd4fec678"
+     },
+     {
+      "to": "0x31b7d5a2b1ce1871dd642f6aecc0ef68d126b95a",
+      "selector": "0xa6df3a8d"
+     },
+     {
+      "to": "0x0cc65147bf7f615a8dd9e78e2c53158f8e01754d",
+      "selector": "0x17cbc8b1"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7cd5556914b431d6132cd8999d234caf0d5e4ad79fbde4b1e0dbda21d681a785",
+   "why": "calls no function the template calls",
+   "to": "0x524e7921654ce928193c1b5273ca07882180c393",
+   "selector": "0x30f545b6"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6d32468f8fa4e100f03027adecdb65722f5f58c7e4566e13628ab1fbf895d000",
+   "why": "calls no function the template calls",
+   "to": "0x02e5be68d46dac0b524905bff209cf47ee6db2a9",
+   "selector": "0x2894adf9"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x8ddb4ecef2bcd5b28550131a063e3681e412775a16698ece567c38bf28aa4d53",
+   "block": "26493859",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xd07445e085656c176e13901d341ba332d72ae786",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 7
+   },
+   "free": [],
+   "time": "1795629731"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x835a8041c0db2f7fe1d48ad51b9376025ebd946f7b18f020177e05acae5fd735",
+   "why": "calls no function the template calls",
+   "to": "0xaddc26a3854feabfd20d6bf658254088d83a425a",
+   "selector": "0x1fff991f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x628b90f190b76e5ac816bf313427fea998bd5240861ffd9d52a1beb957406860",
+   "why": "calls no function the template calls",
+   "to": "0x663dc15d3c1ac63ff12e45ab68fea3f0a883c251",
+   "selector": "0xc7a76969"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x86bf9282f3ef107dbe3b203c85662eca77ae6593c6c4f2c81adaff01636fea54",
+   "why": "calls no function the template calls",
+   "to": "0x2819bac791627e5c5ae5048017145b226f51941d",
+   "selector": "0xd4000001"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfb62e32588ae7c03766dd34bca43c02df6feed5d30e6e695f389203261de4473",
+   "why": "calls no function the template calls",
+   "to": "0x17701ea4718c8228b26912d6dd81a64341a2d2b9",
+   "selector": "0x43000000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8e0399d68f3c4f29a49816e2ecdbef1e23f69b0210d0f37749541246306cffe0",
+   "why": "calls no function the template calls",
+   "to": "0xaa700e1ea7dadb5d426fab0b70f88013c2cd13bc",
+   "selector": "0x00000008"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb5932f02ac0cdae385941a893a20b5aeadffaa1540785d5f6a14f1c5c4adcb23",
+   "why": "calls no function the template calls",
+   "to": "0x05725ebaa621fe4b53286dec78758edc749030d9",
+   "selector": "0x0419061e"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1df21655134561467c8e0b8aaab1d172f2571e8157fff40fd439d39086128bb1",
+   "why": "calls no function the template calls",
+   "to": "0xe7e68d336f90f98d22a479253eafa5f2424acad8",
+   "selector": "0x21c69a19"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x10cb5aa1d249af992457113c05258d1483d7d18c2d756d2765618d910e2e830c",
+   "why": "calls no function the template calls",
+   "to": "0x02201e6f13c41506c7bb635d7543f98826229ab7",
+   "selector": "0x9cf89504"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xab56d3953d39d203f6798eb76d073b71a38ae1a368930723855bf73bccc40d54",
+   "why": "calls no function the template calls",
+   "to": "0x17fdafb44736e7a88348fc560d8b738da73d8f68",
+   "selector": "0xbd384806"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x35cce37f8a6c97dedf6ca1f9deb6324e5e9b1e90b58298917179dcdb86e40600",
+   "block": "26496253",
+   "sender": {
+    "kind": "safe",
+    "address": "0x93e5260ac975b475af8bf818c14deee7fefd5927"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0xbcbc8cb4d1e8ed048a6276a5e94a3e952660bcbc",
+      "selector": "0x224d8703"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xed5071f08501e0e802ed2d7cdf611b68cae98e056d424c091f2b4bf190c949ca",
+   "why": "calls no function the template calls",
+   "to": "0x07964f135f276412b3182a3b2407b8dd45000000",
+   "selector": "0xd808d889"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x639820ed1a83c668747e61840b53ff2419e4149ab62f451d5b50dbec7a430ce2",
+   "why": "calls no function the template calls",
+   "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "selector": "0x1fad948c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe5f034be9464b7f0d122e4c76751aaf60bfa959eb6972590251ab5a3d10e636d",
+   "why": "calls no function the template calls",
+   "to": "0x8aa163d604765adba61c41af4924ad31d383663a",
+   "selector": "0xa5000002"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x7563b860384c047ece834b9953a4828af3da589948c34b4f5f11f589ffe83e00",
+   "block": "26496955",
+   "sender": {
+    "kind": "safe",
+    "address": "0x266770abff68b28ad81326cfc5275e8a93fa76fe"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x6131b5fae19ea4f9d964eac0408e4408b66337b5",
+      "selector": "0xe21fd0e9"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8f270b5cc9f84bd36d134c1e404a2892382299c0a0f3ed9e6270d9de4ea2afb6",
+   "why": "calls no function the template calls",
+   "to": "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973",
+   "selector": "0xd984396a"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x197dedb486031ac815b5ebcdb39fda15c70300de2fdcebde04b5ce246295e225",
+   "block": "26497064",
+   "sender": {
+    "kind": "safe",
+    "address": "0x266770abff68b28ad81326cfc5275e8a93fa76fe"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x6131b5fae19ea4f9d964eac0408e4408b66337b5",
+      "selector": "0xe21fd0e9"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x355929494af3d12e7e3775c44bdf002ee8187d393d7f3fca2770adb8d14adf6b",
+   "why": "calls no function the template calls",
+   "to": "0xc6b9743624faa056edb7c57b35f2937155c0e425",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd8c6c7f6f1839b02c86130ebcbc690fbd70ec072df30a5b33f02f5c32af52692",
+   "why": "calls no function the template calls",
+   "to": "0x05725ebaa621fe4b53286dec78758edc749030d9",
+   "selector": "0x041906e0"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x927e038f5b2468d1746b17d9d7eba5434328d10323fcfcd4212e1a3036209875",
+   "block": "26497660",
+   "sender": {
+    "kind": "safe",
+    "address": "0x11b8f1bea5a9624b56453d41afa673aa0006b6e4"
+   },
+   "reason": {
+    "kind": "foreign-delegatecall"
+   },
+   "free": [],
+   "time": "1795675499"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd183c242bbf20da67ff13981e266d3c85ec14c441bd9bce5b979f67dd472652a",
+   "why": "calls no function the template calls",
+   "to": "0x8feab81d36e7576107d5de0758c1b839be31b4f6",
+   "selector": "0x0c307f76"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe41d59505a6e0bf8423a5e30b48d5f4f7a81621c32e97b6d35310b064d92ef52",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xdccd39b042b42b35d8166ab874c0c5f38c961e4e184b611b9ca89a1bbd70bb71",
+   "block": "26498225",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x69df1a0913a9454bab4f13008f9ec0ca21fdc52a",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 4
+   },
+   "free": [],
+   "time": "1795682291"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x89e73afc222d0c474f332b3c9c1b376187c6977e1df578c62e81c9b7d788bd98",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x39f682d0f8d74d11a7ce93b1d838aa0a4591c94e795351abd04e2c876b11b3af",
+   "why": "calls no function the template calls",
+   "to": "0xd2df27bc968f2f738272d4cc2695132a82d584c0",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1ddb7d4b1284193994cb18c00af25fb5dbd22fe65ba1b7a6865007cc6c1f6f0f",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0x0a2b8f36"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9d67590468ffa5c448a5e2730439eb05972045aebc77a54b562fc184e2e2c320",
+   "why": "calls no function the template calls",
+   "to": "0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca",
+   "selector": "0x3593564c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x04eff353a902bbb85d72f23cc87845380533964ea3c887722c495a5a3df67c9f",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0x0a2b8f36"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4c19ad7d4a1ec7d2a93a5ba1b5211d3578f03d6959cef38ef79e4becc2674817",
+   "why": "calls no function the template calls",
+   "to": "0xafe6b775d01a9dbb18d994004c346cc17f412119",
+   "selector": "0x0331c02a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xcf7253c03c8122798569155ab29d747f440ddf06c2b28bee437c03356518ad6b",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0x0a2b8f36"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xccf7f996f9bf8cf20816c4a661222aaa450369886ec0a3be735e773903bdfbcf",
+   "why": "calls no function the template calls",
+   "to": "0x8feab81d36e7576107d5de0758c1b839be31b4f6",
+   "selector": "0x0c307f76"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x5f60c010b615d2bb34388aec3f70e04081bbe55919e9b944dc40a7427a44e04a",
+   "why": "calls no function the template calls",
+   "to": "0xd5fd6d3eeb669dcdd3d8bf78c2745fc920de39ba",
+   "selector": "0xa5000002"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb3282cbe4cb0c3282de09adb4f01206b86f3c43d3853559b9f89b2b143cee729",
+   "why": "calls no function the template calls",
+   "to": "0x888888888889758f76e7103c6cbf23abbf58f946",
+   "selector": "0xed48907e"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x001132ac77cba6838bdd9d4f54bf57543d02ae536879e31fcd0edee1bc7ce2ea",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf2d003300b5b1ac9cc72be93bf037b2653d0e92142a2c1cc4f4d44201c6f16ce",
+   "why": "calls no function the template calls",
+   "to": "0x4a00d2e63732932d00f3005c006141fe85000000",
+   "selector": "0x7ff30000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa6a6f6b8e6c5592ddd76d5fdb2f8deff3dd2ae2820538d554fa58da49f21802d",
+   "why": "calls no function the template calls",
+   "to": "0x45e9b04942176a513b22acc1ced75c34d2fd9215",
+   "selector": "0x77f0179f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbac17bf91ca836cc7819dd05090ceb27f9dbec9b82e7eda93f2d2f316b331380",
+   "why": "calls no function the template calls",
+   "to": "0x1d0ffa599101ff14a1f824e8c30f690f0899970f",
+   "selector": "0x34fcd5be"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xae6e2e5e1f15e0b8c677d1fa471407463f2af4daffcaf9a145838669b184988c",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xed00d3470488960ddb1c7f346751eed03f609471a79bc66a2d44afbf4d97d84a",
+   "why": "calls no function the template calls",
+   "to": "0x1b6257cae4192e62b629efca21771be3d759183d",
+   "selector": "0x9be111d1"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xbd431b7360c5f45bdedbec4deb9c283cb848d4c1e1cf47826a43775d2bb946f2",
+   "block": "26502174",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x4bc6b4ca6f1db36bd2604228f37e6d7dea1998ae",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [],
+   "time": "1795729847"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x862961152752921f159162ef2394e0e51528132a2d019fb34118aba6b91f5c11",
+   "why": "calls no function the template calls",
+   "to": "0x8057e8454b124402c8260467844237d9ec9f2309",
+   "selector": "0x3a276523"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf90116502805b6ff612410c66dfbdbec7760fa7f7972dda28b0f714bcbc71c33",
+   "why": "calls no function the template calls",
+   "to": "0x05725ebaa621fe4b53286dec78758edc749030d9",
+   "selector": "0x0419066a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfaba107f2000628b64425c30a0b3ec366eae50cd761c0ff45fb7498de11473d7",
+   "why": "calls no function the template calls",
+   "to": "0x836b336fca26913176efc45a5a6e5e72cd7bd13b",
+   "selector": "0x814920c0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3c59d190d778601af6cbef8d5780e23b7ae54ebbd640e51bd689d211d41e1ca3",
+   "why": "calls no function the template calls",
+   "to": "0xa66b23d9a8a46c284fa5b3f2e2b59eb5cc3817f4",
+   "selector": "0x2c343229"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x756a1d4225d7d822d39f30b950c574cf6ca2217e62f0a3c0940c6952193c3072",
+   "why": "calls no function the template calls",
+   "to": "0xef42602dcca944954fc6e8dd521cfd0aab39f512",
+   "selector": "0x012c3d6a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x680c251cc15f14c873f5fe59f4d7428b99e97a7486f4a47925eaaeac1780e2ea",
+   "why": "calls no function the template calls",
+   "to": "0xbfa23e39ebcb074696414fdd75ed2c9effbde688",
+   "selector": "0xfd3ad6d4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x28aedb2b1df58550771c43a31bcdd52c3f399e22d82b9446558cb44ac6059b71",
+   "why": "calls no function the template calls",
+   "to": "0x07964f135f276412b3182a3b2407b8dd45000000",
+   "selector": "0xd808d889"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf14b5704914e95eca803ea0fbba071adfcde815bccd0d73a43dd351962a6704c",
+   "why": "calls no function the template calls",
+   "to": "0x7acc93938d4fb2f8bf7a8e4344f8160c81697f07",
+   "selector": "0xb61d27f6"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6c96dcb70f6f0cb1ef2723df4ac6014f2ef98ea3ee84ecff38de8a71d623a293",
+   "why": "calls no function the template calls",
+   "to": "0x88cc0800464fcef3e643a369e8a0532990995eee",
+   "selector": "0xd6144333"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x99f2862238b4c983e5922dec6aeab147d12bc25f4ab61cbae6169b0c4dd359d8",
+   "why": "calls no function the template calls",
+   "to": "0x8feab81d36e7576107d5de0758c1b839be31b4f6",
+   "selector": "0xf2c42696"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x838ca3b9c765331498ee76d8c49f258f0c3b9f692bbfd847af46c71b4128f7e1",
+   "why": "calls no function the template calls",
+   "to": "0x8feab81d36e7576107d5de0758c1b839be31b4f6",
+   "selector": "0x0c307f76"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1ea406ef4398b11b3ccab746d8a2cb6e01574f1c6fdbc0b3552358a39afcfefd",
+   "block": "26505450",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xa29e31167ffe3864af6456841a08a34444936a33",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs[0].V4_SWAP.params",
+    "expected": 3,
+    "got": 8
+   },
+   "free": [],
+   "time": "1795769327"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb0c5b6d2c2e852eee4d92ec4d6c18cc9655be0ea81edfff973898c8df9e845f4",
+   "why": "calls no function the template calls",
+   "to": "0x402b636cb31211eb07f9df79add0fb4ebabf4f77",
+   "selector": "0xf55a0e10"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbbbe088c14537887908d84587ba6043098a68e7c43c8c1d45ef79ca293df013f",
+   "why": "calls no function the template calls",
+   "to": "0x88cc0800464fcef3e643a369e8a0532990995eee",
+   "selector": "0xd6144333"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf5c84a2c1aa21e2d3ad0d66624a13e4e2470dcbf9e106ed4a35dff4e9746ed6e",
+   "why": "calls no function the template calls",
+   "to": "0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca",
+   "selector": "0x3593564c"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1bd412746fa2d8facfc261e2b5825146a474345338672f0451d0c35b01508093",
+   "block": "26506446",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xf6fb0493c1cae022bbcce5184e7c7d5dd5873c2f",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 5
+   },
+   "free": [],
+   "time": "1795781351"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfe2b5da7e7df9f904ba1aab353953f48a3aaf074b8dd95e0627234476123f084",
+   "why": "calls no function the template calls",
+   "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "selector": "0x1fad948c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6b5df7a35022344fdf277060aaa61c3e2099f2b6e3fe3a4b5f16823ae9efb2ab",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x80e6579e53f258e2510186ac4e01a285f13a3f6997e23487bcdfdaf364efde4b",
+   "why": "calls no function the template calls",
+   "to": "0xe58a7f35945b4858c13e87fcf101321c6d2e464a",
+   "selector": "0x96785fe5"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa41ccafa74e7d63b1de285039c0b2af48db62af4530b47dac468671c49433118",
+   "why": "calls no function the template calls",
+   "to": "0x488c5a6e05778bb339d51a16cc19476f4e4a8ccd",
+   "selector": "0x09c5eabe"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf6b0194383db482875938ef5ea33314af09942655d08ddffde2194301900a231",
+   "why": "calls no function the template calls",
+   "to": "0x0c8c5891a41078cef36970932d5c05dc1de7288b",
+   "selector": "0x07353b01"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x39ef83841bd59e0d23e7459f4650d25acdb542593ac251271aa807615067dabf",
+   "why": "calls no function the template calls",
+   "to": "0x000000e4d8f91ff5fa648f989416188de3099020",
+   "selector": "0x00000000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa26fee358d615cf15f06a29c0660cfc0c54bf66af698131976fbd1faf3bf947a",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0c316626da750bd40633b9b55c7ba48943121d3cd3e7d9e79ef363f2e675be96",
+   "why": "calls no function the template calls",
+   "to": "0x9025b8ff35ca44f7018c3a37fe0f69e63dbb0743",
+   "selector": "0xda5d4170"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4cff197246049084e8f79c9e55047877c8c077be62e5a7690f557c738b1520a9",
+   "why": "calls no function the template calls",
+   "to": "0x6861d0e72f8fd89ae69ce24d63acc23732860e2e",
+   "selector": "0x30f545b6"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xf634e7b7c9c7ff3c02086734a190e8dd617110010efa56af4fa21f2d6c122837",
+   "block": "26508701",
+   "sender": {
+    "kind": "safe",
+    "address": "0x93e5260ac975b475af8bf818c14deee7fefd5927"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0xbcbc8cb4d1e8ed048a6276a5e94a3e952660bcbc",
+      "selector": "0x224d8703"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x26f208c99e20699cb8802345da2a0f1536d81d7326c4ea6386a51675d0d6d699",
+   "why": "calls no function the template calls",
+   "to": "0x836b336fca26913176efc45a5a6e5e72cd7bd13b",
+   "selector": "0x814920c0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9cd04c4398a274edbcbdb104516671a4739d6641ee0f047bd4baf27fd892d7b0",
+   "why": "calls no function the template calls",
+   "to": "0x5a42646500c6eb83acfbc36da798235b1d44e5b7",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb11e997d04ce877b06f8bb3653bce2013f93a010bbb843d4cd449e09c1daa028",
+   "why": "calls no function the template calls",
+   "to": "0x0211f10a01f63afd6abf9dae6e38b53c234df22a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1031cc54845a6df3bb532fbe8e6267e21f74ef918dde14c1a81c56d1c140d205",
+   "why": "calls no function the template calls",
+   "to": "0x1ae0b1d58379079cc6d9e7a6a92e2c34ed05963b",
+   "selector": "0x34fcd5be"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfb5d16458dda2a3989131d48ce2360c9b0b1c075fe6f15f1195de005a303055b",
+   "why": "calls no function the template calls",
+   "to": "0x5ec72d014d76bed6da4900b0f5b94703c8952811",
+   "selector": "0x4f6b7df0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb4590db52f69948aea53d863af6a3ec615341de4f01efa0ce0c1f0d1f032b50d",
+   "why": "calls no function the template calls",
+   "to": "0xf67e35af6a18a01702e6c2f1e18a63c2fc3a528c",
+   "selector": "0x4b072692"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x84dd9ad8ae6caf9296eb32c8a9b009a997bb55d00993c670431e39bb105c2068",
+   "why": "calls no function the template calls",
+   "to": "0xbfa23e39ebcb074696414fdd75ed2c9effbde688",
+   "selector": "0xfd3ad6d4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9fc44518049b2ad024437cbbe1a5dfa6d6c6a7d3679365382b157a590a69490a",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x70aad00f45fe96cd313dbf2906b9a971dded0fea9d236163785ac13ec4ddd402",
+   "why": "calls no function the template calls",
+   "to": "0x89587c584af280e7da63b9c5a58353f74d385e33",
+   "selector": "0x000008f1"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0dc245abc05e828177a2024d018cdafa90eaa59e34e116b0fd461694b72614f0",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xaa5c6ffbb6640c4936ea866a657d940b78872b7eeaa4da395d7a7cad275a9fa4",
+   "why": "calls no function the template calls",
+   "to": "0x111111125421ca6dc452d289314280a0f8842a65",
+   "selector": "0x07ed2379"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x0a976b1f8b3ee0c2e2403f1efd1bb23755808d4746f1c0bb71885aa8ebf3f240",
+   "block": "26511796",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xf668952d9a794484c00605d24a580bdb321a0175",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 6
+   },
+   "free": [],
+   "time": "1795845695"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x04dfc18000e7e54c8578649bc1acafcfd2284cd19b9c19ce0229a610cf0632db",
+   "why": "calls no function the template calls",
+   "to": "0x111111125421ca6dc452d289314280a0f8842a65",
+   "selector": "0x07ed2379"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8ae6d49180ff464dac0a2615b2b1324565fd4706701ae81908f9297028cb915d",
+   "why": "calls no function the template calls",
+   "to": "0x948640fd10c92cfae5df42c3f3f2cb6528a3e3c3",
+   "selector": "0x040809f5"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xf07ffc0d795ebb19d234963dd803dddbc7d78b62ae1e1485460d3bfefda9df8f",
+   "block": "26512400",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x8a46de3196cbe7ed8d363359ebb9efe11f5260e9",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 5
+   },
+   "free": [],
+   "time": "1795852943"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb529e9d8b558338618dd3c15ad611e45099fa6b0d12935dfb51e89d414b8a742",
+   "why": "calls no function the template calls",
+   "to": "0x8d04cc7e86e687854eb41d9d43512b655b93184b",
+   "selector": "0x4a1bf18a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x060918b25fde0cca0bf1af8b7f614c5d607c897056505b311b2e51964b479c86",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4d6b7c4485e6b6a177441943684d89ec02312c95fe9fe45ad003399da40b68f9",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000367715a1c746bd336b65e5954c7660",
+   "selector": "0x537760b2"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x34dea7db0dbcfb7c8970a64242118c503cf9836c1df7f7426626fd2034ddf3c7",
+   "why": "calls no function the template calls",
+   "to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+   "selector": "0xcef6d209"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc26782275e39a4eb374949d6ad1e4061fafe035a6278b69f17ced41a66ca928d",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2355385856964225de9e89cee9b4ba63e083c087b478e369ea50689119adac8c",
+   "why": "calls no function the template calls",
+   "to": "0x45a490cc2cbe0ba46b642b0f91f465c820ecba0e",
+   "selector": "0xfc270600"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x85851c87bcf2a83b2c3089527343056c350a975edc99d4d05861f8b05e4244c6",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0daa1f7cfb58cc332134fa75f5817f1a447aa77ed710d9e5156a553efc38cba3",
+   "why": "calls no function the template calls",
+   "to": "0xc41c5aa15964acc3b4547daa06350a37e1cc5a1e",
+   "selector": "0x06ba9abf"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xad3f2d1b4f6412816dc51fd370f999340ac96572f6232702078e1a8233fd01d0",
+   "why": "calls no function the template calls",
+   "to": "0xf6860780cd7b673a37cfc2716efd3742e09aedde",
+   "selector": "0x75d25709"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd144dea6921e30c477efc8a54f1426d18fbc6cb304384c25694876575f8a44c6",
+   "why": "calls no function the template calls",
+   "to": "0xf6860780cd7b673a37cfc2716efd3742e09aedde",
+   "selector": "0x75d25709"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa56f5d3a20dc68faffa27301f2ca92f4f4af65e1174248c7b3f130ae82f21b23",
+   "why": "calls no function the template calls",
+   "to": "0xb83f313b9d03aa1f661130afa4b1bacf9159f96f",
+   "selector": "0x34fcd5be"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe236e9226ce076d0000541a939893c4fc8f3583e290e6e5768a1b2971835c5f7",
+   "why": "calls no function the template calls",
+   "to": "0x5523985926aa12ba58dc5ad00ddca99678d7227e",
+   "selector": "0x84d61c97"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x83c6f91ae0a03d6a128d08a88a557acf9274f75dca9af0af91b6affb125bff83",
+   "block": "26516076",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xd5f86e1cae1eb38467f32e8f0257fd4884b3f3f6",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [],
+   "time": "1795897091"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x86ba8b8760aae136fd760bc5050fb7e914ff4697a743ce3b9ce32a5084d2f293",
+   "block": "26516411",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x9d2e3e543dd8d829864e8ba8611b03bc88468c1a",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [],
+   "time": "1795901147"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xceda8e76f1899e8630fd529a076aa901caab8c62313c5678bde2a1117284a54f",
+   "block": "26516651",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x6fc383255873f8f54c7c260f52d4e83f2bee18b0",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [],
+   "time": "1795904027"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6848fbceede2ff57cda8b293c77b3373fd3c92edd06f20c03cc2b69930b9b222",
+   "why": "calls no function the template calls",
+   "to": "0x5523985926aa12ba58dc5ad00ddca99678d7227e",
+   "selector": "0x84d61c97"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x6d97d3b08d47d99e31043979598baa237b1f8437084d03a420a8eeca18caf9a0",
+   "block": "26517364",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x5d960a8f6f26db4a667a5b1ba7ad37d43a87e31c",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 4
+   },
+   "free": [],
+   "time": "1795912583"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9ef0f212f70d5d6e155d223eb38c89d97f2b9aed14c36b019c0ca258b85ca05b",
+   "why": "calls no function the template calls",
+   "to": "0x0729e2a4716d9f7dd17858d5d504426d228697f7",
+   "selector": "0xcd6e13f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb0bc9b73924244dfa056516fdfb8c07583e4722aefc128fd255014ba1bd034c7",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x647d05ef697bc49f377be73f423636e869235d3040be8e9850c10ef1b51b0065",
+   "why": "calls no function the template calls",
+   "to": "0xf75584ef6673ad213a685a1b58cc0330b8ea22cf",
+   "selector": "0xb94c3609"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x989f87e44065cc84bcf88fbc595a76f9cf527acf67e8ca8bf1cf7938c5e5dbce",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xcd2aeb886c9f0c9f5cf5d76f5b19b31a1fdd7e8d8f1fbc13f054edfab81986c1",
+   "block": "26519253",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x352690e95d5e47d4ea1c5bc2070456745e4bbc59",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 4
+   },
+   "free": [],
+   "time": "1795935335"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x60e0ca31615ad03185bb27e97ce9cde334fb2205a8e9494864a15a1e9ca55269",
+   "why": "calls no function the template calls",
+   "to": "0x88cc0800464fcef3e643a369e8a0532990995eee",
+   "selector": "0xd6144333"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe530461d17d53475fa39d43a330b847020dedab1f81f89b997787fcd7187757e",
+   "why": "calls no function the template calls",
+   "to": "0x05208eb95846a6c32f4e9e89a137ee5317f3e52c",
+   "selector": "0x43000000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x130f5d6abbb05239203771dd9a555a826432ac0d6b6e8d8323efa2a754ecffb2",
+   "why": "calls no function the template calls",
+   "to": "0x78ace9b2ee9a31737fad748015266a59f32dc79a",
+   "selector": "0x9265bb9d"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xedf0d5223f688bdd1b9b0417a7ae49ab0104c4b41e81433da863e4a88cf76fcb",
+   "why": "calls no function the template calls",
+   "to": "0xa45420a6f2bb98406b6c6a5cc1670b7c92407e2b",
+   "selector": "0x9304c934"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xefcad53a45e7d26eda6dd7c04498681e1b6d44d164e719ff07ba22fc07c3ce4d",
+   "why": "calls no function the template calls",
+   "to": "0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca",
+   "selector": "0x3593564c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8bd01f06fedc293b3d78ccccf900fbccd8a0b200eb4f4eb2b2b0afcb8b8d1747",
+   "why": "calls no function the template calls",
+   "to": "0x73680c77cc77b1b10ee862d61241646a8359b3b2",
+   "selector": "0xc6fe8747"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd769e529d2b192497cb4acde1013803325fbbc5109be91fc2c25c9fd6c3cb944",
+   "why": "calls no function the template calls",
+   "to": "0x836b336fca26913176efc45a5a6e5e72cd7bd13b",
+   "selector": "0x814920c0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0debe97f381b07c06f3dec6d062b0073dac186d4d1af806c4370f87f47394b4a",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7420cbbc56c92c2ead14e2aec24e144eea90411bf5e4aa0f6e43946f0c92e7dc",
+   "why": "calls no function the template calls",
+   "to": "0x344344fbb1354d275357c4b404d912fb0f1073be",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x59d5b72645e98fc1f4c6f6ab7f6f4a7540ffbd4b3105ed946718f47789c8e0c3",
+   "block": "26521687",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x5f6a263f0bd4bfebd2902b9efa416774e1259c3e",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 4
+   },
+   "free": [],
+   "time": "1795964615"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x90d98d561d6132406283df3539c260c6feb937cf804ca4cd67910b50b020d7d5",
+   "why": "calls no function the template calls",
+   "to": "0x1a97debc909cb1471e4c350e19eb2dcafef63e2a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x90a2fc6e80946bbfd2b1fa4f4f24c7c78f9ab77bd6487abd569942640e814911",
+   "block": "26521989",
+   "sender": {
+    "kind": "safe",
+    "address": "0xcab6b18d178502d6e18609a5f7228011cbf34f56"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+      "selector": "0x2213bc0b"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6a9c6eb13b12890a9755da5d2ec9d79b2b083aa7dff4d4708309f08a615a4079",
+   "why": "calls no function the template calls",
+   "to": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "selector": "0x2213bc0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x081282787cb3039a765a8b3b148fdae6525164956cc3ab1af73623267edf0682",
+   "why": "calls no function the template calls",
+   "to": "0x1a6a47f4080eaa48ee66aaa8893c3ae9edd0553d",
+   "selector": "0x56242fad"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0e2338503d134c8c51173ad4c5cfa2454f6ba5ade74b27465c6c61f874e65c1b",
+   "why": "calls no function the template calls",
+   "to": "0xf87a03cdeb8e79e1925fad4d28e4e676d63089d6",
+   "selector": "0x23f5ce1c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x62fd61c3470282c77119b1ff6c7e81a83fcfc214a621bfc4689072ebd5191cdc",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xa753bd28bf2eb75f55b4e3c190e01ffbbb1da231e97dbd7a029d6fcbe8a50c24",
+   "block": "26523237",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x6999b903ba28409e978e68ba31595c8eec656ce0",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 10
+   },
+   "free": [],
+   "time": "1795983275"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbe29e54f6064ac35189dd721775aaea3b589f2197663e3675f2b4542290ddb94",
+   "why": "calls no function the template calls",
+   "to": "0x02e5be68d46dac0b524905bff209cf47ee6db2a9",
+   "selector": "0x2894adf9"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd1a9dd0cd129fb9caeabf6d4f8b79dbe18b99b2d258be30dfd833ac7e5d42961",
+   "why": "calls no function the template calls",
+   "to": "0xaa700e1ea7dadb5d426fab0b70f88013c2cd13bc",
+   "selector": "0x00000008"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x43e2a7f7f0e0ba7c5f42fec5eb648b6ffcb7dfbfef8defe7b0ade2b5e8ca4e46",
+   "why": "calls no function the template calls",
+   "to": "0x337685fdab40d39bd02028545a4ffa7d287cc3e2",
+   "selector": "0x30dedc57"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2856e55b376e7c900171c9601471e3dd312bfa048f0942e4f537f0e3ce951f51",
+   "why": "calls no function the template calls",
+   "to": "0xf91a8d6915b2210d0804f4b0d0e88f887b8dc03d",
+   "selector": "0x03000000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x39f08fd37a2f7184fc1ce62156414ba4fdde7f6f681bf9e3963d0fc582b51e12",
+   "why": "calls no function the template calls",
+   "to": "0x6131b5fae19ea4f9d964eac0408e4408b66337b5",
+   "selector": "0xe21fd0e9"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xcbf4698671aa806947e71c748b95cba584f296e130d82655b2244c787ff6f164",
+   "block": "26524452",
+   "sender": {
+    "kind": "safe",
+    "address": "0x820e3b2d672c0cb264ea8183c080341a475a3215"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798589705"
+    }
+   ],
+   "time": "1795997927"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x78077b7261cb21d561db8f8368ea8fd6171f53741537d1982251e77fb2b54671",
+   "why": "calls no function the template calls",
+   "to": "0xaddc26a3854feabfd20d6bf658254088d83a425a",
+   "selector": "0x1fff991f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6f67937cc39701814de70e24c96c309873e776cf1b10361a2210cd34f9c3de50",
+   "why": "calls no function the template calls",
+   "to": "0x5ac4c3f3d60d9186baf971aa1bda7c3924adec4c",
+   "selector": "0x958ff847"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc3c967a5f6bc12613bae3b03d4ddc84a7fca110d0470e566d4f6c311339cf6db",
+   "why": "calls no function the template calls",
+   "to": "0x88cc0800464fcef3e643a369e8a0532990995eee",
+   "selector": "0xd6144333"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe158688d45046435683baec18da1eadd338a402335f69083d1487ff6b61a0c28",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x02afc026020fdd065c4ce1ab286d7be32e36433bcbfe7ef286967039351d65a7",
+   "why": "calls no function the template calls",
+   "to": "0xf1de4e8073815e5f33c804e6309be030a88a02f1",
+   "selector": "0x09c5eabe"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1188047470adfc9b4b11b55d7964667dfe42613fb3d24ab8044426374fc67bf3",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0x0a2b8f36"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x68625842226a54850fceec307c6f42f0e6da06ed31382b573fb2be7cd136d23d",
+   "block": "26526149",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xf4882ec986367429e7626aab5fa73d5194d2a064",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs[0].V4_SWAP.params",
+    "expected": 3,
+    "got": 4
+   },
+   "free": [],
+   "time": "1796018339"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x530aa5229d7c820886b4a44cb6e44b93a8aa1169a893a58f9e1a665890aa668d",
+   "why": "calls no function the template calls",
+   "to": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+   "selector": "0x810c705b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x655ac91bf04905f064b50abce51edfccb4bc55e5a644aab679611758e2b28da6",
+   "why": "calls no function the template calls",
+   "to": "0x5ac4c3f3d60d9186baf971aa1bda7c3924adec4c",
+   "selector": "0x958ff847"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xecdf039538408fb1b2c0b72876f7b95d02a59db5a99e039d75797bdd6c15e9af",
+   "why": "calls no function the template calls",
+   "to": "0x6131b5fae19ea4f9d964eac0408e4408b66337b5",
+   "selector": "0xe21fd0e9"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x902bb354813ab1b4fa3bd05a28d46596a6da1f38eb8ba3b63aac3f5ba292f661",
+   "why": "calls no function the template calls",
+   "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "selector": "0x1fad948c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x01663142e9cec563558fde55ea19f820f1c704d7759c0fcf0b8d82447da08ee3",
+   "why": "calls no function the template calls",
+   "to": "0x2d83ff1cb1c79c68fe530d35f439a92a645faded",
+   "selector": "0x07ed2379"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7b5a48607678a5ca8a1716907cfbaa0f2ea34a7d52c3dd7fe173337aa4823099",
+   "why": "calls no function the template calls",
+   "to": "0xaa700e1ea7dadb5d426fab0b70f88013c2cd13bc",
+   "selector": "0x00000008"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe09a880757dee438620ec9e2f411716949d17be49b52ddbbc3d2ef2f3027bed1",
+   "why": "calls no function the template calls",
+   "to": "0x07964f135f276412b3182a3b2407b8dd45000000",
+   "selector": "0xd808d889"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd718d0a89900626eda1784c1b863f462f5e7e4b0219a9e877498b964e93f6a73",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4a8fe9dfdb6771e175b1e02ecfa11113d47eb5c6bf79d7c407b84724422ee983",
+   "why": "calls no function the template calls",
+   "to": "0xbee3211ab312a8d065c4fef0247448e17a8da000",
+   "selector": "0x4cf3fe9c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3bff8e1e25c8e0d7f0a5747092845294c817a250a199aa73ebc44749146ca785",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x30a46045b31cd13bfe7d9985e67fa1f24c67356390cf004273240d303b97657e",
+   "why": "calls no function the template calls",
+   "to": "0x05725ebaa621fe4b53286dec78758edc749030d9",
+   "selector": "0x04190706"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4c0cf0405dce3abbd791008ead4382b3411efdfda773ff8dda8e287396b23f05",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1afcb6d7ff1190ccd4c19731d374644b7ad45e9a94ea532da20891b2c6ed7e1a",
+   "why": "calls no function the template calls",
+   "to": "0xc6b9743624faa056edb7c57b35f2937155c0e425",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xb7464c4e3d9ba87941b767c2a8d77e9de3c5a3be5c47e903a58486ac346c0dad",
+   "block": "26529240",
+   "sender": {
+    "kind": "safe",
+    "address": "0xf50bb8c9509ecf47d83946335510ce828fe5a3d4"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x888888888889758f76e7103c6cbf23abbf58f946",
+      "selector": "0x594a88cc"
+     }
+    ]
+   },
+   "free": []
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1c65edd2d09a02c2c2eb95d2dcd99c9da632fbaa853f3a7b85e6023d0868f884",
+   "why": "calls no function the template calls",
+   "to": "0x89587c584af280e7da63b9c5a58353f74d385e33",
+   "selector": "0x000008f1"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x045e5e0ebeb7199a2f770102787eda44aa9ad2c117689ccdc28afbd47b5bbb05",
+   "why": "calls no function the template calls",
+   "to": "0x208c83c80ce1311f4f1e3de25e0497692ca24511",
+   "selector": "0xb3a758f5"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8ada46ae3c56ac3037521d84246dcee6881348c5067b06bea688ad344edeaed9",
+   "why": "calls no function the template calls",
+   "to": "0x613dcf6a0af194705c165528472efc8570a975f9",
+   "selector": "0x00000009"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xea839132932e327c48a0dc241ef05d8b639661bbc3076b8a44a798d94b62a24c",
+   "why": "calls no function the template calls",
+   "to": "0x3e07be15370d8b12d80a159a7ef14b9e51869497",
+   "selector": "0x21af54c6"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xca01984100fe59b5971be57387a7018ed7b463d2444946a00917f5b2b850366d",
+   "why": "calls no function the template calls",
+   "to": "0x000000000000fb114709235f1ccbffb925f600e4",
+   "selector": "0xac9650d8"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xdf27ad7cb6efaec01232f26bd681d3a3b91153ff7f73127349f2f96ff9ae626e",
+   "why": "calls no function the template calls",
+   "to": "0x000000e2562767ebabc36a5be0529a87e380a154",
+   "selector": "0xe3570000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x911a88d513dfd566a762263534b0158344637e14b1ad2198f85b03da018d8ca9",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa58cdb0b9089280cc3d47a7fe9291641e3d10332a5d1d8d094546d6a2f5b5f6c",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0x0a2b8f36"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x0c4b21bbc9d22f5a37461b3161df38bf4d7cc770b670a7761ff5eb416326a946",
+   "block": "26530903",
+   "sender": {
+    "kind": "safe",
+    "address": "0x6f07bb48bff81b6145f89389e460b2318ebe160b"
+   },
+   "reason": {
+    "kind": "foreign-delegatecall"
+   },
+   "free": [],
+   "time": "1796075507"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2f9e7cc350dc51489359eacf6eee44f4f812092736bf78d782ae13b007c4f031",
+   "why": "calls no function the template calls",
+   "to": "0x8d04cc7e86e687854eb41d9d43512b655b93184b",
+   "selector": "0x4a1bf18a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x50c0975550db0050061097448054d3fde7b4f5f17e49429496072d550b7cd0d5",
+   "why": "calls no function the template calls",
+   "to": "0x6fdd6a1c1b4ee88a065957a16c43b26c7cb3cba4",
+   "selector": "0x8a679143"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xeabe43d4fd406a43ec2acc8d8b61083e4839bd75158ca4f823cb797648209f27",
+   "why": "calls no function the template calls",
+   "to": "0xfbe0b30d3653626b2d38c4c295d70cd4207020fb",
+   "selector": "0x10232800"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf526b13b631fa61af1c3b38542361396d54ba9d50b55eccc6434b338755093de",
+   "why": "calls no function the template calls",
+   "to": "0xa7842153fde380a864726d0e91f14f6ffab7d46c",
+   "selector": "0x9008d19f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x86c31b704093dbe39eb76cd92ea07d5d97eaac4e9d77847c08efe09701d4e70c",
+   "why": "calls no function the template calls",
+   "to": "0xb3273828b89dccedd86fa26efdc411a89e9cdaa2",
+   "selector": "0x05110000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2e32351561424732e3addb895bb77b428c7934718183d6b6baca0f42d5fd07a8",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe46b12c5dbf3a311f0c5efc6a1454c7ce656a9e12514d132af27624dd2790bfd",
+   "why": "calls no function the template calls",
+   "to": "0x0000000076db394b8d1c1f21e1a8b3e8e95a393f",
+   "selector": "0x00000000"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x6482def4cce1300d709d3cc33760d5dacdcf513dc5fc310adb3888f96620b572",
+   "block": "26532481",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x7a237114357ddafdeafdf339d8d68e12327361d5",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 4
+   },
+   "free": [],
+   "time": "1796094551"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe89b3230bfde055d7dde1423e315fe559d8c48230ea8cef7c1b1db1ac00f8550",
+   "why": "calls no function the template calls",
+   "to": "0x9356c1815af52fef9d3bf879b3081473502f028d",
+   "selector": "0xd5dcf545"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xecb8aceb90a292fc55cab6c04016c3dfc6918316cbdc4de1c91b7effdac2d615",
+   "why": "calls no function the template calls",
+   "to": "0x78ace9b2ee9a31737fad748015266a59f32dc79a",
+   "selector": "0x9265bb9d"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xec345fcc00c4dce15b1da4c37e630b2965ebe9f7d854c203590d6f42fe5b7bf4",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x766d43eb1ffd612ec27f7ddcfd69ff62a1df0ab2f27c4f137b75d62e07b4230c",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd90537c16ec72df8c25ff518465d9a0ebe4d857b0d7e63292548aa0caa6b5d6b",
+   "why": "calls no function the template calls",
+   "to": "0x111111125421ca6dc452d289314280a0f8842a65",
+   "selector": "0x5816d723"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbd8f0d2c732aace87587482b6b81df5690e2b49bda9566941dbfd23dd4a9fefa",
+   "why": "calls no function the template calls",
+   "to": "0x88cc0800464fcef3e643a369e8a0532990995eee",
+   "selector": "0xd6144333"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xec75a34ab83ea5d6b6b43287269f8640184eb9c2a5299eafc5b52e7a5b848061",
+   "why": "calls no function the template calls",
+   "to": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6cf28da5c0d846c4805efdf02fbc594662ede1c4dd0110772cea90efd6a03992",
+   "why": "calls no function the template calls",
+   "to": "0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb",
+   "selector": "0x9eb723c7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9d502ebd983bef8812787669737ee4920ed29fa38cc331b69e12a4cb9c287bd5",
+   "why": "calls no function the template calls",
+   "to": "0x0c8c5891a41078cef36970932d5c05dc1de7288b",
+   "selector": "0x10353b00"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x21760d99d5b94fcc63996c6fd9cf1fff2c96b7bd5ae90a7b4e290491b38c3e1e",
+   "block": "26534721",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xffbf5b532424e654ae12b1cc81212369328f614c",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 7
+   },
+   "free": [],
+   "time": "1796121539"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa3f4f87a349880ec63a0a090c462d8122d90afc65961584108484fc33adaf336",
+   "why": "calls no function the template calls",
+   "to": "0x888888888889758f76e7103c6cbf23abbf58f946",
+   "selector": "0xa373cf1a"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x81e81339bf29b3931b9356b5a0581333b461bc9f8a2e93a784721da8344d8418",
+   "why": "calls no function the template calls",
+   "to": "0x02e5be68d46dac0b524905bff209cf47ee6db2a9",
+   "selector": "0x2894adf9"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2e67d212735848216d652a76b4db8603b5ac4067b8ee5fd493f092f8025bcd77",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x05e6f71bb392ffa1ea23238f53ac3ed6c0ac05f095253efb6f2fb1cd9347e9fd",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0xf9e4bab4"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x8d9dcd265c5a46bb580395039c01b3b49552e3179f067c8fe87185955048e272",
+   "block": "26535861",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x6eb910b201609a74585c996ec6a522c96d1dee11",
+    "call": 2
+   },
+   "reason": {
+    "kind": "differs",
+    "at": "call.execute.inputs[0].V4_SWAP.params[0].SETTLE.currency",
+    "other": "call.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1"
+   },
+   "free": [
+    {
+     "field": 25,
+     "type": "uint256",
+     "value": "0"
+    },
+    {
+     "field": 33,
+     "type": "uint256",
+     "value": "1796137067"
+    }
+   ],
+   "time": "1796135315"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x17f6e49a487c5cee8e2719f626b584177b9d35cdfc07cf3e15b1006205a916fa",
+   "block": "26535979",
+   "sender": {
+    "kind": "safe",
+    "address": "0x96b1f11c888d362ececab6cb67260de40a4cfe1d"
+   },
+   "reason": {
+    "kind": "foreign-delegatecall"
+   },
+   "free": [],
+   "time": "1796136731"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0746ec50676d8e494fb7816922c3d50d112f0b7769cd26e677a5aca8e56d6fa8",
+   "why": "calls no function the template calls",
+   "to": "0xb4ef300b1139d1dc313b29d2f19970b10a63bfc8",
+   "selector": "0x07bbbbbb"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9c1117dcf73e94e9f4ac9450a62fa9f5a1f5cb269f6ce4f2a15d690660b82d06",
+   "why": "calls no function the template calls",
+   "to": "0x0000000076db394b8d1c1f21e1a8b3e8e95a393f",
+   "selector": "0x00000000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x68a8d3aa18e15bfe2fdf22966bf451d9e03df62f6396d97c347e0766051aa225",
+   "why": "calls no function the template calls",
+   "to": "0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca",
+   "selector": "0x3593564c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x88dd435c58d7cdcb242b06ccfac34849edf40754f6c2cac1f61501f5d9cc1b39",
+   "why": "calls no function the template calls",
+   "to": "0xb67f2c495f0430a23a13fef8e27f5946afc2f9af",
+   "selector": "0x1acaa198"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa0684d84c24e3dc1d933cc06d5ddae7d967058f96db450dfafda7a332deaef3c",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9af5ed0a666d0dcc2f2820582d42994bc708646761087057dd823636145f732b",
+   "why": "calls no function the template calls",
+   "to": "0x07964f135f276412b3182a3b2407b8dd45000000",
+   "selector": "0xd808d889"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfe2e6b8d66e9d600bf2cd83ea51685f8ec62262adb64bdbc1a6a43806603aa28",
+   "why": "calls no function the template calls",
+   "to": "0x1b6257cae4192e62b629efca21771be3d759183d",
+   "selector": "0x9be111d1"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1da7fe6e37a74c44387063e8b03081b2679c38307dd7aff296ee6e8a0ff1deea",
+   "block": "26537599",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x84d6f8e94451c22de2fac3cfc8051c4bcfd8845f",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [],
+   "time": "1796156255"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1836a53a2c066684c25063395aeb14ff7ce52646aec1c5ee60dacd093bd13d9e",
+   "block": "26537827",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x7d7b606048386e7107096054f44b4785ab6c6602",
+    "call": 2
+   },
+   "reason": {
+    "kind": "items",
+    "at": "call.execute.inputs",
+    "expected": 2,
+    "got": 7
+   },
+   "free": [],
+   "time": "1796159003"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0028bc6894e5276ae3e3711036e2e5283cf042362d65995e3cd79eabd098ee3b",
+   "why": "calls no function the template calls",
+   "to": "0xc87de04e2ec1f4282dff2933a2d58199f688fc3d",
+   "selector": "0x3f0bde25"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe74d1e3550d9a5b1b2f6c8fdc03a3f92bd76096f005af902dfb8eff6d8fe2d35",
+   "why": "calls no function the template calls",
+   "to": "0x8617ea67099c1a2dff06148858068723c51350ed",
+   "selector": "0x1bf30000"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2d97c796258e1e1a0c37d2a5301f0a2b27f31cc912b0cb0db51d2a466c2d192b",
+   "why": "calls no function the template calls",
+   "to": "0x10e343ab1fc8888a94c00408c6c55f26f1bf6c83",
+   "selector": "0xd1de847b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa8c609c252aef0250068851c3017638b411be314eafb4f8c597908643bbd8208",
+   "why": "calls no function the template calls",
+   "to": "0x12b87dc6a7899c2c795676d6a21ae8626dc31951",
+   "selector": "0x34fcd5be"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1dbf8b8344171e2717bbc7711ae675ad1eeba9d197803833c10f2f694bf19a6d",
+   "why": "calls no function the template calls",
+   "to": "0x0066e73d2d42fb07bdadbd4e9114b0dc2776a278",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8884c4af64d23f990b67204ff8c8554b179b8064808e855be71ac7ba5f19224f",
+   "why": "calls no function the template calls",
+   "to": "0x5567954cd026cebfe486062cb75848e0f1c12e58",
+   "selector": "0x0a2b8f36"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x131808ff3cf31684f610f718224dada46a7039f96b785bfe516f60f01730b316",
+   "why": "calls no function the template calls",
+   "to": "0x836b336fca26913176efc45a5a6e5e72cd7bd13b",
+   "selector": "0x814920c0"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8f206a32a3c8adddcf995cd73edea099410711f22ed5e9b990cf5f90474de7ff",
+   "why": "calls no function the template calls",
+   "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "selector": "0x13d79a0b"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xdd2a1f02c6155443b5485e0661e4ddb1f281b3f0e6ed364e1b3a8105a8e7ee96",
+   "why": "calls no function the template calls",
+   "to": "0x0729e2a4716d9f7dd17858d5d504426d228697f7",
+   "selector": "0xcd6e13f7"
+  }
+ ],
+ "measurements": [],
+ "traces": []
+}

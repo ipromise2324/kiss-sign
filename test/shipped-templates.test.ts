@@ -32,6 +32,7 @@ const SHIPPED: Record<string, Shipped> = {
   'safe/change-threshold': { fixtures: ['safe-change-threshold-1-3-0', 'safe-change-threshold-1-4-1'] },
   'safe/remove-owner': { fixtures: ['safe-remove-owner-1-4-1', 'safe-remove-owner-first-1-3-0', 'safe-remove-owner-to-1'], verdict: OWNERS_NOT_READ },
   'safe/swap-owner': { fixtures: ['safe-swap-owner-first-signer', 'safe-swap-owner-v130', 'safe-swap-owner-v141'], verdict: OWNERS_NOT_READ },
+  'uniswap/swap': { fixtures: ['uniswap-swap-usdt-usdc-1'], bounded: ['min-buy'] },
 };
 
 /** What `pnpm template implied-card` printed for one transaction: its verdict line and each bounded field, or each line that is neither. */

@@ -1,0 +1,624 @@
+{
+  "request": "I want to swap USDT to USDC on Uniswap. build me the template and its report\n\nAnswers to the AI's questions:\n- the route is the Uniswap v4 USDC/USDT pool with the StablePair hook\n- I accept that hook being upgradeable (an upgrade makes verify refuse until re-reviewed)\n- few Safe test transactions is acceptable, ship with what exists",
+  "title": {
+    "en": "Swap USDT for USDC on Uniswap v4's StablePair pool, approvals first",
+    "zh-TW": "在 Uniswap v4 的 StablePair 池子把 USDT 換成 USDC，先做授權"
+  },
+  "summary": {
+    "en": "Sells exactly your USDT amount for at least your USDC minimum in Uniswap v4's USDC/USDT StablePair pool, through the Universal Router v2.1.2, paid to the Safe. First it lets Permit2 spend unlimited USDT and lets the router spend USDT through Permit2 for 30 days, the steps your Safe has not done. Another pool, route or router is refused.",
+    "zh-TW": "用 Universal Router v2.1.2，在 Uniswap v4 的 USDC/USDT StablePair 池子剛好賣出你填的 USDT 數量，至少換回你填的 USDC 最低值，付給 Safe。之前先讓 Permit2 可以動用無上限的 USDT，並讓 router 透過 Permit2 動用 USDT 30 天，這兩步你的 Safe 還沒做過。其他池子、路徑或 router 都會被拒絕。"
+  },
+  "verdict": {
+    "status": "caution",
+    "text": {
+      "en": "Leaves two open USDT allowances to Uniswap contracts, and the pool's hook can be upgraded by Uniswap governance.",
+      "zh-TW": "會留下兩個給 Uniswap 合約的 USDT 授權，池子的 hook 可由 Uniswap 治理升級。"
+    }
+  },
+  "pastTxsConclusion": {
+    "en": "Most swaps in this pool are multi-hop EOA routes; Safes approving USDT to Permit2 mostly used other apps. No search traced this exact swap.",
+    "zh-TW": "這個池子的兌換大多是 EOA 的多跳路徑；授權 USDT 給 Permit2 的 Safe 多半用其他 app。沒有一次搜尋追蹤到剛好這種兌換。"
+  },
+  "protocols": {
+    "uniswap-v4": {
+      "intro": {
+        "en": "Uniswap v4: one PoolManager contract holds every pool; a pool may name a hook contract that runs around its swaps, here the StablePair hook that sets the fee.",
+        "zh-TW": "Uniswap v4：一個 PoolManager 合約存放所有池子；池子可以指定一個在兌換前後執行的 hook 合約，這裡是設定手續費的 StablePair hook。"
+      },
+      "audits": {
+        "text": {
+          "en": "v4-core was audited by OpenZeppelin and Trail of Bits, with draft reports from ABDK, Certora and Spearbit; the v4 periphery and Universal Router by OpenZeppelin, with drafts from ABDK and Spearbit; Permit2 by ABDK and ChainSecurity; the StablePair hook by OpenZeppelin (March 2026). The reports are in each repository's audits folder at the pinned commits.",
+          "zh-TW": "v4-core 由 OpenZeppelin 和 Trail of Bits 審計，另有 ABDK、Certora、Spearbit 的草稿報告；v4 periphery 和 Universal Router 由 OpenZeppelin 審計，另有 ABDK、Spearbit 草稿；Permit2 由 ABDK 和 ChainSecurity 審計；StablePair hook 由 OpenZeppelin 審計（2026 年 3 月）。報告都在各 repo 固定 commit 的 audits 資料夾。"
+        },
+        "sources": [
+          "https://github.com/Uniswap/v4-core/tree/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits",
+          "https://github.com/Uniswap/v4-periphery/tree/c6e4754dab11bd38c6f08ac51c3c868569e93d64/audits",
+          "https://github.com/Uniswap/permit2/tree/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/audits",
+          "https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/docs/audits/openzeppelin-stablepair.pdf"
+        ]
+      },
+      "incidents": []
+    }
+  },
+  "judgments": [
+    {
+      "text": {
+        "en": "Route: the Uniswap app sends a USDT approval to Permit2, a Permit2 approval to Universal Router v2.1.2 and its execute in one MultiSend; Uniswap's API routes to v2.1.2 by default. On 2026-12-02 your Safe had neither approval.",
+        "zh-TW": "路徑：Uniswap app 在一個 MultiSend 裡送出給 Permit2 的 USDT 授權、給 Universal Router v2.1.2 的 Permit2 授權，以及它的 execute；Uniswap API 預設走 v2.1.2。2026-12-02 你的 Safe 兩個授權都沒有。"
+      },
+      "sources": [
+        "https://developers.uniswap.org/llms.mdx/docs/changelog/completed-notifications/sunset-of-universal-router-2-0-and-2-1-1",
+        "https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9"
+      ],
+      "recommendation": {
+        "en": "A swap through another pool, a multi-hop route or another router gets MISMATCH; so does one without the approvals. Ask for that template then.",
+        "zh-TW": "走其他池子、多跳路徑或其他 router 的兌換會得到 MISMATCH；不帶授權的也會。那時再請 AI 做那個 template。"
+      }
+    },
+    {
+      "text": {
+        "en": "The swap leaves two USDT allowances open: unlimited to Permit2, and 2^160-1 inside Permit2 to the router for 30 days. Only a later execute your Safe itself sends can spend them, and verify checks that transaction.",
+        "zh-TW": "兌換後會留下兩個 USDT 授權：給 Permit2 的無上限授權，以及 Permit2 裡給 router 的 2^160-1、30 天。只有你的 Safe 之後自己送出的 execute 能動用它們，而那筆交易 verify 會檢查。"
+      },
+      "sources": [
+        "https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/contracts/modules/Permit2Payments.sol",
+        "https://github.com/Uniswap/permit2/blob/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/src/AllowanceTransfer.sol"
+      ],
+      "recommendation": {
+        "en": "If you stop swapping USDT on Uniswap, set both allowances back to 0 in a transaction of its own.",
+        "zh-TW": "不再用 Uniswap 換 USDT 時，另外發一筆交易把兩個授權都設回 0。"
+      }
+    },
+    {
+      "text": {
+        "en": "The StablePair hook is an upgradeable proxy; its admin is the Uniswap Governance Timelock. You accepted this. Its permissions return no amounts, so it sets only the fee. An upgrade changes its code pin, and verify then refuses until it is reviewed again.",
+        "zh-TW": "StablePair hook 是可升級的 proxy，管理者是 Uniswap 治理 Timelock；你已接受這點。它的權限不回傳任何數量，所以只能設定手續費。升級會改變它的 code pin，verify 會拒絕，直到重新審查。"
+      },
+      "sources": [
+        "https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md",
+        "https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/src/base/BaseDynamicFeeHook.sol"
+      ],
+      "recommendation": {
+        "en": "When verify refuses because the hook's code changed, ask the AI to restudy the hook before you sign.",
+        "zh-TW": "verify 因 hook 程式碼改變而拒絕時，簽之前請 AI 重新研究 hook。"
+      }
+    },
+    {
+      "text": {
+        "en": "Tests: the pool is so busy that every past-txs search reached back only 8 to 37 days and checked only some senders for a Safe; it found no Safe transaction of this shape. pnpm survey found one, from one Safe, which is the test.",
+        "zh-TW": "測試：這個池子太忙，每次 past-txs 搜尋只回溯 8 到 37 天，而且只檢查部分發送者是不是 Safe，沒找到這種形狀的 Safe 交易。pnpm survey 找到一筆，來自一個 Safe，就是這次的測試。"
+      },
+      "sources": [
+        "https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9"
+      ],
+      "recommendation": {
+        "en": "Your own first swap is the second real test: run verify on it and read every line.",
+        "zh-TW": "你自己的第一筆兌換就是第二個真實測試：對它跑 verify，逐行讀。"
+      }
+    }
+  ],
+  "entries": {
+    "usdc": {
+      "role": {
+        "en": "The token you receive: USDC, issued by Circle",
+        "zh-TW": "你收到的代幣：Circle 發行的 USDC"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Circle's USDC contract addresses page lists this address next to Ethereum under Mainnet.",
+            "zh-TW": "Circle 的 USDC 合約地址頁在 Mainnet 的 Ethereum 旁列出這個地址。"
+          },
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "CoinGecko's coin usd-coin lists this address on Ethereum.",
+            "zh-TW": "CoinGecko 的 usd-coin 在 Ethereum 列出這個地址。"
+          },
+          "url": "https://www.coingecko.com/en/coins/usd-coin",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified FiatTokenProxy, creator 0x95Ba4cF87D6723ad9C0Db21737D862bE80e93911.",
+            "zh-TW": "Etherscan：已驗證的 FiatTokenProxy，建立者 0x95Ba4cF87D6723ad9C0Db21737D862bE80e93911。"
+          },
+          "url": "https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "usdt": {
+      "role": {
+        "en": "The token you sell: USDT, issued by Tether",
+        "zh-TW": "你賣出的代幣：Tether 發行的 USDT"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Tether's supported protocols page shows this address as the USD₮ contract address on Ethereum.",
+            "zh-TW": "Tether 的 supported protocols 頁把這個地址列為以太坊上的 USD₮ 合約地址。"
+          },
+          "url": "https://tether.to/en/supported-protocols/",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "CoinGecko's coin tether lists this address on Ethereum.",
+            "zh-TW": "CoinGecko 的 tether 在 Ethereum 列出這個地址。"
+          },
+          "url": "https://www.coingecko.com/en/coins/tether",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified TetherToken, creator 0x36928500Bc1dCd7af6a2B4008875CC336b927D57.",
+            "zh-TW": "Etherscan：已驗證的 TetherToken，建立者 0x36928500Bc1dCd7af6a2B4008875CC336b927D57。"
+          },
+          "url": "https://etherscan.io/address/0xdAC17F958D2ee523a2206206994597C13D831ec7#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "chainlink-usdc-usd": {
+      "role": {
+        "en": "Chainlink's USDC / USD feed, which card new reads to compute the least USDC or USDT to receive.",
+        "zh-TW": "Chainlink 的 USDC / USD 價格來源，card new 用它算最少要收到多少。"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Chainlink's DataFeeds.json in smartcontractkit/hardhat-chainlink: USDC / USD, chain 1, proxyAddress is this address.",
+            "zh-TW": "smartcontractkit/hardhat-chainlink 的 DataFeeds.json：USDC / USD、鏈 1，proxyAddress 就是這個地址。"
+          },
+          "url": "https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Chainlink's feed list (vercel host its docs load): USDC / USD, heartbeat 82800 s, deviation 0.25%, 8 decimals, attributeType cex_price.",
+            "zh-TW": "Chainlink 價格來源清單（它文件載入的 vercel 主機）：USDC / USD，heartbeat 82800 秒、偏差 0.25%、8 位小數、attributeType cex_price。"
+          },
+          "url": "https://reference-data-directory.vercel.app/feeds-mainnet.json",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "On chain, description() answers USDC / USD and decimals() 8. Etherscan: verified EACAggregatorProxy.",
+            "zh-TW": "鏈上 description() 回答 USDC / USD，decimals() 回答 8。Etherscan：已驗證的 EACAggregatorProxy。"
+          },
+          "url": "https://etherscan.io/address/0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "chainlink-usdt-usd": {
+      "role": {
+        "en": "Chainlink's USDT / USD feed, which card new reads to compute the least USDC or USDT to receive.",
+        "zh-TW": "Chainlink 的 USDT / USD 價格來源，card new 用它算最少要收到多少。"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Chainlink's DataFeeds.json in smartcontractkit/hardhat-chainlink: USDT / USD, chain 1, proxyAddress is this address.",
+            "zh-TW": "smartcontractkit/hardhat-chainlink 的 DataFeeds.json：USDT / USD、鏈 1，proxyAddress 就是這個地址。"
+          },
+          "url": "https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Chainlink's feed list (vercel host its docs load): USDT / USD, heartbeat 86400 s, deviation 0.25%, 8 decimals, attributeType cex_price.",
+            "zh-TW": "Chainlink 價格來源清單（它文件載入的 vercel 主機）：USDT / USD，heartbeat 86400 秒、偏差 0.25%、8 位小數、attributeType cex_price。"
+          },
+          "url": "https://reference-data-directory.vercel.app/feeds-mainnet.json",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "On chain, description() answers USDT / USD and decimals() 8. Etherscan: verified EACAggregatorProxy.",
+            "zh-TW": "鏈上 description() 回答 USDT / USD，decimals() 回答 8。Etherscan：已驗證的 EACAggregatorProxy。"
+          },
+          "url": "https://etherscan.io/address/0x3E7d1eAB13ad0104d2750B8863b489D65364e32D#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "uniswap-v3-factory": {
+      "role": {
+        "en": "Uniswap v3's factory, asked whether it made the USDC/USDT pool card new reads.",
+        "zh-TW": "Uniswap v3 的 factory，用來確認 card new 讀的 USDC/USDT 池子是它建的。"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Uniswap/contracts deployments/1.md at a pinned commit: Uniswap V3 Factory is this address.",
+            "zh-TW": "Uniswap/contracts 固定 commit 的 deployments/1.md：Uniswap V3 Factory 就是這個地址。"
+          },
+          "url": "https://github.com/Uniswap/contracts/blob/064a8db9b34117c3abb9d7ca90ff51f91430e83d/deployments/1.md",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's deployments page lists this address for Ethereum.",
+            "zh-TW": "Uniswap 的 deployments 頁在 Ethereum 列出這個地址。"
+          },
+          "url": "https://developers.uniswap.org/deployments",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified UniswapV3Factory, creator 0x6C9FC64A53c1b71FB3f9Af64d1ae3A4931A5f4E9.",
+            "zh-TW": "Etherscan：已驗證的 UniswapV3Factory，建立者 0x6C9FC64A53c1b71FB3f9Af64d1ae3A4931A5f4E9。"
+          },
+          "url": "https://etherscan.io/address/0x1F98431c8aD98523631AE4a59f267346ea31F984#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "uniswap-v3-usdc-usdt-100": {
+      "role": {
+        "en": "Uniswap v3 USDC/USDT 0.01% pool, a second price for card new. minLiquidity 6,660,000,000,000: just under the lowest measured over a year (stressed day), so it prices in a stress like that.",
+        "zh-TW": "Uniswap v3 USDC/USDT 0.01% 池子，card new 的第二個價格。minLiquidity 6,660,000,000,000：略低於一年內量到的最低值（壓力日），遇到同樣的壓力仍能報價。"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "The factory's getPool(USDC, USDT, 100) answers this address, through both providers.",
+            "zh-TW": "factory 的 getPool(USDC, USDT, 100) 回答這個地址，兩個節點一致。"
+          },
+          "url": "https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Factory.sol",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "2026-12-02, pnpm pool-depth uniswap-v3-usdc-usdt-100 --auto --min 6660000000000: calm 38828779206544468 (block 25546713), stressed 5248584604871476 (block 26309913), lowest 289240846653878, 30 min; 0 of 366 days under. With --blocks 25546713,26301108: 6660026988514.",
+            "zh-TW": "2026-12-02 跑 pool-depth --auto --min 6660000000000：平穩 38828779206544468（區塊 25546713），壓力 5248584604871476（區塊 26309913），最低 289240846653878，30 分鐘；366 天 0 天低於它。--blocks 25546713,26301108：6660026988514。"
+          },
+          "url": "https://etherscan.io/address/0x3416cF6C708Da44DB2624D63ea0AAef7113527C6",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "No official page lists the pool's address; Etherscan shows a verified UniswapV3Pool.",
+            "zh-TW": "沒有官方頁面列出這個池子的地址；Etherscan 顯示已驗證的 UniswapV3Pool。"
+          },
+          "url": "https://etherscan.io/address/0x3416cF6C708Da44DB2624D63ea0AAef7113527C6#code",
+          "result": "attention"
+        }
+      ],
+      "minLiquidity": {
+        "en": "Kept at 6,660,000,000,000, just under the pool's depth in the 2026-10-29 stress (block 26301108); today's daily samples missed that day, and their thinnest day is 43 times deeper.",
+        "zh-TW": "維持 6,660,000,000,000，略低於 2026-10-29 壓力時（區塊 26301108）的池子深度；今天的每日抽樣沒抽到那天，抽到最薄的一天是它的 43 倍深。"
+      }
+    },
+    "permit2": {
+      "role": {
+        "en": "Uniswap's Permit2: holds the Safe's USDT allowance and lets only the spenders the Safe names on it move USDT",
+        "zh-TW": "Uniswap 的 Permit2：持有 Safe 給的 USDT 額度，只讓 Safe 在它上面指定的 spender 動用 USDT"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Uniswap/contracts deployments/1.md at a pinned commit: under the heading Permit2, Address is this address.",
+            "zh-TW": "Uniswap/contracts 固定 commit 的 deployments/1.md：Permit2 標題下的 Address 就是這個地址。"
+          },
+          "url": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's deployments page lists this address under Permit2 for Ethereum.",
+            "zh-TW": "Uniswap 的 deployments 頁在 Permit2 下的 Ethereum 列出這個地址。"
+          },
+          "url": "https://developers.uniswap.org/deployments",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "universal-router's DeployMainnet.s.sol at a pinned commit sets permit2 to this address.",
+            "zh-TW": "universal-router 固定 commit 的 DeployMainnet.s.sol 把 permit2 設為這個地址。"
+          },
+          "url": "https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/script/deployParameters/DeployMainnet.s.sol",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified Permit2, created in transaction 0xf2f1fe96c16ee674bb7fcee166be52465a418927d124f5f1d231b36eae65d377 sent by 0xD32Ff78579352cA78f416120A9f68b65c410871b.",
+            "zh-TW": "Etherscan：已驗證的 Permit2，由 0xD32Ff78579352cA78f416120A9f68b65c410871b 送出的交易 0xf2f1fe96c16ee674bb7fcee166be52465a418927d124f5f1d231b36eae65d377 建立。"
+          },
+          "url": "https://etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "universal-router-2-1-2": {
+      "role": {
+        "en": "Uniswap's Universal Router v2.1.2, the contract the Uniswap app's swap transaction calls",
+        "zh-TW": "Uniswap 的 Universal Router v2.1.2，Uniswap app 的兌換交易呼叫的合約"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Uniswap/contracts deployments/1.md at a pinned commit: under the heading Universal Router (v2.1.2), Address is this address.",
+            "zh-TW": "Uniswap/contracts 固定 commit 的 deployments/1.md：Universal Router (v2.1.2) 標題下的 Address 就是這個地址。"
+          },
+          "url": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's deployments page lists this address under UniversalRouter for Ethereum.",
+            "zh-TW": "Uniswap 的 deployments 頁在 UniversalRouter 下的 Ethereum 列出這個地址。"
+          },
+          "url": "https://developers.uniswap.org/deployments",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "universal-router's deploy-addresses/mainnet.json at a pinned commit names it UniversalRouterV2_1_2.",
+            "zh-TW": "universal-router 固定 commit 的 deploy-addresses/mainnet.json 稱它為 UniversalRouterV2_1_2。"
+          },
+          "url": "https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/deploy-addresses/mainnet.json",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's SDK constants.ts at a pinned commit gives this address for UniversalRouterVersion.V2_1_2 on mainnet.",
+            "zh-TW": "Uniswap SDK 固定 commit 的 constants.ts 在主網把這個地址給 UniversalRouterVersion.V2_1_2。"
+          },
+          "url": "https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified UniversalRouter, created in transaction 0x350510f7398242ffc778c086ae6bbe9cc744c33a04468f1a7978e54164638257 sent by 0x2179a60856E37dfeAacA0ab043B931fE224b27B6, the sender that also created Universal Router v2.0.",
+            "zh-TW": "Etherscan：已驗證的 UniversalRouter，由 0x2179a60856E37dfeAacA0ab043B931fE224b27B6 送出的交易 0x350510f7398242ffc778c086ae6bbe9cc744c33a04468f1a7978e54164638257 建立，Universal Router v2.0 也是它建立的。"
+          },
+          "url": "https://etherscan.io/address/0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85#code",
+          "result": "pass"
+        }
+      ]
+    },
+    "uniswap-v4-pool-manager": {
+      "role": {
+        "en": "Uniswap v4's PoolManager, the one contract that holds every v4 pool's tokens, the StablePair pool's included",
+        "zh-TW": "Uniswap v4 的 PoolManager，存放所有 v4 池子代幣的唯一合約，包括 StablePair 池子"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Uniswap/contracts deployments/1.md at a pinned commit: under the heading Pool Manager, Address is this address.",
+            "zh-TW": "Uniswap/contracts 固定 commit 的 deployments/1.md：Pool Manager 標題下的 Address 就是這個地址。"
+          },
+          "url": "https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's deployments page lists this address under PoolManager for Ethereum.",
+            "zh-TW": "Uniswap 的 deployments 頁在 PoolManager 下的 Ethereum 列出這個地址。"
+          },
+          "url": "https://developers.uniswap.org/deployments",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's sdk-core addresses.ts at a pinned commit gives this address as v4PoolManagerAddress on mainnet.",
+            "zh-TW": "Uniswap sdk-core 固定 commit 的 addresses.ts 在主網把這個地址當作 v4PoolManagerAddress。"
+          },
+          "url": "https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/sdk-core/src/addresses.ts",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified PoolManager. find-sources could not prove its creation: it was made by CREATE2 in block 21688329, not by a plain CREATE from 0x48E516B34A1274f49457b9C6182097796D0498Cb.",
+            "zh-TW": "Etherscan：已驗證的 PoolManager。find-sources 無法證明它的建立：它在區塊 21688329 由 CREATE2 建立，不是 0x48E516B34A1274f49457b9C6182097796D0498Cb 的一般 CREATE。"
+          },
+          "url": "https://etherscan.io/address/0x000000000004444c5dc75cB358380D2e3dE08A90#code",
+          "result": "attention"
+        }
+      ]
+    },
+    "stable-pair-hook": {
+      "role": {
+        "en": "Uniswap Labs' StablePair hook: sets the USDC/USDT pool's fee before each swap; an upgradeable proxy",
+        "zh-TW": "Uniswap Labs 的 StablePair hook：每次兌換前設定 USDC/USDT 池子的手續費；是可升級的 proxy"
+      },
+      "sources": [
+        {
+          "text": {
+            "en": "Uniswap/v4-hooks-public README at a pinned commit: StablePairHook, Ethereum row, proxy (hook) is this address, implementation 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000.",
+            "zh-TW": "Uniswap/v4-hooks-public 固定 commit 的 README：StablePairHook 的 Ethereum 列，proxy (hook) 是這個地址，implementation 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000。"
+          },
+          "url": "https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's StablePair deployments page lists this address as StablePairHook (hook) on Ethereum, and the USDC/USDT pool id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634 with tickSpacing 1 and the dynamic fee flag.",
+            "zh-TW": "Uniswap 的 StablePair deployments 頁在 Ethereum 把這個地址列為 StablePairHook (hook)，USDC/USDT 池子 id 是 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634，tickSpacing 1，動態手續費。"
+          },
+          "url": "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Uniswap's deployments page lists this address under StablePairHook for Ethereum.",
+            "zh-TW": "Uniswap 的 deployments 頁在 StablePairHook 下的 Ethereum 列出這個地址。"
+          },
+          "url": "https://developers.uniswap.org/deployments",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "The PoolManager's Initialize log for this pool id names this hook, USDC, USDT, fee 0x800000 and tickSpacing 1 (block 25947644).",
+            "zh-TW": "PoolManager 對這個池子 id 的 Initialize 紀錄寫著這個 hook、USDC、USDT、手續費 0x800000、tickSpacing 1（區塊 25947644）。"
+          },
+          "url": "https://etherscan.io/tx/0x114c707c6d8de91faf911387766f977e8958b9b2b9dcb25c2bf21a692d6330dd#eventlog",
+          "result": "pass"
+        },
+        {
+          "text": {
+            "en": "Etherscan: verified ERC1967Proxy, created in transaction 0x09688cef7e724472f0d822cec48fcc47ecca5ddb9365488bd0d44345f2490ff7 by 0xE49ACc3B16c097ec88Dc9352CE4Cd57aB7e35B95, which also created its StablePairHook implementation.",
+            "zh-TW": "Etherscan：已驗證的 ERC1967Proxy，由 0xE49ACc3B16c097ec88Dc9352CE4Cd57aB7e35B95 在交易 0x09688cef7e724472f0d822cec48fcc47ecca5ddb9365488bd0d44345f2490ff7 建立，它也建立了 StablePairHook implementation。"
+          },
+          "url": "https://etherscan.io/address/0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0#code",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "fields": {
+    "1.approve._spender": {
+      "en": "Permit2, which holds the allowance and lets only spenders the Safe names on it pull USDT.",
+      "zh-TW": "Permit2，它持有授權，只讓 Safe 在它上面指定的 spender 拉走 USDT。"
+    },
+    "1.approve._value": {
+      "en": "Unlimited, as the Uniswap app asks once per token. Permit2 alone cannot move the USDT; the second call names who may.",
+      "zh-TW": "無上限，Uniswap app 每個代幣都這樣要一次。光靠 Permit2 動不了 USDT；第二個呼叫指定誰可以。"
+    },
+    "2.approve.token": {
+      "en": "The token sold, USDT.",
+      "zh-TW": "賣出的代幣 USDT。"
+    },
+    "2.approve.spender": {
+      "en": "Universal Router v2.1.2, which may pull USDT through Permit2 only from whoever calls its execute.",
+      "zh-TW": "Universal Router v2.1.2，它只能透過 Permit2 從呼叫它 execute 的人那裡拉 USDT。"
+    },
+    "2.approve.amount": {
+      "en": "2^160-1, Permit2's largest amount, which it never counts down; the app grants this.",
+      "zh-TW": "2^160-1，Permit2 的最大值，Permit2 不會扣減它；app 就是這樣授權。"
+    },
+    "2.approve.expiration": {
+      "en": "When the router's Permit2 allowance ends. The app sets 30 days; the limit is 30 days after the block verify reads, so no longer-lived allowance passes.",
+      "zh-TW": "router 的 Permit2 授權何時到期。app 設 30 天；上限是 verify 讀的區塊之後 30 天，更長的授權不會通過。"
+    },
+    "3.execute.commands": {
+      "en": "Two router commands: V4_SWAP (0x10), then SWEEP (0x04). Any other command list is refused.",
+      "zh-TW": "兩個 router 指令：V4_SWAP（0x10），然後 SWEEP（0x04）。其他指令組合都會被拒絕。"
+    },
+    "3.execute.inputs": {
+      "en": "One input per command, in order.",
+      "zh-TW": "每個指令一個輸入，依序。"
+    },
+    "3.execute.inputs[0]": {
+      "en": "The V4_SWAP input: a list of v4 actions and one parameter block per action.",
+      "zh-TW": "V4_SWAP 的輸入：v4 動作清單，每個動作一組參數。"
+    },
+    "3.execute.inputs[0].V4_SWAP.actions": {
+      "en": "SETTLE (0x0b), SWAP_EXACT_IN_SINGLE (0x06), TAKE (0x0e): pay in, swap in one pool, take out.",
+      "zh-TW": "SETTLE（0x0b）、SWAP_EXACT_IN_SINGLE（0x06）、TAKE（0x0e）：付款、在一個池子兌換、取出。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params": {
+      "en": "The three actions' parameters, in order.",
+      "zh-TW": "三個動作的參數，依序。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[0]": {
+      "en": "SETTLE: pays the pool manager the USDT the swap owes.",
+      "zh-TW": "SETTLE：付給 pool manager 兌換欠的 USDT。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[0].SETTLE.currency": {
+      "en": "The token paid in, USDT.",
+      "zh-TW": "付出的代幣 USDT。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[0].SETTLE.amount": {
+      "en": "Exactly the amount you sell.",
+      "zh-TW": "剛好是你賣出的數量。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[0].SETTLE.payerIsUser": {
+      "en": "True: the router pulls the USDT through Permit2 from the Safe, the caller of execute.",
+      "zh-TW": "true：router 透過 Permit2 從 Safe（execute 的呼叫者）拉 USDT。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1]": {
+      "en": "SWAP_EXACT_IN_SINGLE: sells an exact amount in one pool.",
+      "zh-TW": "SWAP_EXACT_IN_SINGLE：在一個池子賣出確定的數量。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params": {
+      "en": "The swap's parameters: which pool, which way, how much in, the least out.",
+      "zh-TW": "兌換參數：哪個池子、哪個方向、投入多少、最少拿回多少。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey": {
+      "en": "The pool's key; these five values give pool id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634.",
+      "zh-TW": "池子的 key；這五個值算出池子 id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency0": {
+      "en": "USDC, the lower address of the pair.",
+      "zh-TW": "USDC，這對代幣中地址較小的。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1": {
+      "en": "USDT, the higher address.",
+      "zh-TW": "USDT，地址較大的。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.fee": {
+      "en": "0x800000, the dynamic-fee flag: the hook sets the fee for each swap.",
+      "zh-TW": "0x800000，動態手續費旗標：每次兌換的手續費由 hook 決定。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.tickSpacing": {
+      "en": "1, the StablePair pool's tick spacing.",
+      "zh-TW": "1，StablePair 池子的 tick spacing。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.hooks": {
+      "en": "The StablePair hook; with the other four values it fixes this one pool.",
+      "zh-TW": "StablePair hook；和另外四個值一起固定成這一個池子。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.zeroForOne": {
+      "en": "False: the swap sells currency1, USDT, for currency0, USDC.",
+      "zh-TW": "false：賣 currency1（USDT）換 currency0（USDC）。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountIn": {
+      "en": "Exactly the amount you sell.",
+      "zh-TW": "剛好是你賣出的數量。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountOutMinimum": {
+      "en": "The router reverts when the swap gives less USDC than this; it must be at least your minimum.",
+      "zh-TW": "兌換拿回的 USDC 少於這個值時 router 會 revert；它必須至少是你的最低值。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.minHopPriceX36": {
+      "en": "An optional price floor the router checks after the swap; 0 checks nothing, and any value can only make the swap revert.",
+      "zh-TW": "router 兌換後檢查的可選價格下限；0 代表不檢查，任何值都只會讓兌換 revert。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.hookData": {
+      "en": "Empty: data passed to the hook, which the StablePair hook never reads.",
+      "zh-TW": "空的：傳給 hook 的資料，StablePair hook 從不讀它。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[2]": {
+      "en": "TAKE: pays out the USDC the pool owes.",
+      "zh-TW": "TAKE：付出池子欠的 USDC。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[2].TAKE.currency": {
+      "en": "The token received, USDC.",
+      "zh-TW": "收到的代幣 USDC。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[2].TAKE.recipient": {
+      "en": "The Safe.",
+      "zh-TW": "Safe。"
+    },
+    "3.execute.inputs[0].V4_SWAP.params[2].TAKE.amount": {
+      "en": "0 means all the USDC the pool owes.",
+      "zh-TW": "0 代表池子欠的全部 USDC。"
+    },
+    "3.execute.inputs[1]": {
+      "en": "The SWEEP input: sends any USDC left in the router to the Safe.",
+      "zh-TW": "SWEEP 的輸入：把 router 裡剩下的 USDC 送給 Safe。"
+    },
+    "3.execute.inputs[1].SWEEP.token": {
+      "en": "USDC.",
+      "zh-TW": "USDC。"
+    },
+    "3.execute.inputs[1].SWEEP.recipient": {
+      "en": "The Safe.",
+      "zh-TW": "Safe。"
+    },
+    "3.execute.inputs[1].SWEEP.amountMin": {
+      "en": "0: the router normally holds none, since TAKE pays the Safe directly.",
+      "zh-TW": "0：router 通常沒有餘額，因為 TAKE 直接付給 Safe。"
+    },
+    "3.execute.deadline": {
+      "en": "The router reverts after this time. The app sets 30 minutes; the limit is 30 minutes after the block verify reads.",
+      "zh-TW": "過了這個時間 router 會 revert。app 設 30 分鐘；上限是 verify 讀的區塊之後 30 分鐘。"
+    }
+  }
+}
