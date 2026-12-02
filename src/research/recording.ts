@@ -7,7 +7,7 @@ import type { Template } from '../template/template.ts';
 import { replayMessages } from './messages.ts';
 import type { MessageExchange } from './messages.ts';
 import { pastTxs } from './past-txs.ts';
-import type { BlockRange, ExcludedHashes, PastTxs, PastTxsQuery } from './past-txs.ts';
+import type { BlockRange, ExcludedHashes, PastTxs, PastTxsQuery, TxParty } from './past-txs.ts';
 import { RANGE_PAGES, anchorEvent, eventArgTopic, replayAsk } from './sources.ts';
 import type { AnchorKind, EventArg, SourceExchange } from './sources.ts';
 import { replayTraces } from './trace.ts';
@@ -27,8 +27,12 @@ export type PastTxsRecording = {
     readonly event?: string;
     /** With `event`: the argument, by its position from 1, that is indexed and holds `address` or `bytes32` in every log searched. */
     readonly eventArg?: EventArg;
-    /** With `event` and `token`: each transaction's party was the address it sent execTransaction to; absent in a recording made before. */
-    readonly txParty?: true;
+    /**
+     * With `event` and `token`: each transaction's party was the address it sent execTransaction to, read first, with
+     * `named-first`, for the transactions whose anchor log names a proven Safe, and, `true`, evenly in a recording made
+     * before; absent in a recording made before either.
+     */
+    readonly txParty?: TxParty;
     readonly fromBlock?: string;
     readonly toBlock?: string;
     readonly head?: string;
@@ -145,7 +149,7 @@ export const anchorOf = (query: PastTxsRecording['query']): PastTxsQuery['anchor
 export function replayPastTxs(recording: PastTxsRecording, template: Template, registry: Registry): Promise<PastTxs> {
   const { query } = recording;
   return pastTxs(
-    { template, anchor: anchorOf(query), sampling: samplingOf(query), ...(query.txParty === true ? { txParty: true } : {}) },
+    { template, anchor: anchorOf(query), sampling: samplingOf(query), ...(query.txParty === undefined ? {} : { txParty: query.txParty }) },
     {
       ask: replayAsk(recording.sources),
       reader: replayReader(recording.exchanges),

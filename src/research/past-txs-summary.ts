@@ -509,11 +509,30 @@ function parseSafesFirst(p: Parser, at: string, raw: unknown): SafesFirst {
   let check: PartyCheck;
   if (checked === 'not-checked') check = { kind: checked, why: p.text(`${at}.check.why`, p.object(`${at}.check`, s.check, ['kind', 'why']).why) };
   else {
-    const c = p.object(`${at}.check`, s.check, ['kind', 'noun', 'block', 'parties', 'safes', 'unreadable']);
-    check = { kind: checked, noun: p.text(`${at}.check.noun`, c.noun), block: p.decimal(`${at}.check.block`, c.block), parties: p.count(`${at}.check.parties`, c.parties), safes: p.count(`${at}.check.safes`, c.safes), unreadable: p.count(`${at}.check.unreadable`, c.unreadable) };
+    const c = p.object(`${at}.check`, s.check, ['kind', 'noun', 'block', 'parties', 'safes', 'unreadable'], ['txs']);
+    const txs = p.optional(`${at}.check.txs`, c.txs, (a, x) => {
+      const t = p.object(a, x, ['read', 'named']);
+      return { read: p.count(`${a}.read`, t.read), named: p.count(`${a}.named`, t.named) };
+    });
+    check = {
+      kind: checked,
+      noun: p.text(`${at}.check.noun`, c.noun),
+      block: p.decimal(`${at}.check.block`, c.block),
+      parties: p.count(`${at}.check.parties`, c.parties),
+      safes: p.count(`${at}.check.safes`, c.safes),
+      unreadable: p.count(`${at}.check.unreadable`, c.unreadable),
+      ...(txs === undefined ? {} : { txs }),
+    };
   }
-  const n = p.object(`${at}.selection`, s.selection, ['safes', 'safesChosen', 'rest', 'restChosen']);
-  const selection: Selection = { safes: p.count(`${at}.selection.safes`, n.safes), safesChosen: p.count(`${at}.selection.safesChosen`, n.safesChosen), rest: p.count(`${at}.selection.rest`, n.rest), restChosen: p.count(`${at}.selection.restChosen`, n.restChosen) };
+  const n = p.object(`${at}.selection`, s.selection, ['safes', 'safesChosen', 'rest', 'restChosen'], ['templateCalls']);
+  const templateCalls = p.optional(`${at}.selection.templateCalls`, n.templateCalls, p.count);
+  const selection: Selection = {
+    safes: p.count(`${at}.selection.safes`, n.safes),
+    safesChosen: p.count(`${at}.selection.safesChosen`, n.safesChosen),
+    rest: p.count(`${at}.selection.rest`, n.rest),
+    restChosen: p.count(`${at}.selection.restChosen`, n.restChosen),
+    ...(templateCalls === undefined ? {} : { templateCalls }),
+  };
   return { check, selection };
 }
 
@@ -591,7 +610,7 @@ function parseQuery(file: string, raw: unknown): PastTxsRecording['query'] {
     (ANCHOR_KINDS as readonly string[]).includes(query.anchor) &&
     (query.anchor === 'event') === (query.event !== undefined) &&
     (query.eventArg === undefined || (query.event !== undefined && isEventArg(query.eventArg))) &&
-    (query.txParty === undefined || (query.txParty === true && query.anchor === 'event' && query.token !== undefined)) &&
+    (query.txParty === undefined || ((query.txParty === true || query.txParty === 'named-first') && query.anchor === 'event' && query.token !== undefined)) &&
     (query.event === undefined || (typeof query.event === 'string' && canonicalEvent(query.event, query.eventArg))) &&
     block(query.fromBlock) &&
     block(query.toBlock) &&
