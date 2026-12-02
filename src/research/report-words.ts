@@ -513,8 +513,8 @@ const ZH = {
   ],
   skipped: (n: number): string => `另外 ${n} 筆來自不是 Safe 的合約、執行失敗或讀不到，不列入。`,
   searchCount: (token: string, anchor: string, found: number, studied: number, safes?: SafeParties): string =>
-    `搜尋 ${token} 的${anchor}，找到 ${found} 筆，研究 ${studied} 筆${
-      safes?.read === undefined ? '' : safes.read === found ? '，每一筆都讀取了參與方是否為 Safe' : `，其中 ${safes.read} 筆讀取了參與方是否為 Safe`
+    `搜尋 ${token} 的${/^[A-Za-z]/.test(anchor) ? ' ' : ''}${anchor}，找到 ${found} 筆，研究 ${studied} 筆${
+      safes?.read === undefined ? '' : safes.read === found ? '，每一筆都讀取了參與方是否為 Safe' : `，找到的 ${found} 筆中 ${safes.read} 筆讀取了參與方是否為 Safe`
     }${
       safes === undefined ? ''
       : safes.found === 0 ? '，沒有證實為 Safe 的參與方'
@@ -1258,7 +1258,7 @@ const EN: Words = {
   skipped: (n) => `${n} more came from contracts that are not Safes, failed, or could not be read, and are not counted.`,
   searchCount: (token, anchor, found, studied, safes) =>
     `Search of ${token} ${anchor}: ${found} found, ${studied} studied${
-      safes?.read === undefined ? '' : safes.read === found ? ', every one read for a Safe party' : `, ${safes.read} of them read for a Safe party`
+      safes?.read === undefined ? '' : safes.read === found ? ', every one read for a Safe party' : `, ${safes.read} of the ${found} read for a Safe party`
     }${
       safes === undefined ? ''
       : safes.found === 0 ? ', none with a proven Safe party'
