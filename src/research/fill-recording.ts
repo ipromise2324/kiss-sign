@@ -73,7 +73,7 @@ export async function fillRecording(repoRoot: string, recording: PastTxsRecordin
     return { why: 'not recorded' };
   };
   await pastTxs(
-    { template: loadTemplate(repoRoot, query.template, studyRegistry(registry)), anchor: anchorOf(query), sampling: samplingOf(query), ...(query.txParty === true ? { txParty: true } : {}) },
+    { template: loadTemplate(repoRoot, query.template, studyRegistry(registry)), anchor: anchorOf(query), sampling: samplingOf(query), ...(query.txParty === undefined ? {} : { txParty: query.txParty }) },
     {
       ask: replayAsk(recording.sources),
       reader: createReader(endpoints, transport, live === undefined ? { retryPausesMs: [], rateLimitPausesMs: [] } : { note }),

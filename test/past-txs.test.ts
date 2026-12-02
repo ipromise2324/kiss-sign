@@ -811,7 +811,7 @@ function chain(options: { safes?: readonly Address[]; singletonOnly?: readonly A
   return { reader: createReader(REPLAY_ENDPOINTS, recorder.transport, { retryPausesMs: [], rateLimitPausesMs: [] }), exchanges: recorder.exchanges };
 }
 
-const yearRun = (ask: Ask, reader: Reader, options: { maxTxs?: number; exclude?: Address; anchor?: Omit<Anchor, 'fromBlock' | 'toBlock'>; txParty?: true; sampling?: Parameters<typeof pastTxs>[0]['sampling']; excludedByRecording?: { found: Set<Hex>; sampled: Set<Hex> } } = {}) =>
+const yearRun = (ask: Ask, reader: Reader, options: { maxTxs?: number; exclude?: Address; anchor?: Omit<Anchor, 'fromBlock' | 'toBlock'>; txParty?: true | 'named-first'; sampling?: Parameters<typeof pastTxs>[0]['sampling']; excludedByRecording?: { found: Set<Hex>; sampled: Set<Hex> } } = {}) =>
   pastTxs(
     { template: loadTemplate(ROOT, 'morpho/vault-deposit', registry), anchor: options.anchor ?? { token: VAULT, kind: 'mint' }, sampling: options.sampling ?? { kind: 'year', pages: YEAR_PAGES, head: HEAD }, ...(options.txParty === undefined ? {} : { txParty: options.txParty }) },
     { ask, reader, registry, readMessage: replayMessages([]), exclude: options.exclude, maxTxs: options.maxTxs ?? 240, ...(options.excludedByRecording === undefined ? {} : { excludedByRecording: options.excludedByRecording }) },
@@ -926,6 +926,42 @@ test("an event a named contract logs checks, with txParty, the address each tran
   assert.equal(renderPastTxs(replayed, registry), text);
   const unchecked = await yearRun(replayAsk(recorder.exchanges()), replayReader([]), { anchor: options.anchor, maxTxs: options.maxTxs });
   assert.match(renderPastTxs(unchecked, registry), /^anchor parties: not checked, a named contract's event has no party of fixed meaning$/m, 'a recording made before txParty replays as it was');
+});
+
+test("with txParty named-first, a transaction whose anchor log names a proven Safe is read for its party before the even reads, so a Safe's transaction they would skip is studied, the same again from the recording", async () => {
+  const listed = mints(6000);
+  const skipped = 5;
+  const safe = (listed[skipped] as Mint).to;
+  const exec = `0x6a761202${'00'.repeat(32)}` as Hex;
+  const txs = new Map<string, SentTx>(listed.map((m, i): [string, SentTx] => [m.hash, i === skipped ? { to: safe, input: exec } : { to: `0x${'66'.repeat(20)}` as Address, input: '0x3593564c' as Hex }]));
+  const onChain = chain({ safes: [safe], txs });
+  const anchor = { token: VAULT, kind: 'event', event: anchorEvent(SWAP_MARKED) } as const;
+  const evenly = await yearRun(yearAsk(listed).ask, onChain.reader, { anchor, txParty: true, maxTxs: 12 });
+  assert.ok(!studied(evenly).includes((listed[skipped] as Mint).hash), 'the even reads skip it');
+  const recorder = recordingAsk(yearAsk(listed).ask);
+  const live = await yearRun(recorder.ask, onChain.reader, { anchor, txParty: 'named-first', maxTxs: 12 });
+  const text = renderPastTxs(live, registry);
+  assert.match(text, /^anchor parties, the address a transaction sent execTransaction to: 1, read at block 26438400: 1 proven Safe\nparty read from 5000 of 6000 of the transactions: first all 1 whose anchor log names a proven Safe, then the rest, taken evenly\nchosen to study: all 1 transaction with a proven Safe party, none making the template's calls, and 11 of the other 5999, taken evenly in block order$/m);
+  assert.ok(studied(live).includes((listed[skipped] as Mint).hash));
+  const replayed = await yearRun(replayAsk(recorder.exchanges()), replayReader(onChain.exchanges()), { anchor, txParty: 'named-first', maxTxs: 12 });
+  assert.equal(renderPastTxs(replayed, registry), text);
+});
+
+test("with txParty named-first, the Safes' transactions that make the template's calls are studied before the other Safes' transactions", async () => {
+  const listed = mints(40);
+  const fitInput = (recording.exchanges.find((e) => e.method === 'eth_getTransactionByHash' && JSON.stringify(e.params) === JSON.stringify([FIT]))?.answers.alchemy as { input: Hex }).input;
+  const fitSafe = safeOf(FIT);
+  const calling = [1, 2];
+  const otherSafes = Array.from({ length: 20 }, (_, i) => i + 10);
+  const exec = `0x6a761202${'00'.repeat(32)}` as Hex;
+  const txs = new Map<string, SentTx>(
+    listed.map((m, i): [string, SentTx] => [m.hash, calling.includes(i) ? { to: fitSafe, input: fitInput } : otherSafes.includes(i) ? { to: nth(i, 'a'), input: exec } : { to: `0x${'66'.repeat(20)}` as Address, input: '0x3593564c' as Hex }]),
+  );
+  const onChain = chain({ safes: [fitSafe, ...otherSafes.map((i) => nth(i, 'a'))], txs });
+  const run = await yearRun(yearAsk(listed).ask, onChain.reader, { anchor: { token: VAULT, kind: 'event', event: anchorEvent(SWAP_MARKED) }, txParty: 'named-first', maxTxs: 12 });
+  assert.match(renderPastTxs(run, registry), /^chosen to study: 9 of 22 transactions with a proven Safe party, the 2 making the template's calls first, and 3 of the other 18, taken evenly in block order$/m);
+  const hashes = new Set(studied(run));
+  assert.ok(calling.every((i) => hashes.has((listed[i] as Mint).hash)), 'both are studied');
 });
 
 test('the configured Safe minted to is never read, and its scrubbed recording replays the same choice', async () => {

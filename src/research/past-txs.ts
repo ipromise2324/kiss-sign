@@ -11,7 +11,7 @@ import type { Sampling } from './recording.ts';
 import { inPool } from './pool.ts';
 import { proveParties } from './safe-parties.ts';
 import { sharedReads } from './shared-reads.ts';
-import { shapesOf, studyTx } from './study.ts';
+import { hasTemplateCalls, shapesOf, studyTx } from './study.ts';
 import type { PartyProof, TxStudy } from './study.ts';
 import { studyRegistry } from './study-registry.ts';
 import type { StudyRegistry } from './study-registry.ts';
@@ -41,9 +41,13 @@ export function spreadWindows(head: bigint, count: number, blocks: bigint): Bloc
 
 /**
  * `txParty`, for an event a named contract logs, checks each transaction's own party: the address its execTransaction
- * was sent to. Absent, such an event has no party checked, as in a recording made before it.
+ * was sent to. `named-first` reads first the transactions whose anchor log names a proven Safe, and studies first the
+ * Safes' transactions that make the template's calls; `true`, in a recording made before it, reads evenly. Absent, such
+ * an event has no party checked, as in a recording made before either.
  */
-export type PastTxsQuery = { readonly template: Template; readonly anchor: Omit<Anchor, keyof BlockRange>; readonly sampling: Sampling; readonly txParty?: true };
+export type TxParty = true | 'named-first';
+
+export type PastTxsQuery = { readonly template: Template; readonly anchor: Omit<Anchor, keyof BlockRange>; readonly sampling: Sampling; readonly txParty?: TxParty };
 
 /** The block a newest-first search ends on: the head less the blocks a reorganization could still replace. */
 export const searchTop = (head: bigint): bigint => head - FINALITY;
@@ -87,19 +91,19 @@ export type WindowRun = { readonly asked: BlockRange; readonly range: BlockRange
  */
 export type PartyRule =
   | { readonly kind: 'side'; readonly side: 'from' | 'to' | 'emitter'; readonly noun: string }
-  | { readonly kind: 'transaction'; readonly noun: string }
+  | { readonly kind: 'transaction'; readonly noun: string; readonly namedFirst: boolean }
   | { readonly kind: 'none'; readonly why: string };
 
 /** The selector of a Safe's `execTransaction`. */
 const EXEC_TRANSACTION = '0x6a761202';
 
 /**
- * The most transactions a `transaction` party rule reads, evenly spaced in block order; those not read are chosen as
- * the rest are.
+ * The most transactions a `transaction` party rule reads, evenly spaced in block order, those whose anchor log names a
+ * proven Safe first when it reads them first; those not read are chosen as the rest are.
  */
 export const TX_PARTY_READS = 5000;
 
-function partyRule(anchor: Omit<Anchor, keyof BlockRange>, txParty: boolean): PartyRule {
+function partyRule(anchor: Omit<Anchor, keyof BlockRange>, txParty: TxParty | undefined): PartyRule {
   switch (anchor.kind) {
     case 'mint':
       return { kind: 'side', side: 'to', noun: 'the address minted to' };
@@ -110,20 +114,34 @@ function partyRule(anchor: Omit<Anchor, keyof BlockRange>, txParty: boolean): Pa
       return anchor.from === undefined ? { kind: 'side', side: 'from', noun: 'the address the token moved out of' } : { kind: 'side', side: 'to', noun: 'the address the token moved into' };
     case 'event':
       if (anchor.token === undefined) return { kind: 'side', side: 'emitter', noun: 'the contract that logged the event' };
-      return txParty ? { kind: 'transaction', noun: 'the address a transaction sent execTransaction to' } : { kind: 'none', why: 'a named contract\'s event has no party of fixed meaning' };
+      return txParty === undefined ? { kind: 'none', why: 'a named contract\'s event has no party of fixed meaning' } : { kind: 'transaction', noun: 'the address a transaction sent execTransaction to', namedFirst: txParty === 'named-first' };
   }
 }
 
-/** The anchor parties of a covered year, each read once at `block` for whether it is a Safe. */
+/**
+ * The anchor parties of a covered year, each read once at `block` for whether it is a Safe. `txs`, for a party read
+ * from each transaction with its logs' Safes first: how many transactions were read, and of how many transactions an
+ * anchor log names a proven Safe in its first two indexed arguments, those read first.
+ */
 export type PartyCheck =
   | { readonly kind: 'not-checked'; readonly why: string }
-  | { readonly kind: 'checked'; readonly noun: string; readonly block: bigint; readonly parties: number; readonly safes: number; readonly unreadable: number };
+  | {
+      readonly kind: 'checked';
+      readonly noun: string;
+      readonly block: bigint;
+      readonly parties: number;
+      readonly safes: number;
+      readonly unreadable: number;
+      readonly txs?: { readonly read: number; readonly named: number };
+    };
 
 /**
  * How many of the year's transactions had a proven Safe party, and how many of each kind were studied, counted as the
  * year's window line counts its found and studied: after leaving out those that touch the configured Safe.
+ * `templateCalls`, when the party was read with its logs' Safes first: how many of the Safes' transactions make the
+ * template's calls, which are chosen before the other Safes' transactions.
  */
-export type Selection = { readonly safes: number; readonly safesChosen: number; readonly rest: number; readonly restChosen: number };
+export type Selection = { readonly safes: number; readonly safesChosen: number; readonly rest: number; readonly restChosen: number; readonly templateCalls?: number };
 
 /**
  * The one block range a newest-first search read completely, ending on `searchTop(head)`, and why it starts where it
@@ -231,9 +249,10 @@ async function searchWindow(anchor: PastTxsQuery['anchor'], asked: BlockRange, h
 const spacedSample = <T>(items: readonly T[], cap: number): T[] =>
   items.length <= cap ? [...items] : Array.from({ length: cap }, (_, i) => items[Math.floor((i * items.length) / cap)] as T);
 
-function safesFirst<T>(safes: readonly T[], rest: readonly T[], maxTxs: number): { readonly safes: T[]; readonly rest: T[] } {
-  const restFloor = Math.min(rest.length, Math.ceil(maxTxs / 4));
-  const chosen = spacedSample(safes, maxTxs - restFloor);
+function safesFirst<T>(safes: readonly T[], rest: readonly T[], maxTxs: number, preferred: (safe: T) => boolean): { readonly safes: T[]; readonly rest: T[] } {
+  const places = maxTxs - Math.min(rest.length, Math.ceil(maxTxs / 4));
+  const first = spacedSample(safes.filter(preferred), places);
+  const chosen = [...first, ...spacedSample(safes.filter((safe) => !preferred(safe)), places - first.length)];
   return { safes: chosen, rest: spacedSample(rest, maxTxs - chosen.length) };
 }
 
@@ -242,40 +261,71 @@ async function chooseByParty(
   hits: Hits,
   rule: PartyRule,
   at: bigint,
+  template: Template,
   reader: Reader,
   batches: Reader | undefined,
   maxTxs: number,
-): Promise<{ sample: Hex[]; check: PartyCheck; safeTxs: ReadonlySet<Hex> }> {
+): Promise<{ sample: Hex[]; check: PartyCheck; safeTxs: ReadonlySet<Hex>; templateCalls: ReadonlySet<Hex> | undefined }> {
   const kept = new Set(hashes);
   const partiesOf = new Map<Hex, Set<Address>>();
+  const proofs = new Map<Address, PartyProof>();
+  let blockRead: ReturnType<Reader['block']> | undefined;
+  const prove = async (addresses: readonly Address[]) => {
+    const unknown = [...new Set(addresses)].filter((address) => !proofs.has(address)).sort();
+    if (unknown.length === 0) return;
+    const block = await (blockRead ??= reader.block(at));
+    const read = block.kind === 'unverifiable' ? unknown.map((): PartyProof => ({ kind: 'unreadable', reason: block.reason })) : await proveParties(reader, unknown, block.value, batches);
+    unknown.forEach((address, i) => proofs.set(address, read[i] as PartyProof));
+  };
+  const keptHits = SOURCES.flatMap((source) => hits[source]).filter((hit) => kept.has(hit.hash));
   const sideOf = (hit: Hit): Address | undefined => (rule.kind !== 'side' ? undefined : rule.side === 'emitter' ? hit.emitter : hit[rule.side]);
-  for (const hit of SOURCES.flatMap((source) => hits[source])) {
+  for (const hit of keptHits) {
     const party = sideOf(hit);
-    if (!kept.has(hit.hash) || party === undefined || party === ZERO) continue;
+    if (party === undefined || party === ZERO) continue;
     partiesOf.set(hit.hash, (partiesOf.get(hit.hash) ?? new Set()).add(party));
   }
+  let txs: { read: number; named: number } | undefined;
+  const sent = new Map<Hex, { readonly to: Address; readonly input: Hex }>();
   if (rule.kind === 'transaction') {
-    const read = await inPool(spacedSample(hashes, TX_PARTY_READS), STUDY_WIDTH, async (hash) => ({ hash, tx: await reader.getTransaction(hash) }));
+    let toRead = spacedSample(hashes, TX_PARTY_READS);
+    if (rule.namedFirst) {
+      const namedBy = new Map<Hex, Address[]>();
+      for (const hit of keptHits) namedBy.set(hit.hash, [...(namedBy.get(hit.hash) ?? []), ...[hit.from, hit.to].filter((a) => a !== ZERO)]);
+      await prove([...namedBy.values()].flat());
+      const named = new Set(hashes.filter((hash) => namedBy.get(hash)?.some((address) => proofs.get(address)?.kind === 'safe') === true));
+      const first = spacedSample([...named], TX_PARTY_READS);
+      toRead = [...first, ...spacedSample(hashes.filter((hash) => !named.has(hash)), TX_PARTY_READS - first.length)];
+      txs = { read: toRead.length, named: named.size };
+    }
+    const read = await inPool(toRead, STUDY_WIDTH, async (hash) => ({ hash, tx: await reader.getTransaction(hash) }));
     for (const { hash, tx } of read) {
-      if (tx.kind === 'agreed' && tx.value?.to != null && tx.value.input.startsWith(EXEC_TRANSACTION)) partiesOf.set(hash, new Set([tx.value.to]));
+      if (tx.kind === 'agreed' && tx.value?.to != null && tx.value.input.startsWith(EXEC_TRANSACTION)) {
+        partiesOf.set(hash, new Set([tx.value.to]));
+        sent.set(hash, { to: tx.value.to, input: tx.value.input });
+      }
     }
   }
   const parties = [...new Set([...partiesOf.values()].flatMap((set) => [...set]))].sort();
-  const proofs = new Map<Address, PartyProof>();
-  if (parties.length > 0) {
-    const block = await reader.block(at);
-    const read = block.kind === 'unverifiable' ? parties.map((): PartyProof => ({ kind: 'unreadable', reason: block.reason })) : await proveParties(reader, parties, block.value, batches);
-    parties.forEach((party, i) => proofs.set(party, read[i] as PartyProof));
-  }
+  await prove(parties);
   const isSafe = (hash: Hex) => [...(partiesOf.get(hash) ?? [])].some((party) => proofs.get(party)?.kind === 'safe');
   const [safeTxs, rest] = [hashes.filter(isSafe), hashes.filter((hash) => !isSafe(hash))];
-  const chosen = safesFirst(safeTxs, rest, maxTxs);
+  const makesCalls = (hash: Hex) => {
+    const tx = sent.get(hash);
+    return tx !== undefined && hasTemplateCalls(template, tx.to, tx.input);
+  };
+  const templateCalls = rule.kind === 'transaction' && rule.namedFirst ? new Set(safeTxs.filter(makesCalls)) : undefined;
+  const chosen = safesFirst(safeTxs, rest, maxTxs, (hash) => templateCalls?.has(hash) === true);
   const picked = new Set([...chosen.safes, ...chosen.rest]);
-  const proofCount = (kind: PartyProof['kind']) => [...proofs.values()].filter((p) => p.kind === kind).length;
+  const partyProofs = parties.map((party) => proofs.get(party) as PartyProof);
+  const proofCount = (kind: PartyProof['kind']) => partyProofs.filter((p) => p.kind === kind).length;
   return {
     sample: hashes.filter((hash) => picked.has(hash)),
-    check: rule.kind === 'none' ? { kind: 'not-checked', why: rule.why } : { kind: 'checked', noun: rule.noun, block: at, parties: parties.length, safes: proofCount('safe'), unreadable: proofCount('unreadable') },
+    check:
+      rule.kind === 'none'
+        ? { kind: 'not-checked', why: rule.why }
+        : { kind: 'checked', noun: rule.noun, block: at, parties: parties.length, safes: proofCount('safe'), unreadable: proofCount('unreadable'), ...(txs === undefined ? {} : { txs }) },
     safeTxs: new Set(safeTxs),
+    templateCalls,
   };
 }
 
@@ -379,7 +429,7 @@ export async function pastTxs(query: PastTxsQuery, given: PastTxsDeps): Promise<
   const excludedSampled = new Set<Hex>();
   const emitters = new Map<Hex, Set<Address>>();
   const searched: { asked: BlockRange; range: BlockRange; found: Hex[]; sample: Hex[] }[] = [];
-  let byParty: { check: PartyCheck; safeTxs: ReadonlySet<Hex> } | undefined;
+  let byParty: { check: PartyCheck; safeTxs: ReadonlySet<Hex>; templateCalls: ReadonlySet<Hex> | undefined } | undefined;
   for (const { asked, range, hits } of windowed) {
     const window = hashesBySource(hits, deps.exclude, deps.excludedByRecording?.found ?? new Set());
     for (const hash of window.excluded) excludedFound.add(hash);
@@ -387,7 +437,7 @@ export async function pastTxs(query: PastTxsQuery, given: PastTxsDeps): Promise<
     for (const hit of hits.etherscan) if (hit.emitter !== undefined) emitters.set(hit.hash, (emitters.get(hit.hash) ?? new Set()).add(hit.emitter));
     const hashes = newest !== undefined || year?.kind === 'covered' ? byBlock([...window.found.keys()], hits) : [...window.found.keys()];
     const chosen =
-      newest !== undefined || (year?.kind === 'covered' && sampling.kind === 'year') ? await chooseByParty(hashes, hits, partyRule(query.anchor, query.txParty === true), range.toBlock, deps.reader, deps.batches, deps.maxTxs) : undefined;
+      newest !== undefined || (year?.kind === 'covered' && sampling.kind === 'year') ? await chooseByParty(hashes, hits, partyRule(query.anchor, query.txParty), range.toBlock, query.template, deps.reader, deps.batches, deps.maxTxs) : undefined;
     if (chosen !== undefined) byParty = chosen;
     searched.push({ asked, range, found: hashes, sample: chosen?.sample ?? spacedSample(hashes, perWindow) });
   }
@@ -418,11 +468,12 @@ export async function pastTxs(query: PastTxsQuery, given: PastTxsDeps): Promise<
   const windows = searched.map(({ asked, range, found, sample }) => ({ asked, range, found: kept(found), studied: kept(studiedOf(sample)) }));
   let chosen: SafesFirst | undefined;
   if (byParty !== undefined) {
-    const { check, safeTxs } = byParty;
+    const { check, safeTxs, templateCalls } = byParty;
     const { found: hashes, sample } = searched[0] as (typeof searched)[number];
     const isSafe = (hash: Hex) => safeTxs.has(hash);
     const [safes, safesChosen] = [kept(hashes.filter(isSafe)), kept(studiedOf(sample).filter(isSafe))];
-    chosen = { check, selection: { safes, safesChosen, rest: kept(hashes) - safes, restChosen: kept(studiedOf(sample)) - safesChosen } };
+    const calling = templateCalls === undefined ? {} : { templateCalls: kept([...templateCalls]) };
+    chosen = { check, selection: { safes, safesChosen, rest: kept(hashes) - safes, restChosen: kept(studiedOf(sample)) - safesChosen, ...calling } };
     if (year?.kind === 'covered') year = { ...year, safesFirst: chosen };
   }
   const searchRun: SearchRun =

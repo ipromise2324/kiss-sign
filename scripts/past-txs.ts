@@ -78,11 +78,13 @@ says which blocks were read and, when the cap stopped the search, that the year'
 transactions were not. It reads each anchor party once at the range's last block for a Safe: the
 address minted to, burned from, the side --from or --to leaves open, the contract that logged
 an event with no --token, or, for an event --token logs, the address the transaction sent
-execTransaction to, read from at most ${TX_PARTY_READS} of the transactions taken evenly, so an
-EOA's call to a router has none. It studies every transaction with a Safe party, leaving the rest
-Math.ceil(--max-txs / 4) places, and fills the remaining places from the rest, each taken evenly
-in block order. When an adapter or bundler moves the token, the party checked is that contract,
-so no Safe is found and the choice is the even sample.
+execTransaction to, so an EOA's call to a router has none. That address is read from at most
+${TX_PARTY_READS} transactions: first those whose anchor log names a proven Safe in its first two indexed
+arguments, then the rest, each taken evenly. It studies every transaction with a Safe party,
+leaving the rest Math.ceil(--max-txs / 4) places, the Safes' transactions that make the
+template's calls first when the party was read from the transaction, and fills the remaining
+places from the rest, each taken evenly in block order. When an adapter or bundler moves the
+token, the party checked is that contract, so no Safe is found and the choice is the even sample.
 It writes a line on stderr every 10 seconds: how many pages, answers and traces it has read.
 --same-windows-as places the search by the head block the summary testdata/research/<name>.json
 keeps instead of today's, and searches as that run did, so a run again reads the same blocks; a
@@ -461,7 +463,7 @@ const query = {
     ...(eventArg === undefined ? {} : { topic: eventArg.topic }),
   },
   sampling: range !== undefined ? ({ kind: 'range', range } as const) : (sameAs ?? DEFAULT_SAMPLING),
-  ...(txParty ? { txParty: true as const } : {}),
+  ...(txParty ? { txParty: 'named-first' as const } : {}),
 };
 const run = await pastTxs(query, {
   ask: sources.ask,
@@ -494,7 +496,7 @@ if (flags.record !== undefined) {
         ...(to === undefined ? {} : { to }),
         ...(event === undefined ? {} : { event: eventArg === undefined ? event.signature : markedEvent(flags.event as string) }),
         ...(eventArg === undefined ? {} : { eventArg: eventArg.arg }),
-        ...(txParty ? { txParty: true as const } : {}),
+        ...(txParty ? { txParty: 'named-first' as const } : {}),
         ...samplingFields(query.sampling, run.head),
         maxTxs,
       },

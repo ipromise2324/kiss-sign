@@ -4,7 +4,7 @@
   "token": "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf",
   "anchor": "event",
   "event": "Submit(bytes4,bytes,uint256)",
-  "txParty": true,
+  "txParty": "named-first",
   "head": "26504303",
   "maxPages": 50,
   "maxTxs": 240
@@ -13,7 +13,7 @@
  "studiedWith": {
   "template": "0xa2af8896c5471839e379cf437885c50569e8b806b90e71eb1b7a760ba7a4ce67",
   "registry": "0x99c20da53943128fd69edae594e23ff27588da2059c4cc3ec6e070bd63183d7e",
-  "study": "0xef67d0dae43f68c4e86abd104e2885af9e1afd4dd20f23905859685ef0259cb5"
+  "study": "0x9c50804f5c2b8499c27be707f1e4eca87f5c8fd295e7238dbfb1e474b80a5b03"
  },
  "search": {
   "coverage": {
@@ -35,13 +35,18 @@
     "block": "26504239",
     "parties": 1,
     "safes": 1,
-    "unreadable": 0
+    "unreadable": 0,
+    "txs": {
+     "read": 74,
+     "named": 0
+    }
    },
    "selection": {
     "safes": 55,
     "safesChosen": 55,
     "rest": 19,
-    "restChosen": 19
+    "restChosen": 19,
+    "templateCalls": 50
    }
   },
   "found": {
