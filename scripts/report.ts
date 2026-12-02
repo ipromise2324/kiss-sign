@@ -58,7 +58,8 @@ import { isLanguage } from '../src/language.ts';
 import type { Language } from '../src/language.ts';
 import { pageText } from '../src/research/page-text.ts';
 import { generatedHtml, generatedHtmlFile, writeHtmlPages } from '../src/research/report-html.ts';
-import { gatherSourcePages, httpsGet, retryingGet } from '../src/research/source-page.ts';
+import { gatherSourcePages, httpsGet } from '../src/research/source-page.ts';
+import { retryingGetUntilGithubLimit } from '../src/research/github-limit.ts';
 import { readGithubToken } from '../src/research/github-token.ts';
 import { settledBlock } from '../src/research/settled.ts';
 import { alchemyCall, vaultEvidenceText } from '../src/research/instance-evidence.ts';
@@ -283,7 +284,7 @@ const [rawGet, rawSend, rawEtherscan] = [keptGet(httpsGet(githubToken)), keptSen
 const hints = keptHints();
 /** With no `pausesMs`, a web read that gets no answer is asked again after each of the usual pauses. */
 const sourcesNoting = (noting: NoteUnread, pausesMs?: readonly number[]): ReportSources => {
-  const get = retryingGet(rawGet, noting, pausesMs);
+  const get = retryingGetUntilGithubLimit(rawGet, githubToken !== undefined, noting, pausesMs);
   const reader = createReader(endpoints, transport, { note: noting });
   return {
     reader,
