@@ -287,20 +287,31 @@ function itemCalls(calls: readonly InnerCall[], template: Template, span: Span):
 
 const ITEMS = /^(\d+) items$/;
 
+function sameCalls(calls: readonly InnerCall[], template: Template): boolean {
+  return (
+    calls.length === template.calls.length &&
+    calls.every((call, i) => {
+      const data = template.calls[i]?.data;
+      if (data === 'empty') return call.data.end === call.data.start;
+      return data !== undefined && call.data.end - call.data.start >= 4 && bytesToHex(call.data.root.subarray(call.data.start, call.data.start + 4)) === data.fn.selector.slice(2);
+    })
+  );
+}
+
+/** Whether a Safe's execTransaction `input` makes the template's top-level calls, read from the input alone, before any study. */
+export function hasTemplateCalls(template: Template, safe: Address, input: Hex): boolean {
+  const tx = safeTxOf(safe, input);
+  const unwrapped = tx === undefined ? undefined : unwrapSafeTx(tx);
+  return (unwrapped?.kind === 'direct' || unwrapped?.kind === 'multisend') && sameCalls(unwrapped.calls, template);
+}
+
 /** Why a transaction does not fit the template's shape. */
 function misfitReason(tx: SafeTx, loosened: Loosened, template: Template, context: StudyContext, check: (t: Template) => ReturnType<typeof inspectTemplateFields>): MisfitReason {
   const { registry } = context;
   const unwrapped = unwrapSafeTx(tx);
   if (unwrapped.kind === 'foreign-delegatecall') return { kind: 'foreign-delegatecall' };
   if (unwrapped.kind !== 'direct' && unwrapped.kind !== 'multisend') return { kind: 'multisend-noncanonical' };
-  const sameCalls =
-    unwrapped.calls.length === template.calls.length &&
-    unwrapped.calls.every((call, i) => {
-      const data = template.calls[i]?.data;
-      if (data === 'empty') return call.data.end === call.data.start;
-      return data !== undefined && call.data.end - call.data.start >= 4 && bytesToHex(call.data.root.subarray(call.data.start, call.data.start + 4)) === data.fn.selector.slice(2);
-    });
-  if (!sameCalls) return { kind: 'calls', calls: unwrapped.calls.map((call) => callName(call.to, call.data.root.subarray(call.data.start, call.data.end))) };
+  if (!sameCalls(unwrapped.calls, template)) return { kind: 'calls', calls: unwrapped.calls.map((call) => callName(call.to, call.data.root.subarray(call.data.start, call.data.end))) };
   const anchorHeld = unwrapped.calls.some((call) => call.to === context.anchor.token);
   for (const [i, call] of unwrapped.calls.entries()) {
     const bound = boundEntry((template.calls[i] as TemplateCall).to, call.to, `${call.path}.to`, template, context, anchorHeld);
