@@ -1,0 +1,14 @@
+{
+  "approve(address,uint256)": {
+    "contract": "usdt",
+    "standard": "erc-20"
+  },
+  "approve(address,address,uint160,uint48)": {
+    "contract": "permit2",
+    "url": "https://developers.uniswap.org/docs/protocols/permit2/concepts/allowance-transfer"
+  },
+  "execute(bytes,bytes[],uint256)": {
+    "contract": "universal-router-2-1-2",
+    "url": "https://developers.uniswap.org/docs/protocols/universal-router/concepts/commands"
+  }
+}

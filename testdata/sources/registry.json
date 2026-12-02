@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-26",
+  "fetched": "2026-12-02",
   "defillama": [
     {
       "slug": "circle-usdc",
@@ -56,8 +56,15 @@
       "gecko_id": "cow-protocol"
     },
     {
-      "slug": "uniswap-v4",
-      "name": "Uniswap V4",
+      "slug": "chainlink-requests",
+      "name": "Chainlink Requests",
+      "url": "https://chain.link/",
+      "github": [],
+      "parentProtocol": "parent#chainlink"
+    },
+    {
+      "slug": "uniswap-v3",
+      "name": "Uniswap V3",
       "url": "https://app.uniswap.org/",
       "github": [],
       "parentProtocol": "parent#uniswap"
@@ -70,15 +77,6 @@
         "piku-co"
       ],
       "gecko_id": "piku-utility-token"
-    },
-    {
-      "slug": "kpk",
-      "name": "KPK",
-      "url": "https://kpk.io/",
-      "github": [
-        "karpatkey"
-      ],
-      "gecko_id": "kpk"
     },
     {
       "slug": "ether.fi-stake",
@@ -95,6 +93,25 @@
       "parentProtocol": "parent#compound-finance"
     },
     {
+      "slug": "ripple-usd",
+      "name": "Ripple USD",
+      "url": "https://ripple.com/solutions/stablecoin/",
+      "github": []
+    },
+    {
+      "slug": "kraken",
+      "name": "Kraken",
+      "url": "https://www.kraken.com/",
+      "github": []
+    },
+    {
+      "slug": "uniswap-v4",
+      "name": "Uniswap V4",
+      "url": "https://app.uniswap.org/",
+      "github": [],
+      "parentProtocol": "parent#uniswap"
+    },
+    {
       "slug": "merkl",
       "name": "Merkl",
       "url": "https://app.merkl.xyz/",
@@ -106,32 +123,6 @@
       "url": "https://www.circle.com/cross-chain-transfer-protocol",
       "github": [],
       "parentProtocol": "parent#circle"
-    },
-    {
-      "slug": "chainlink-requests",
-      "name": "Chainlink Requests",
-      "url": "https://chain.link/",
-      "github": [],
-      "parentProtocol": "parent#chainlink"
-    },
-    {
-      "slug": "uniswap-v3",
-      "name": "Uniswap V3",
-      "url": "https://app.uniswap.org/",
-      "github": [],
-      "parentProtocol": "parent#uniswap"
-    },
-    {
-      "slug": "ripple-usd",
-      "name": "Ripple USD",
-      "url": "https://ripple.com/solutions/stablecoin/",
-      "github": []
-    },
-    {
-      "slug": "kraken",
-      "name": "Kraken",
-      "url": "https://www.kraken.com/",
-      "github": []
     }
   ],
   "defillamaParents": {
@@ -159,6 +150,13 @@
         "gecko_id": "instadapp"
       },
       {
+        "id": "parent#chainlink",
+        "name": "Chainlink",
+        "url": "https://chain.link/",
+        "github": [],
+        "gecko_id": "chainlink"
+      },
+      {
         "id": "parent#uniswap",
         "name": "Uniswap",
         "url": "https://app.uniswap.org/",
@@ -184,13 +182,6 @@
           "compound-finance"
         ],
         "gecko_id": "compound-governance-token"
-      },
-      {
-        "id": "parent#chainlink",
-        "name": "Chainlink",
-        "url": "https://chain.link/",
-        "github": [],
-        "gecko_id": "chainlink"
       }
     ]
   },
@@ -245,6 +236,19 @@
         }
       }
     },
+    "chainlink": {
+      "links": {
+        "homepage": [
+          "https://chain.link/"
+        ],
+        "repos_url": {
+          "github": [
+            "https://github.com/smartcontractkit/chainlink",
+            "https://github.com/smartcontractkit/chainlink-ruby"
+          ]
+        }
+      }
+    },
     "uniswap": {
       "links": {
         "homepage": [
@@ -270,18 +274,6 @@
         }
       }
     },
-    "kpk": {
-      "links": {
-        "homepage": [
-          "https://kpk.io/"
-        ],
-        "repos_url": {
-          "github": [
-            "https://github.com/karpatkey"
-          ]
-        }
-      }
-    },
     "ether-fi": {
       "links": {
         "homepage": [
@@ -300,19 +292,6 @@
         "repos_url": {
           "github": [
             "https://github.com/compound-finance/compound-protocol"
-          ]
-        }
-      }
-    },
-    "chainlink": {
-      "links": {
-        "homepage": [
-          "https://chain.link/"
-        ],
-        "repos_url": {
-          "github": [
-            "https://github.com/smartcontractkit/chainlink",
-            "https://github.com/smartcontractkit/chainlink-ruby"
           ]
         }
       }
@@ -382,30 +361,6 @@
       "assetsBodyV2": "https://etherscan.io/address/0x9008d19f58aabd9ed0d60971565aa8510560ab41\nhttps://etherscan.io/address/0x9e7ae8bdba9aa346739792d219a808884996db67\nhttps://etherscan.io/address/0xc92e8bdf79f0507f65a392b0ab4667716bfe0110\nhttps://etherscan.io/address/0x2c4c28ddbdac9c5e7055b4c863b72ea0149d8afe"
     },
     {
-      "slug": "etherfi",
-      "websiteUrl": null,
-      "githubUrl": null,
-      "assets": [
-        {
-          "type": "websites_and_applications",
-          "url": "https://www.ether.fi/"
-        },
-        {
-          "type": "websites_and_applications",
-          "url": "https://app.ether.fi/"
-        },
-        {
-          "type": "websites_and_applications",
-          "url": "https://immunefi.com/"
-        },
-        {
-          "type": "websites_and_applications",
-          "url": "https://immunefi.com/"
-        }
-      ],
-      "assetsBodyV2": "https://etherscan.io/address/0xf76f1bea29b5f63409a9d9797540a8e7934b52ea\nhttps://etherscan.io/address/0xf4e147db314947fc1275a8cbb6cde48c510cd8cf\nhttps://etherscan.io/address/0xeb39db7a020db2ac0890d51f9d5b817e7ef2b1a3\nhttps://etherscan.io/address/0x86016539796e660d4cd333459378763faffa6eee\nhttps://etherscan.io/address/0x55963de88267aa3d1d995c359e8068d0df34bebb\nhttps://etherscan.io/address/0x3e0ccbce6c3bec4826397005c877be66c39d9912\nhttps://etherscan.io/address/0x319a33b9a3080c17a825e3a539c49a60bbb2e793\nhttps://etherscan.io/address/0x16b4ae4d4c96793524084a22e6f4c160cad08975\nhttps://etherscan.io/address/0x1b7a4c3797236a1c37f8741c0be35c2c72736fff\nhttps://etherscan.io/address/0x9ffdf407cde9a93c47611799da23924af3ef764f\nhttps://etherscan.io/address/0x9f26d4c958fd811a1f59b01b86be7dffc9d20761\nhttps://etherscan.io/address/0x6599861e55abd28b91dd9d86a826ec0cc8d72c2c\nhttps://etherscan.io/address/0x7b5ae07e2af1c861bcc4736d23f5f66a61e0ca5e\nhttps://etherscan.io/address/0xcd2eb13d6831d4602d80e5db9230a57596cdca63\nhttps://etherscan.io/address/0x2093bbb221f1d8c7c932c32ee28be6dee4a37a6a\nhttps://etherscan.io/address/0x25e821b7197b146f7713c3b89b6a4d83516b912d\nhttps://etherscan.io/address/0x00c452affee3a17d9cecc1bcd2b8d5c7635c4cb9\nhttps://etherscan.io/address/0xd789870bea40d056a4d26055d0befcc8755da146\nhttps://etherscan.io/address/0xea1a6307d9b18f8d1cbf1c3dd6aad8416c06a221\nhttps://etherscan.io/address/0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee\nhttps://etherscan.io/address/0xdadef1ffbfeaab4f68a9fd181395f68b4e4e7ae0\nhttps://etherscan.io/address/0x57aaf0004c716388b21795431cd7d5f9d3bb6a41\nhttps://etherscan.io/address/0x9a8c5046a290664bf42d065d33512fe403484534\nhttps://etherscan.io/address/0x308861a430be4cce5502d0a12724771fc6daf216\nhttps://etherscan.io/address/0xd5edf7730abad812247f6f54d7bd31a52554e35e\nhttps://etherscan.io/address/0x8b71140ad2e5d1e7018d2a7f8a288bd3cd38916f\nhttps://etherscan.io/address/0x7d5706f6ef3f89b3951e23e557cdfbc3239d4e2c\nhttps://etherscan.io/address/0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb\nhttps://etherscan.io/address/0x3c55986cfee455e2533f4d29006634ecf9b7c03f\nhttps://etherscan.io/address/0x0ef8fa4760db8f5cd4d993f3e3416f30f942d705\nhttps://etherscan.io/address/0x35fa164735182de50811e8e2e824cfb9b6118ac2\nhttps://etherscan.io/address/0x6329004e903b7f420245e7af3f355186f2432466\nhttps://etherscan.io/address/0x52bbf281fbcfa7cf3e9101a52af5dcb32754e3c0\nhttps://etherscan.io/address/0xcfc6d9bd7411962bfe7145451a7ef71a24b6a7a2"
-    },
-    {
       "slug": "chainlink",
       "websiteUrl": null,
       "githubUrl": null,
@@ -472,6 +427,30 @@
         }
       ],
       "assetsBodyV2": ""
+    },
+    {
+      "slug": "etherfi",
+      "websiteUrl": null,
+      "githubUrl": null,
+      "assets": [
+        {
+          "type": "websites_and_applications",
+          "url": "https://www.ether.fi/"
+        },
+        {
+          "type": "websites_and_applications",
+          "url": "https://app.ether.fi/"
+        },
+        {
+          "type": "websites_and_applications",
+          "url": "https://immunefi.com/"
+        },
+        {
+          "type": "websites_and_applications",
+          "url": "https://immunefi.com/"
+        }
+      ],
+      "assetsBodyV2": "https://etherscan.io/address/0xf76f1bea29b5f63409a9d9797540a8e7934b52ea\nhttps://etherscan.io/address/0xf4e147db314947fc1275a8cbb6cde48c510cd8cf\nhttps://etherscan.io/address/0xeb39db7a020db2ac0890d51f9d5b817e7ef2b1a3\nhttps://etherscan.io/address/0x86016539796e660d4cd333459378763faffa6eee\nhttps://etherscan.io/address/0x55963de88267aa3d1d995c359e8068d0df34bebb\nhttps://etherscan.io/address/0x3e0ccbce6c3bec4826397005c877be66c39d9912\nhttps://etherscan.io/address/0x319a33b9a3080c17a825e3a539c49a60bbb2e793\nhttps://etherscan.io/address/0x16b4ae4d4c96793524084a22e6f4c160cad08975\nhttps://etherscan.io/address/0x1b7a4c3797236a1c37f8741c0be35c2c72736fff\nhttps://etherscan.io/address/0x9ffdf407cde9a93c47611799da23924af3ef764f\nhttps://etherscan.io/address/0x9f26d4c958fd811a1f59b01b86be7dffc9d20761\nhttps://etherscan.io/address/0x6599861e55abd28b91dd9d86a826ec0cc8d72c2c\nhttps://etherscan.io/address/0x7b5ae07e2af1c861bcc4736d23f5f66a61e0ca5e\nhttps://etherscan.io/address/0xcd2eb13d6831d4602d80e5db9230a57596cdca63\nhttps://etherscan.io/address/0x2093bbb221f1d8c7c932c32ee28be6dee4a37a6a\nhttps://etherscan.io/address/0x25e821b7197b146f7713c3b89b6a4d83516b912d\nhttps://etherscan.io/address/0x00c452affee3a17d9cecc1bcd2b8d5c7635c4cb9\nhttps://etherscan.io/address/0xd789870bea40d056a4d26055d0befcc8755da146\nhttps://etherscan.io/address/0xea1a6307d9b18f8d1cbf1c3dd6aad8416c06a221\nhttps://etherscan.io/address/0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee\nhttps://etherscan.io/address/0xdadef1ffbfeaab4f68a9fd181395f68b4e4e7ae0\nhttps://etherscan.io/address/0x57aaf0004c716388b21795431cd7d5f9d3bb6a41\nhttps://etherscan.io/address/0x9a8c5046a290664bf42d065d33512fe403484534\nhttps://etherscan.io/address/0x308861a430be4cce5502d0a12724771fc6daf216\nhttps://etherscan.io/address/0xd5edf7730abad812247f6f54d7bd31a52554e35e\nhttps://etherscan.io/address/0x8b71140ad2e5d1e7018d2a7f8a288bd3cd38916f\nhttps://etherscan.io/address/0x7d5706f6ef3f89b3951e23e557cdfbc3239d4e2c\nhttps://etherscan.io/address/0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb\nhttps://etherscan.io/address/0x3c55986cfee455e2533f4d29006634ecf9b7c03f\nhttps://etherscan.io/address/0x0ef8fa4760db8f5cd4d993f3e3416f30f942d705\nhttps://etherscan.io/address/0x35fa164735182de50811e8e2e824cfb9b6118ac2\nhttps://etherscan.io/address/0x6329004e903b7f420245e7af3f355186f2432466\nhttps://etherscan.io/address/0x52bbf281fbcfa7cf3e9101a52af5dcb32754e3c0\nhttps://etherscan.io/address/0xcfc6d9bd7411962bfe7145451a7ef71a24b6a7a2"
     }
   ],
   "orgs": {
@@ -501,6 +480,12 @@
       "kind": "domains",
       "domains": []
     },
+    "smartcontractkit": {
+      "kind": "domains",
+      "domains": [
+        "chain.link"
+      ]
+    },
     "uniswap": {
       "kind": "domains",
       "domains": [
@@ -514,12 +499,6 @@
     "compound-finance": {
       "kind": "domains",
       "domains": []
-    },
-    "smartcontractkit": {
-      "kind": "domains",
-      "domains": [
-        "chain.link"
-      ]
     }
   },
   "coingecko": [
@@ -596,27 +575,11 @@
       }
     },
     {
-      "id": "kpk-usdc-prime",
-      "symbol": "kpk_usdc_v2",
-      "name": "kpk USDC Prime V2 Morpho Vault (Ethereum)",
-      "platforms": {
-        "ethereum": "0x4ef53d2caa51c447fdfeeedee8f07fd1962c9ee6"
-      }
-    },
-    {
       "id": "wrapped-eeth",
       "symbol": "weeth",
       "name": "Wrapped eETH",
       "platforms": {
         "ethereum": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee"
-      }
-    },
-    {
-      "id": "instadapp",
-      "symbol": "fluid",
-      "name": "Fluid",
-      "platforms": {
-        "ethereum": "0x6f40d4a6237c257fff2db00fa0510deeecd303eb"
       }
     },
     {
@@ -633,6 +596,14 @@
       "name": "Kraken Wrapped BTC",
       "platforms": {
         "ethereum": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+      }
+    },
+    {
+      "id": "instadapp",
+      "symbol": "fluid",
+      "name": "Fluid",
+      "platforms": {
+        "ethereum": "0x6f40d4a6237c257fff2db00fa0510deeecd303eb"
       }
     }
   ],
@@ -9137,83 +9108,6 @@
         }
       ]
     },
-    "https://developers.uniswap.org/llms.mdx/docs/protocols/v4/deployments": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| [PoolManager](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol) | [`0x000000000004444c5dc75cB358380D2e3dE08A90`](https://etherscan.io/address/0x000000000004444c5dc75cB358380D2e3dE08A90) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| [PositionDescriptor](https://github.com/Uniswap/v4-periphery/blob/main/src/PositionDescriptor.sol) | [`0xd1428ba554f4c8450b763a0b2040a4935c63f06c`](https://etherscan.io/address/0xd1428ba554f4c8450b763a0b2040a4935c63f06c) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| [Universal Router 2.1.1](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol) | [`0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca`](https://etherscan.io/address/0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| [Universal Router 2.1.2](https://github.com/Uniswap/universal-router/blob/dev/contracts/UniversalRouter.sol) | [`0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85`](https://etherscan.io/address/0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| [Permit2](https://github.com/Uniswap/permit2) | [`0x000000000022D473030F116dDEE9F6B43aC78BA3`](https://etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "### Unichain: 130",
-          "heading": "Ethereum: 1"
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/Uniswap/sdks/8ae0425c57e1699b0ae48ebb3077a2f526ae3818/sdks/permit2-sdk/src/constants.ts": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "// @deprecated please use permit2Address(chainId: number)"
-        },
-        {
-          "text": "export const PERMIT2_ADDRESS = '0x000000000022D473030F116dDEE9F6B43aC78BA3'"
-        },
-        {
-          "text": "export function permit2Address(chainId?: number): string {"
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/Uniswap/sdks/refs/heads/main/sdks/permit2-sdk/src/constants.ts": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "// @deprecated please use permit2Address(chainId: number)"
-        },
-        {
-          "text": "export const PERMIT2_ADDRESS = '0x000000000022D473030F116dDEE9F6B43aC78BA3'"
-        },
-        {
-          "text": "export function permit2Address(chainId?: number): string {"
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/Uniswap/universal-router/3be05ae044039af7610414da0ac36e4944eea566/deploy-addresses/mainnet.json": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "UniversalRouterV1 0xEf1c6E67703c7BD7107eed8303Fbe6EC2554BF6B UnsupportedProtocol 0x76D631990d505E4e5b432EEDB852A60897824D68 UniversalRouterV1_2_V2Support 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD UniversalRouterV2 0x66a9893cc07d91d95644aedd05d03f95e1dba8af UniversalRouterV2_1_1 0x4C82D1fBFe28C977cBB58D8C7FF8FCF9F70a2cCA UniversalRouterV2_1_2 0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85"
-        }
-      ]
-    },
-    "https://raw.githubusercontent.com/Uniswap/universal-router/refs/heads/main/deploy-addresses/mainnet.json": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "UniversalRouterV1 0xEf1c6E67703c7BD7107eed8303Fbe6EC2554BF6B UnsupportedProtocol 0x76D631990d505E4e5b432EEDB852A60897824D68 UniversalRouterV1_2_V2Support 0x3fC91A3afd70395Cd496C647d5a6CC9D4B2b7FAD UniversalRouterV2 0x66a9893cc07d91d95644aedd05d03f95e1dba8af UniversalRouterV2_1_1 0x4C82D1fBFe28C977cBB58D8C7FF8FCF9F70a2cCA UniversalRouterV2_1_2 0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85"
-        }
-      ]
-    },
     "https://app.morpho.org/ethereum/variable/0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64/usdc-cbbtc": {
       "kind": "served",
       "blocks": []
@@ -9234,31 +9128,6 @@
     "https://app.morpho.org/ethereum/variable/0x5d41b8d23ccf6d9e9f7e2b1b357d92bba6ef0367d6ef8ceda965f73e52108461/usdc-usp": {
       "kind": "served",
       "blocks": []
-    },
-    "https://app.morpho.org/ethereum/vault/0x153Bd1abE60104Bd46aa05a27fA12D1346D64A57/acuto": {
-      "kind": "served",
-      "blocks": []
-    },
-    "https://docs.kpk.io/vaults/vaults/morpho/ethereum/usdc-prime": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "Address",
-          "heading": "Key information"
-        },
-        {
-          "text": "0x4Ef53d2cAa51C447fdFEEedee8F07FD1962C9ee6",
-          "heading": "Key information"
-        },
-        {
-          "text": "Markets V1 Adapter",
-          "heading": "Key information"
-        },
-        {
-          "text": "0x1d511811ACA9d8817a3e50F29CadFf6243A02902",
-          "heading": "Key information"
-        }
-      ]
     },
     "https://raw.githubusercontent.com/etherfi-protocol/smart-contracts/15ff96d4d5e8e6a19a472cd40a7bcb858c9e7a88/script/deploys/Deployed.s.sol": {
       "kind": "served",
@@ -9340,23 +9209,6 @@
         {
           "text": "Wrapped Compound USDT wcUSDTv3 0xD7c9F42a35C8d13b71D4c0B024AE9eb0e77b9cFf cUSDTv3 0x3Afdc9BCA9213A35503b077a6072F3D0d5AB0840",
           "heading": "Deployed Contracts"
-        }
-      ]
-    },
-    "https://developers.uniswap.org/llms.mdx/docs/protocols/uniswap-labs-hooks/stable-pair/deployments": {
-      "kind": "served",
-      "blocks": [
-        {
-          "text": "| :------------------------------ | :---------------------------------------------------------------------------------------------------------------------- |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| StablePairHook (hook) | [`0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0`](https://etherscan.io/address/0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0) |",
-          "heading": "Ethereum: 1"
-        },
-        {
-          "text": "| StablePairHook (implementation) | [`0x5f216d21b1C81346938EDDc1Df7e0111A0F64000`](https://etherscan.io/address/0x5f216d21b1C81346938EDDc1Df7e0111A0F64000) |",
-          "heading": "Ethereum: 1"
         }
       ]
     },
@@ -13656,6 +13508,30 @@
       "kind": "served",
       "blocks": [
         {
+          "text": "### Universal Router (v2.1.2)",
+          "heading": "Universal Router"
+        },
+        {
+          "text": "Address: [0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85](https://etherscan.io/address/0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85)",
+          "heading": "Universal Router (v2.1.2)"
+        },
+        {
+          "text": "### Pool Manager",
+          "heading": "Universal Router (v2.1.2)"
+        },
+        {
+          "text": "Address: [0x000000000004444c5dc75cB358380D2e3dE08A90](https://etherscan.io/address/0x000000000004444c5dc75cB358380D2e3dE08A90)",
+          "heading": "Pool Manager"
+        },
+        {
+          "text": "### Permit2",
+          "heading": "Exclusive Dutch Order Reactor"
+        },
+        {
+          "text": "Address: [0x000000000022D473030F116dDEE9F6B43aC78BA3](https://etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3)",
+          "heading": "Permit2"
+        },
+        {
           "text": "### Uniswap V3 Factory",
           "heading": "Tick Lens"
         },
@@ -14284,481 +14160,393 @@
       "kind": "served",
       "blocks": []
     },
-    "https://raw.githubusercontent.com/Uniswap/sdks/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/sdk-core/src/addresses.ts": {
+    "https://raw.githubusercontent.com/Uniswap/contracts/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md": {
       "kind": "served",
       "blocks": [
         {
-          "text": "mixedRouteQuoterV2Address: '0xd0372023c4938b9984efe75247461a4abb36974b',"
+          "text": "### Universal Router (v2.1.2)",
+          "heading": "Universal Router"
         },
         {
-          "text": "v4PoolManagerAddress: '0x000000000004444c5dc75cB358380D2e3dE08A90',"
+          "text": "Address: [0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85](https://etherscan.io/address/0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85)",
+          "heading": "Universal Router (v2.1.2)"
         },
         {
-          "text": "v4PositionManagerAddress: '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e',"
+          "text": "### Pool Manager",
+          "heading": "Universal Router (v2.1.2)"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xbe2257d1aafbe6b73f67a9ac971c2f0b344bb3c5',"
+          "text": "Address: [0x000000000004444c5dc75cB358380D2e3dE08A90](https://etherscan.io/address/0x000000000004444c5dc75cB358380D2e3dE08A90)",
+          "heading": "Pool Manager"
         },
         {
-          "text": "v4PoolManagerAddress: '0x9a13f98cb987694c9f086b1f5eb990eea8264ec3',"
+          "text": "### Permit2",
+          "heading": "Exclusive Dutch Order Reactor"
         },
         {
-          "text": "v4PositionManagerAddress: '0x3c3ea4b57a46241e54610e5f022e5c45859a1017',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x5c834b6cac4173bfe288c5722a38e04b9e366e30',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xd88f38f930b7952f2db2432cb002e7abbf3dd869',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xbe2257d1aafbe6b73f67a9ac971c2f0b344bb3c5',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x67366782805870060151383f4bbff9dab53e5cd6',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x1ec2ebf4f37e7363fdfe3551602425af0b3ceef9',"
-        },
-        {
-          "text": "tickLensAddress: '0x5f115D9113F88e0a0Db1b5033D90D4a9690AcD3D',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x288dc841A52FCA2707c6947B3A777c5E56cd87BC',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xf7965f3981e4d5bc383bfbcb61501763e9068ca9',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xbe2257d1aafbe6b73f67a9ac971c2f0b344bb3c5',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x7a4a5c919ae2541aed11041a1aeee68f1287f95b',"
-        },
-        {
-          "text": "swapRouter02Address: '0x101F443B4d1b059569D643917553c771E1b9663E',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0xFB3e0C6F74eB1a21CC1Da29aeC80D2Dfe6C9a317',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xAc631556d3d4019C95769033B5E719dD77124BAc',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xd172b04456774b817f9433517fde6569bf973422',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0xE03A1074c86CFeDd5C142C4F04F1a1536e203543',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xabfb859e6c3324fe522bfbb19cb41345003ced65',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x06380c0e0912312b5150364b9dc4542ba0dbbc85',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xb74b1f14d2754acfcbbe1a221023a5cf50ab8acd',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x94a7d36e2ae728d6a2b2ee533b0a260385596d8b',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x498581ff718922c3f8e6a244956af099b2652b2b',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x7c5f5a4bbd8fd63184577525326123b519429bdc',"
-        },
-        {
-          "text": "// v4"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x4b2c77d209d3405f41a037ec6c77f7f5b8e2ca80',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xabfb859e6c3324fe522bfbb19cb41345003ced65',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x0575338e4c17006ae181b47900a84404247ca30f',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xf66c7b99e2040f0d9b326b3b7c152e9663543d63',"
-        },
-        {
-          "text": "swapRouter02Address: '0x549FEB8c9bd4c12Ad2AB27022dA12492aC452B66',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x1631559198a9e474033433b2958dabc135ab6446',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x4ad2f4cca2682cbb5b950d660dd458a1d3f1baad',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x003aa18c6e682db80cf4aa17261ccbffd28690ce',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0xb1860d529182ac3bc1f51fa2abd56662b7d13f33',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xc585e0f504613b5fbf874f21af14c65260fb41fa',"
-        },
-        {
-          "text": "swapRouter02Address: '0xd1AAE39293221B77B0C71fBD6dCb7Ea29Bb5B166',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x00b036b58a818b1bc34d502d3fe730db729e62ac',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xf969aee60879c54baaed9f3ed26147db216fd664',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x661e93cca42afacb172121ef892830ca3b70f08d',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x1f98400000000000000000000000000000000004',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x4529a01c7a0410167c5740c487a8de60232617bf',"
-        },
-        {
-          "text": "// v4"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x188d586ddcf52439676ca21a244753fa19f9ea8e',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x5b7ec4a94ff9bedb700fb82ab09d5846972f4016',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xabfb859e6c3324fe522bfbb19cb41345003ced65',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x1b35d13a2e2528f192637f14b05f0dc0e7deb566',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x2d01411773c8c24805306e89a41f7855c3c4fe65',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xcF1EAFC6928dC385A342E7C6491d371d2871458b',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0xe2023f3fa515cf070e07fd9d51c1d236e07843f4',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x248083fb965359d82b06c1f5322480dcfc1ad857',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0xddcad5775b2816a87495f207731b3571d7ee3c76',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x741abcaeb95da1b0766c8db7819bb6c4fed27e3d',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x33620f62c5b9b2086dd6b62f4a297a9f30347029',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x3fc79444f8eacc1894775493ff3fa41f1e35ce11',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x1768d0b0f8ee6638986aab8f775ceb87c45f8730',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0xacb7e78fa05d562e0a5d3089ec896d57d057d38e',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x9ae0921e981aaa7308f176f8d4f9129b9247c89d',"
-        },
-        {
-          "text": "swapRouter02Address: '0x53bf6b0684ec7ef91e1387da3d1a1769bc5a6f77',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x8366a39cc670b4001a1121b8f6a443a643e40951',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x6049c9a0e26405c0985f9e3685c87d0ae917f82b',"
-        },
-        {
-          "text": "swapRouter02Address: '0xcaf681a66d020601342297493863e78c959e5cb2',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x8366a39cc670b4001a1121b8f6a443a643e40951',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x58daec3116aae6d93017baaea7749052e8a04fa7',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x1f7d7550b1b028f7571e69a784071f0205fd2efa',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x1b35d13a2e2528f192637f14b05f0dc0e7deb566',"
-        },
-        {
-          "text": "mixedRouteQuoterV2Address: '0x976183AC3d09840D243A88c0268BADb3B3e3259f',"
-        },
-        {
-          "text": "v4PoolManagerAddress: '0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1',"
-        },
-        {
-          "text": "v4PositionManagerAddress: '0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518',"
+          "text": "Address: [0x000000000022D473030F116dDEE9F6B43aC78BA3](https://etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3)",
+          "heading": "Permit2"
         }
       ]
     },
-    "https://raw.githubusercontent.com/Uniswap/sdks/refs/heads/main/sdks/sdk-core/src/addresses.ts": {
+    "https://raw.githubusercontent.com/Uniswap/sdks/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts": {
       "kind": "served",
       "blocks": [
         {
-          "text": "mixedRouteQuoterV2Address: '0xd0372023c4938b9984efe75247461a4abb36974b',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x000000000004444c5dc75cB358380D2e3dE08A90',"
+          "text": "address: '0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xbe2257d1aafbe6b73f67a9ac971c2f0b344bb3c5',"
+          "text": "address: '0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x9a13f98cb987694c9f086b1f5eb990eea8264ec3',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x3c3ea4b57a46241e54610e5f022e5c45859a1017',"
+          "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x5c834b6cac4173bfe288c5722a38e04b9e366e30',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
+          "text": "address: '0xC09255D86DB563cBc11C2fCf4a0C512e160111B4',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xd88f38f930b7952f2db2432cb002e7abbf3dd869',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xbe2257d1aafbe6b73f67a9ac971c2f0b344bb3c5',"
+          "text": "address: '0x2d01411773c8C24805306E89A41F7855C3c4Fe65',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x67366782805870060151383f4bbff9dab53e5cd6',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x1ec2ebf4f37e7363fdfe3551602425af0b3ceef9',"
+          "text": "address: '0xe2023F3FA515cF070e07fD9d51c1d236e07843f4',"
         },
         {
-          "text": "tickLensAddress: '0x5f115D9113F88e0a0Db1b5033D90D4a9690AcD3D',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x288dc841A52FCA2707c6947B3A777c5E56cd87BC',"
+          "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xf7965f3981e4d5bc383bfbcb61501763e9068ca9',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xbe2257d1aafbe6b73f67a9ac971c2f0b344bb3c5',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x28e2ea090877bf75740558f6bfb36a5ffee9e9df',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x7a4a5c919ae2541aed11041a1aeee68f1287f95b',"
+          "text": "address: '0xd6145b2D3F379919E8CdEda7B97e37c4b2Ca9c40',"
         },
         {
-          "text": "swapRouter02Address: '0x101F443B4d1b059569D643917553c771E1b9663E',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0xFB3e0C6F74eB1a21CC1Da29aeC80D2Dfe6C9a317',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xAc631556d3d4019C95769033B5E719dD77124BAc',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xd172b04456774b817f9433517fde6569bf973422',"
+          "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
         },
         {
-          "text": "v4PoolManagerAddress: '0xE03A1074c86CFeDd5C142C4F04F1a1536e203543',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x429ba70129df741B2Ca2a85BC3A2a3328e5c09b4',"
+          "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xabfb859e6c3324fe522bfbb19cb41345003ced65',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x06380c0e0912312b5150364b9dc4542ba0dbbc85',"
+          "text": "address: '0xDf38F24fE153761634Be942F9d859f3DBA857E95',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xb74b1f14d2754acfcbbe1a221023a5cf50ab8acd',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x94a7d36e2ae728d6a2b2ee533b0a260385596d8b',"
+          "text": "address: '0xD1b797D92d87B688193A2B976eFc8D577D204343',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x498581ff718922c3f8e6a244956af099b2652b2b',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x7c5f5a4bbd8fd63184577525326123b519429bdc',"
+          "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
         },
         {
-          "text": "// v4"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x05E73354cFDd6745C338b50BcFDfA3Aa6fA03408',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "v4PositionManagerAddress: '0x4b2c77d209d3405f41a037ec6c77f7f5b8e2ca80',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xabfb859e6c3324fe522bfbb19cb41345003ced65',"
+          "text": "address: '0xa6CE4F10d83dBdDAc17E68e1837ca9cE6a1b596e',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x0575338e4c17006ae181b47900a84404247ca30f',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0xf66c7b99e2040f0d9b326b3b7c152e9663543d63',"
+          "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
         },
         {
-          "text": "swapRouter02Address: '0x549FEB8c9bd4c12Ad2AB27022dA12492aC452B66',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x1631559198a9e474033433b2958dabc135ab6446',"
+          "text": "address: '0x182a927119D56008d921126764bF884221b10f59',"
         },
         {
-          "text": "v4PositionManagerAddress: '0x4ad2f4cca2682cbb5b950d660dd458a1d3f1baad',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x003aa18c6e682db80cf4aa17261ccbffd28690ce',"
+          "text": "address: '0xAedd1CF4C14e833140A61E9C0d2b73a64795c823',"
         },
         {
-          "text": "v4PoolManagerAddress: '0xb1860d529182ac3bc1f51fa2abd56662b7d13f33',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0xc585e0f504613b5fbf874f21af14c65260fb41fa',"
+          "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
         },
         {
-          "text": "swapRouter02Address: '0xd1AAE39293221B77B0C71fBD6dCb7Ea29Bb5B166',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x00b036b58a818b1bc34d502d3fe730db729e62ac',"
+          "text": "address: '0x204FAca1764B154221e35c0d20aBb3c525710498',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xf969aee60879c54baaed9f3ed26147db216fd664',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x661e93cca42afacb172121ef892830ca3b70f08d',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x1f98400000000000000000000000000000000004',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x4529a01c7a0410167c5740c487a8de60232617bf',"
+          "text": "address: '0xA13f7611115752DEB2B13813BDDE16A5073e4b45',"
         },
         {
-          "text": "// v4"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x188d586ddcf52439676ca21a244753fa19f9ea8e',"
+          "text": "address: '0x1cd182C94fcF42277B80DBB9060F88024809E61E',"
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/Uniswap/sdks/refs/heads/main/sdks/universal-router-sdk/src/utils/constants.ts": {
+      "kind": "served",
+      "blocks": [
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0xC09255D86DB563cBc11C2fCf4a0C512e160111B4',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x2d01411773c8C24805306E89A41F7855C3c4Fe65',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0xe2023F3FA515cF070e07fD9d51c1d236e07843f4',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x5b7ec4a94ff9bedb700fb82ab09d5846972f4016',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xabfb859e6c3324fe522bfbb19cb41345003ced65',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
+          "text": "address: '0xd6145b2D3F379919E8CdEda7B97e37c4b2Ca9c40',"
         },
         {
-          "text": "v4PositionManagerAddress: '0x1b35d13a2e2528f192637f14b05f0dc0e7deb566',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x2d01411773c8c24805306e89a41f7855c3c4fe65',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0xcF1EAFC6928dC385A342E7C6491d371d2871458b',"
+          "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0xe2023f3fa515cf070e07fd9d51c1d236e07843f4',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x248083fb965359d82b06c1f5322480dcfc1ad857',"
+          "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
         },
         {
-          "text": "v4PositionManagerAddress: '0xddcad5775b2816a87495f207731b3571d7ee3c76',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x741abcaeb95da1b0766c8db7819bb6c4fed27e3d',"
+          "text": "address: '0xDf38F24fE153761634Be942F9d859f3DBA857E95',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x33620f62c5b9b2086dd6b62f4a297a9f30347029',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x3fc79444f8eacc1894775493ff3fa41f1e35ce11',"
+          "text": "address: '0xD1b797D92d87B688193A2B976eFc8D577D204343',"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x1768d0b0f8ee6638986aab8f775ceb87c45f8730',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0xacb7e78fa05d562e0a5d3089ec896d57d057d38e',"
+          "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
         },
         {
-          "text": "v4PositionManagerAddress: '0x9ae0921e981aaa7308f176f8d4f9129b9247c89d',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "swapRouter02Address: '0x53bf6b0684ec7ef91e1387da3d1a1769bc5a6f77',"
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x8366a39cc670b4001a1121b8f6a443a643e40951',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x6049c9a0e26405c0985f9e3685c87d0ae917f82b',"
+          "text": "address: '0xa6CE4F10d83dBdDAc17E68e1837ca9cE6a1b596e',"
         },
         {
-          "text": "swapRouter02Address: '0xcaf681a66d020601342297493863e78c959e5cb2',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PoolManagerAddress: '0x8366a39cc670b4001a1121b8f6a443a643e40951',"
+          "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
         },
         {
-          "text": "v4PositionManagerAddress: '0x58daec3116aae6d93017baaea7749052e8a04fa7',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "mixedRouteQuoterV2Address: '0x1f7d7550b1b028f7571e69a784071f0205fd2efa',"
+          "text": "address: '0x182a927119D56008d921126764bF884221b10f59',"
         },
         {
-          "text": "v4PoolManagerAddress: '0x360e68faccca8ca495c1b759fd9eee466db9fb32',"
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
         },
         {
-          "text": "v4PositionManagerAddress: '0x1b35d13a2e2528f192637f14b05f0dc0e7deb566',"
+          "text": "address: '0xAedd1CF4C14e833140A61E9C0d2b73a64795c823',"
         },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x204FAca1764B154221e35c0d20aBb3c525710498',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0xA13f7611115752DEB2B13813BDDE16A5073e4b45',"
+        },
+        {
+          "text": "[UniversalRouterVersion.V2_1_2]: {"
+        },
+        {
+          "text": "address: '0x1cd182C94fcF42277B80DBB9060F88024809E61E',"
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/Uniswap/v4-hooks-public/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md": {
+      "kind": "served",
+      "blocks": [
+        {
+          "text": "| -------- | ------------------------------------------ | ------------------------------------------ | ----------- | ---------- |",
+          "heading": "StablePairHook"
+        },
+        {
+          "text": "| Ethereum | 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0 | 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000 | ecb8c96 | 2026-07-27 |",
+          "heading": "StablePairHook"
+        },
+        {
+          "text": "| Arbitrum | 0x630e9CaC0ffF557Bd3A01DAa111ed253c771Bcc0 | 0x424e2f8D89eeaB51AF10669D149Fbd4BEB090000 | ecb8c96 | 2026-10-05 |",
+          "heading": "StablePairHook"
+        }
+      ]
+    },
+    "https://raw.githubusercontent.com/Uniswap/v4-hooks-public/refs/heads/main/README.md": {
+      "kind": "served",
+      "blocks": [
+        {
+          "text": "| -------- | ------------------------------------------ | ------------------------------------------ | ----------- | ---------- |",
+          "heading": "StablePairHook"
+        },
+        {
+          "text": "| Ethereum | 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0 | 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000 | ecb8c96 | 2026-07-27 |",
+          "heading": "StablePairHook"
+        },
+        {
+          "text": "| Arbitrum | 0x630e9CaC0ffF557Bd3A01DAa111ed253c771Bcc0 | 0x424e2f8D89eeaB51AF10669D149Fbd4BEB090000 | ecb8c96 | 2026-10-05 |",
+          "heading": "StablePairHook"
+        }
+      ]
+    },
+    "https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments": {
+      "kind": "served",
+      "blocks": [
         {
-          "text": "mixedRouteQuoterV2Address: '0x976183AC3d09840D243A88c0268BADb3B3e3259f',"
+          "text": "Contract Address",
+          "heading": "Ethereum: 1"
         },
         {
-          "text": "v4PoolManagerAddress: '0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1',"
+          "text": "StablePairHook (hook) 0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
+          "heading": "Ethereum: 1"
         },
         {
-          "text": "v4PositionManagerAddress: '0x1d1C51b9d07fD27d36412A2b66CC23D19Eb3E518',"
+          "text": "StablePairHook (implementation) 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000",
+          "heading": "Ethereum: 1"
         }
       ]
     }
@@ -14793,16 +14581,6 @@
       "kind": "on-default",
       "branch": "main",
       "status": "behind"
-    },
-    "uniswap/sdks@8ae0425c57e1699b0ae48ebb3077a2f526ae3818": {
-      "kind": "on-default",
-      "branch": "main",
-      "status": "behind"
-    },
-    "uniswap/universal-router@3be05ae044039af7610414da0ac36e4944eea566": {
-      "kind": "on-default",
-      "branch": "main",
-      "status": "identical"
     },
     "etherfi-protocol/smart-contracts@15ff96d4d5e8e6a19a472cd40a7bcb858c9e7a88": {
       "kind": "on-default",
@@ -14843,6 +14621,16 @@
       "kind": "on-default",
       "branch": "main",
       "status": "identical"
+    },
+    "uniswap/contracts@50238947f2f2cbe550347e45cb4ec585599277d4": {
+      "kind": "on-default",
+      "branch": "main",
+      "status": "identical"
+    },
+    "uniswap/v4-hooks-public@d75a8bf5d69c5568741c1ae7973d0bc3dd27580e": {
+      "kind": "on-default",
+      "branch": "main",
+      "status": "identical"
     }
   },
   "apis": {
@@ -14865,22 +14653,6 @@
           "marketById": {
             "oracle": {
               "address": "0x5096642B7c7CD82198932f3FADd873EC2fcDeb6d"
-            }
-          }
-        }
-      }
-    },
-    "POST https://api.morpho.org/graphql {\"query\":\"query($vault: String!, $chainId: Int!) { vaultV2ByAddress(address: $vault, chainId: $chainId) { adapters { items { address } } } }\",\"variables\":{\"vault\":\"0x153Bd1abE60104Bd46aa05a27fA12D1346D64A57\",\"chainId\":1}}": {
-      "kind": "answered",
-      "json": {
-        "data": {
-          "vaultV2ByAddress": {
-            "adapters": {
-              "items": [
-                {
-                  "address": "0x9b42102feb9Ba61d9793E49239eDA0d0C3cb5bD5"
-                }
-              ]
             }
           }
         }
@@ -14948,390 +14720,6 @@
             }
           }
         }
-      }
-    }
-  },
-  "packages": {
-    "@uniswap/permit2-sdk@1.4.1": {
-      "kind": "read",
-      "version": "1.4.1",
-      "sha256": "0x9580855c93ca0cc3ff4d592d7ac2ec0d84183b790d812f98ece5282276b3efbf",
-      "integrity": true,
-      "provenance": {
-        "kind": "built",
-        "repository": "https://github.com/Uniswap/sdks",
-        "sameTarball": true
-      },
-      "file": {
-        "kind": "served",
-        "blocks": [
-          {
-            "text": "// @deprecated please use permit2Address(chainId: number)"
-          },
-          {
-            "text": "exports.PERMIT2_ADDRESS = '0x000000000022D473030F116dDEE9F6B43aC78BA3';"
-          },
-          {
-            "text": "function permit2Address(chainId) {"
-          }
-        ]
-      }
-    },
-    "@uniswap/permit2-sdk@latest": {
-      "kind": "read",
-      "version": "1.4.1",
-      "sha256": "0x9580855c93ca0cc3ff4d592d7ac2ec0d84183b790d812f98ece5282276b3efbf",
-      "integrity": true,
-      "provenance": {
-        "kind": "built",
-        "repository": "https://github.com/Uniswap/sdks",
-        "sameTarball": true
-      },
-      "file": {
-        "kind": "served",
-        "blocks": [
-          {
-            "text": "// @deprecated please use permit2Address(chainId: number)"
-          },
-          {
-            "text": "exports.PERMIT2_ADDRESS = '0x000000000022D473030F116dDEE9F6B43aC78BA3';"
-          },
-          {
-            "text": "function permit2Address(chainId) {"
-          }
-        ]
-      }
-    },
-    "@uniswap/universal-router-sdk@5.17.0": {
-      "kind": "read",
-      "version": "5.17.0",
-      "sha256": "0xe7abea16799826573fc5c69dc451a0ccfc5e25bb24f4bc4f166e46a1d6e74dd7",
-      "integrity": true,
-      "provenance": {
-        "kind": "built",
-        "repository": "https://github.com/Uniswap/sdks",
-        "sameTarball": true
-      },
-      "file": {
-        "kind": "served",
-        "blocks": [
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xC09255D86DB563cBc11C2fCf4a0C512e160111B4',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x2d01411773c8C24805306E89A41F7855C3c4Fe65',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xe2023F3FA515cF070e07fD9d51c1d236e07843f4',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xd6145b2D3F379919E8CdEda7B97e37c4b2Ca9c40',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDf38F24fE153761634Be942F9d859f3DBA857E95',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xD1b797D92d87B688193A2B976eFc8D577D204343',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xa6CE4F10d83dBdDAc17E68e1837ca9cE6a1b596e',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x182a927119D56008d921126764bF884221b10f59',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xAedd1CF4C14e833140A61E9C0d2b73a64795c823',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x204FAca1764B154221e35c0d20aBb3c525710498',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xA13f7611115752DEB2B13813BDDE16A5073e4b45',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x1cd182C94fcF42277B80DBB9060F88024809E61E',"
-          }
-        ]
-      }
-    },
-    "@uniswap/universal-router-sdk@latest": {
-      "kind": "read",
-      "version": "5.17.0",
-      "sha256": "0xe7abea16799826573fc5c69dc451a0ccfc5e25bb24f4bc4f166e46a1d6e74dd7",
-      "integrity": true,
-      "provenance": {
-        "kind": "built",
-        "repository": "https://github.com/Uniswap/sdks",
-        "sameTarball": true
-      },
-      "file": {
-        "kind": "served",
-        "blocks": [
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x7E4f6c5e954Da5c61B3423D81E2277431Ac043f3',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xC09255D86DB563cBc11C2fCf4a0C512e160111B4',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x2d01411773c8C24805306E89A41F7855C3c4Fe65',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xe2023F3FA515cF070e07fD9d51c1d236e07843f4',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xd6145b2D3F379919E8CdEda7B97e37c4b2Ca9c40',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xF025e0Fe9E331A0eF05c2ad3C4E9C64b625cda6f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDf38F24fE153761634Be942F9d859f3DBA857E95',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xD1b797D92d87B688193A2B976eFc8D577D204343',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xa6CE4F10d83dBdDAc17E68e1837ca9cE6a1b596e',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xDc264714F68d84CF29BC605589405E78bDBE7C9f',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x182a927119D56008d921126764bF884221b10f59',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xAedd1CF4C14e833140A61E9C0d2b73a64795c823',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x8702463e73f74d0b6765aBceb314Ef07aCb92650',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x204FAca1764B154221e35c0d20aBb3c525710498',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x661E93cca42AfacB172121EF892830cA3b70F08d',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0xA13f7611115752DEB2B13813BDDE16A5073e4b45',"
-          },
-          {
-            "text": "[UniversalRouterVersion.V2_1_2]: {"
-          },
-          {
-            "text": "address: '0x1cd182C94fcF42277B80DBB9060F88024809E61E',"
-          }
-        ]
       }
     }
   },
@@ -15636,22 +15024,6 @@
     "0x5096642b7c7cd82198932f3fadd873ec2fcdeb6d": {
       "kind": "unproven",
       "why": "transaction 0x78b20e0bdfa80480862145c04008611ccbce9199f4a1a99b147c1dd122d683b6 neither deploys the address nor calls or deploys the contract that did"
-    },
-    "0x153bd1abe60104bd46aa05a27fa12d1346d64a57": {
-      "kind": "unproven",
-      "why": "transaction 0x9f873a4eec3a08dd01af901ddb5e4a7e826d9bf3a41ebda80ddfbab822c1389c neither deploys the address nor calls or deploys the contract that did"
-    },
-    "0x9b42102feb9ba61d9793e49239eda0d0c3cb5bd5": {
-      "kind": "unproven",
-      "why": "transaction 0x3c0f00e22d4de50261b0f67a90b82daaa961ad9b96917c1b17305445d28ad7a3 neither deploys the address nor calls or deploys the contract that did"
-    },
-    "0x4ef53d2caa51c447fdfeeedee8f07fd1962c9ee6": {
-      "kind": "unproven",
-      "why": "transaction 0x7f254a736cdf2f0a2a01045f889569752b6038e159857702db33b9ed61366c63 neither deploys the address nor calls or deploys the contract that did"
-    },
-    "0x1d511811aca9d8817a3e50f29cadff6243a02902": {
-      "kind": "unproven",
-      "why": "transaction 0xcedf04cb2b0398b86652322ea01ebce3aa02d5251ecb3beaf12cbae08a507161 neither deploys the address nor calls or deploys the contract that did"
     },
     "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee": {
       "kind": "proven",

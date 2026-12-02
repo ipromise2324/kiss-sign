@@ -1,0 +1,3122 @@
+{
+ "query": {
+  "template": "uniswap/swap",
+  "token": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+  "anchor": "event",
+  "event": "Approval(address indexed,address indexed,address indexed,uint160,uint48)",
+  "eventArg": {
+   "position": 3,
+   "address": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85"
+  },
+  "txParty": "named-first",
+  "head": "26540327",
+  "maxPages": 50,
+  "maxTxs": 240
+ },
+ "head": "26540327",
+ "studiedWith": {
+  "template": "0x667ad95397286de499ee8e7393413fe80261449315709b36060b376762ae01d3",
+  "registry": "0x2f1d0e1896ff635c2331db11bc6b7e2f95e4de1429a4854e5d43f10aa14966a4",
+  "study": "0x07e60d7c5309dc6b6ff8a96345a0d3903f4669ed2e2548f64192a82f3ec9dad8"
+ },
+ "search": {
+  "coverage": {
+   "kind": "recent",
+   "range": {
+    "fromBlock": "26467449",
+    "toBlock": "26540263"
+   },
+   "pages": 50,
+   "time": {
+    "from": "1795311911",
+    "to": "1796188403"
+   }
+  },
+  "safesFirst": {
+   "check": {
+    "kind": "checked",
+    "noun": "the address a transaction sent execTransaction to",
+    "block": "26540263",
+    "parties": 27,
+    "safes": 27,
+    "unreadable": 0,
+    "txs": {
+     "read": 5000,
+     "named": 48
+    }
+   },
+   "selection": {
+    "safes": 47,
+    "safesChosen": 47,
+    "rest": 19343,
+    "restChosen": 193,
+    "templateCalls": 35
+   }
+  },
+  "found": {
+   "total": 19390,
+   "only": {
+    "alchemy": [],
+    "etherscan": []
+   }
+  },
+  "otherEmitter": []
+ },
+ "studies": [
+  {
+   "kind": "not-studied",
+   "hash": "0xec3ade6437f9732379d4f64bbf8de9f484ae2c0450d31b180d64991850a92123",
+   "why": "calls no function the template calls",
+   "to": "0xeb9907ff93e55786423d624c71a01ae1864427ff",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfdd6ee16a8b8ffb939a25e88e202b09c043c6a343c9d74f07e51744f2f883f38",
+   "why": "calls no function the template calls",
+   "to": "0x04a1925a6ab8e38c84a4a9dc3aac670e000496b2",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x32d6ca1602c2f9f80cd69ef5cb10eaa4f2c5b9978309af49072723ac2ce7a01b",
+   "why": "calls no function the template calls",
+   "to": "0xac61b9cd3159740409be1551b1b281597f1cc114",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x5e9603f78aab43944158c93aaf58b3af4b1e2ef1be2d45bd0e8d443e531ae452",
+   "why": "calls no function the template calls",
+   "to": "0xf33ce75baed614c6d41246ecb8d076e2ceedd3fe",
+   "selector": "0xabc5345e"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x79c8900a25a37009663687106a3f44e1e61f5146d101213d1bad206d73c78d4a",
+   "why": "calls no function the template calls",
+   "to": "0x8e68cecf324944976d4a8027f69607fb20b11e10",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x24ce934ebc9e021ffa26b5d7ee436e5aa52966241ac1189e72499120bdd8ac49",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3802859dd7472b03010cc5688165ca35af6c5b6aeea046398307956911142053",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf4264cd62728a611917cb1715735ccc72c4b0f941492cc368fc75e7d951bf733",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xeaa6d8f3fe3a7bc4b49d0a387f16d1504df5ecacf5f0fdffd7158fc6bc28f4f1",
+   "why": "calls no function the template calls",
+   "to": "0xb410d2a8b78fda835a3f7ad79c6cf6422dbb8406",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xcaad4e486653510d5e09809cf82a53bdca6f0149d070c50d99289e90533e0a57",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc5bb487f567f411d155bb07ca508b54adddc8ca66c7410d43a10c7d4e003b577",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe34524510cf2a77345e0475ba7f07a80edcf9d4a04301ee848621f84ee98c23b",
+   "why": "calls no function the template calls",
+   "to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+   "selector": "0xcef6d209"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xefb2c9edcd6e0152cb8a9409384f494d39b935503d22805b25ba6896552e1ae7",
+   "why": "calls no function the template calls",
+   "to": "0xb482431dddaa978c1da76b0181738a5ea3c56db1",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2b2e40e58484ad70b81cb82abd9057a80645576a39b6395c6ea639d5926467cb",
+   "why": "calls no function the template calls",
+   "to": "0xe4a0045c0ed4e703c56c5bbffab3ee0e58cad112",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3b280e98ad31cb1052af15d8aecf7932b23f5b7266a8e228807c3ff94c9ee35d",
+   "why": "calls no function the template calls",
+   "to": "0x03def2c4a70cf6392d9dce678de0d80ad98d23a8",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6defabeca3810c398dd0601d15c0d7f9f81bafe54a11d3ebe42cd9cbfccb72aa",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf43b27a4aa5dbdeb2408c5515064031fb317044da4dd2c401c7dc7fc0c6e279f",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0b6fdefb5c886d8606096c58c4e352e3e5b8a6cfaf2df8520ca9239be9ec2a4c",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6855aa416a1c6fcd5385e9dbb400e280e43f45b9cedf67cc7219acce0dcabae5",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x23b0ea9a6efeb83234820f85fcc76a2e92fa8e771be6381d7d79e7fed305ce42",
+   "why": "calls no function the template calls",
+   "to": "0xc6465c550361787ca569079329abc532a1cbbfad",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe1426794c0d361b6cb76fe9dc7358604650c0c77ac9d46569881b531f04030d5",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc417ba02b1fe727c496847306e52f3cd9c71e3fc4d9e1a861269ec5d653025ea",
+   "why": "calls no function the template calls",
+   "to": "0xbf9046f65ef7f0ddc00224eb863417215bf239fe",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf525cf9484771774444b9a4de7354cf7d0a637f4b55101801877fd24efe647c6",
+   "why": "calls no function the template calls",
+   "to": "0x406065916a70abe7513c34b14f874493afb8d037",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1e4947e08a9c2ddac5e558377db2158b4b16cd1beac7ad85efd031b6597ac1e1",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe993915e65d1d8989ee837787df89926223e950cd5c35ddb4b757ed514a095f0",
+   "why": "calls no function the template calls",
+   "to": "0xf829b907e05820a111954899f61702bedcc31397",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4d9e73909b351cab863b82d6f41f4ef02568772c0970b16e6628c6eda2713e54",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x90c24e3a513c581e3d92c490332739fb3e52bb3aa71da34e44692d8360165b44",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xea4b5efb1f02e1dae55d8d31a024e4e7d914e514968715cf79bd055cafd2f25a",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x01e54833dcd8de6c32f436a18a55d46d9fcf6f75d915109d0e73aa60cae3cea3",
+   "why": "calls no function the template calls",
+   "to": "0x830f79bf3a95ab5033a2523b3eee648028b8287e",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "fit",
+   "hash": "0xf6a420ca9c7c53d2b702ec2621332c249633e33512dbcc0228bca7257687d428",
+   "block": "26478676",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xa172d567c51c73e1cdda565ce5e1bc5f08cf3712",
+    "call": 1
+   },
+   "paths": [
+    "call.to",
+    "call.value",
+    "call.approve.token",
+    "call.approve.spender",
+    "call.approve.amount",
+    "call.approve.expiration"
+   ],
+   "types": [
+    "address",
+    "uint256",
+    "address",
+    "address",
+    "uint160",
+    "uint48"
+   ],
+   "values": [
+    "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "0",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+    "1461501637330902918203684832716283019655932542975",
+    "1798039037"
+   ],
+   "outside": [],
+   "time": "1795447055"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xce9a138e8cd6ee9f0d5f2cec011167737a8c488d1711b9002aefca5eedc2494b",
+   "why": "calls no function the template calls",
+   "to": "0xda692d254ff7343642b1fd1e9d4be0056482e857",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa7c2a5517bea2b09202b88e90cb09aafe5d60ec71fcbc44cfd4ba8168e26cf57",
+   "why": "calls no function the template calls",
+   "to": "0x41427a1488a16a150959347d05c33e54d4d8467e",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3fb279360b0f810228cf7f422ed404ccc3762b771c2f71e16a8d9955a7e2f693",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x84ca7eea0b64e1cc5fed3c89703db083a665605fe638b23c8c51c6ca948758d2",
+   "block": "26479701",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x12f033b9a0ef15e81f5062be76b0f7b20750d491",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "0"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1797854557"
+    }
+   ],
+   "time": "1795459403"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x27b0f1ae816d1bba9a23b0e7db55f009a1487beafc67bfacba5582ae96e26f48",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x468a0d7704b4abf822e097a139a5338b96eb0851ac238d1d6e76f2b449010efb",
+   "why": "calls no function the template calls",
+   "to": "0x03c205c0279dbd3a110cf43cff1a2f6b698e8adf",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc7247401f157589c7f43178bd571125b3451c792d68a22d8e5aa45a9d501514b",
+   "why": "calls no function the template calls",
+   "to": "0xe40de545a89ac4a642c8443a1e13022831708de9",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc8cb1b801c690462121cc3a956a23de1d33f24ecc8b5a25053100a322669196c",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x277e8dd56cfcf547a2ec5f396373037322e3a035f6cafbc253678f49c0eca3bb",
+   "why": "calls no function the template calls",
+   "to": "0x02be23207659de506081b7e52ca3a75d8a497cc6",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x48417958dca93fcb3df5d1e0ff2214e4ed614c52ae22264ff958cf3c40aeee5c",
+   "why": "calls no function the template calls",
+   "to": "0x5e9698abf13941b8432badae528e3c542c00e5f1",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x08c9b4363f80daa236ae89b92ed7f9eed2efa2d8c9502eebdf5b2de121ebcdb2",
+   "block": "26482359",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x72f13e89e32170c03f7ea300394900e426e44521",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "0"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795671951"
+    }
+   ],
+   "time": "1795491347"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8197113d714a958c47c3076780bb4496755b88cfedc499d8f56f3b4207d7f727",
+   "why": "calls no function the template calls",
+   "to": "0x4ade31ee6009cb35427afeb784b59e881a459225",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7a4467f5408c3f552cc022ad785ea0ffb7dc4a489821fac776cbff5ee1524e56",
+   "why": "calls no function the template calls",
+   "to": "0x4b033a90c145ba4a9c29264db58d9fb06853d599",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x316655b610180b1ef9e72ce6cd1fc1cfc585a6788b74f100ed94b32ca1b6b9ba",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x9e6929eac015fe90f960198d762e6eb4aca4a712a774c278dafb1657cd897eab",
+   "block": "26483880",
+   "sender": {
+    "kind": "safe",
+    "address": "0x0bd9b8914945b381717d4d73ef65eea10dc8234c"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798101565"
+    }
+   ],
+   "time": "1795509635"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6ccbb66e87d469a07f611f399fa71fea92bbee50fb90971e0babc3d4f6896c43",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc8568b25ee70e49ac445e1997020cae9a19b1e2f0afb46fd95948c03915bf7e0",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x291b30f220cbf998049c0ddb829be3ffc6d30980c470590cf449620a5a0c974f",
+   "why": "calls no function the template calls",
+   "to": "0x9cc66359d808dd7cb4c0e63df2ef1c6787d1236a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x578a2386f33f90191e1d986b5008428c1520ef701a3bb719d8f8b0d80c3d83ae",
+   "why": "calls no function the template calls",
+   "to": "0x34cae70127b8cd0d5459523874f96663819addbf",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xff3767ffb481addd775dff908b247c75c77310322ecc5b9a2537a35d326fe19d",
+   "why": "calls no function the template calls",
+   "to": "0x65c3a258df6ffa2d2663ad6e4e7783e5b0bd6535",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb346fdde1aa95b5216e58f72c206a84f4ea4fcd32eca86c14c45fb5d8b8d0010",
+   "why": "calls no function the template calls",
+   "to": "0x761d32edd51d1be07a6d5cd1e44717735a312cbb",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa164db5bd48bf5314b2796ac89261303f65ddd99802f129eb6af034f6dae6ae8",
+   "why": "calls no function the template calls",
+   "to": "0xf964f553286e89b540a16b96fd1c77293e6566b3",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd740b662bb146e3dc7f7db33d83eae108f9ccd5ad3ba6fbd6cd6d19a719754d9",
+   "why": "calls no function the template calls",
+   "to": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8aec3721169dc39bb64682ab75963662dd353a0e3acbfd55b6f714a897c47cc2",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x5d21916d0403b1abc68bc6db6909b6f7dbdf1e77db15eb63f3e508a95b56599b",
+   "why": "calls no function the template calls",
+   "to": "0xc6b56e262120e32bd6d95ff27717ca2c91c8fc88",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe45ef51e5698c1d2b3b4a1361d2d2446b23b4393c08e18df0e321d92d7ee3cba",
+   "why": "calls no function the template calls",
+   "to": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x66938a85ad85abcc86c46edca56c0b375199f6831a5fe2cfc43ca3097cdee25c",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x5cf99adb8eaf0acfbf8646d4d5a4d3b0601951ee84c0834ea77b3910a774502a",
+   "block": "26487613",
+   "sender": {
+    "kind": "safe",
+    "address": "0xdd2dcdace35b2e7cdb5f9c48362d22bfe3d477d2"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798146446"
+    }
+   ],
+   "time": "1795554539"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf76ccded5840f6ea403cda3c4ecea5d64ba057ae8c633ba68214b52695fe71b1",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x30852cb26b887f1c85b3d20979fef47b091c23fc5e472268be784f473f5b5507",
+   "why": "calls no function the template calls",
+   "to": "0x57ca18e253159b89822e3a59be9e661ed707f52a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x57878adf4b77c524b92dd9de3a5a02acbcb4c161902834a168ee6c10744a1ae1",
+   "why": "calls no function the template calls",
+   "to": "0x405582f41e0427fbb5f8b5db56a26b8c1982eedc",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x40c5a0718978da6bb0682722230e13e601d4a9d1143a3c9db59530385ca12487",
+   "block": "26489034",
+   "sender": {
+    "kind": "safe",
+    "address": "0xb9fe096da4b371fc0c8eceb5dacb6931e0748c43"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795572372"
+    }
+   ],
+   "time": "1795571603"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x9826aa44448539c5528b4676520a7aea72433107ecb592b7b66faa739bd063ac",
+   "block": "26489054",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x029b3e870823a145afd91adf8528ae3353d0f250",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "3179015327240972021122959625348"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "281474976710655"
+    }
+   ],
+   "time": "1795571843"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3e3fbdf922aef4d6d98ba71010333b34ca204176cf66855c1e6161bfec08a542",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x271ad1b4b76af6ff1a6676f17322790de6622eaf33447a9bf7f54ad4513a4d97",
+   "why": "calls no function the template calls",
+   "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "selector": "0x1fad948c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc0c034c5fe6809cb9e32b733a1c1560c43c14868f89045eb3263c23e8c759c21",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1850adfbd2c09ee28791e244ed2b1933bb4522b3438e9d3fd789a022a30c67d9",
+   "block": "26490646",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xba9af7c71ebf964f12497e3f9707689590ae59b3",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "0"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1796370489"
+    }
+   ],
+   "time": "1795590995"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xee9661d529bc880810fb270e2cfaef9d5e71ebebbddb2a1a0021f5929edc473a",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2a35c9b8c2499eca6140f89c52df228f41619c87be0b87e92377068cf178f5fe",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xebefc92749854fb448a38125f610515d07293d693b6f9102e0da91b712dbac47",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe1092f502fbcde4cc97bdf8bebd5ed73859e0fedbd1c22e528b6e381b66de15a",
+   "why": "calls no function the template calls",
+   "to": "0xd261fcc376c2d425e8d5e729087c95e5da19de7b",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x8bad308230d53c69a1016c2a793660cc79607632f9fadec9355b954f35e4abde",
+   "block": "26492384",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xf7c7ca176cbb3fc74a415c9e9f4ad9e1b090ff3a",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "16039829723082003129731219445214"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "281474976710655"
+    }
+   ],
+   "time": "1795611959"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x0a244c5a158ec4089ef2c2b6759aab6564c9c98e7fe5e9bfcd2c94e09910c972",
+   "block": "26492644",
+   "sender": {
+    "kind": "safe",
+    "address": "0xafd992e17c8bb8940b9c96530bcd87e3bfdd1a0d"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798207031"
+    }
+   ],
+   "time": "1795615103"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3afdd65c1620dfd33d5fcda20eae191bebe99ab7ec23f0e29609232e2606989d",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xb41696c792ba87408b4b29cecca45d0f93bad77e194eff5f6e04f56fd926313a",
+   "block": "26492835",
+   "sender": {
+    "kind": "safe",
+    "address": "0xb531bf5a6f6a8bdaa4ada18d46bec4a3581b6f9b"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795703603"
+    }
+   ],
+   "time": "1795617395"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x617665693f13dad2302fa87341f519230c977895510cd4fbf0e65105a9983761",
+   "block": "26492915",
+   "sender": {
+    "kind": "safe",
+    "address": "0xb531bf5a6f6a8bdaa4ada18d46bec4a3581b6f9b"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795704587"
+    }
+   ],
+   "time": "1795618355"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc0029da26594f3d5e7f0ca513152eda1623a4c91f8a7bc9ea28a02cc9b73e438",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x82814c5e05d703095122d2eab668177c9a763139fe29b40e55cb78babb06ccd0",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x35678d749756f30da2d77d09e19845199a1074865beff896d312efd760326633",
+   "why": "calls no function the template calls",
+   "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "selector": "0x1fad948c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc7a336f130af03c68e82b1d6539463f3517c47a51ab3f0f746ca9c9647200313",
+   "why": "calls no function the template calls",
+   "to": "0x330dad06ec5a570bd745e165103dd80660c4c4fe",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3f7a967ed1e85f6213b5a3357f672a6a1a61cad330c82a497da2d6d2c1ebee9f",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xcea210ff18c5961cc39930e7a00ff42097b2f2292c1401209d357d77fc4db3d1",
+   "why": "calls no function the template calls",
+   "to": "0x13e1266c57855fa3deb5c60441567122a86dc581",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2b567c33bbf267393bd8024bb63f474ca0e894766df28ad131aa2c580623015d",
+   "why": "calls no function the template calls",
+   "to": "0x44c3041ba24ffef5016197cbf3803cf184237805",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8e757e45fd481a63cab9cc3d8634c84a1c12eb9ecee614789e2bee50e0330cdd",
+   "why": "calls no function the template calls",
+   "to": "0xd02a5dd8784f6125c72a1ef4f2333538d9d26793",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x31396b7060176dfb0caf4b3a50d7a952de772b1ebb99f1472a75f1c2d290622f",
+   "block": "26494896",
+   "sender": {
+    "kind": "safe",
+    "address": "0x16e911348d90e25457508d864a7b3e92d5791ac6"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798234105"
+    }
+   ],
+   "time": "1795642247"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x6de5443109b242efd51a74aa883291010b9b33fa7263ad678d9744eb77f2a5e8",
+   "block": "26494972",
+   "sender": {
+    "kind": "safe",
+    "address": "0x16e911348d90e25457508d864a7b3e92d5791ac6"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798234105"
+    }
+   ],
+   "time": "1795643159"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x56f712ab1d42c819a7cc4508656970a6409d00e5f5e1a13dd25ba0b25e8523fe",
+   "why": "calls no function the template calls",
+   "to": "0x7db0a2f3003f54479469aba354886c641fe9a75b",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd7e1b89cb2daca88508d20a4041d687899335b886c9166bb54f1834e87aca9a6",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8f1b49893c62a1ea253862bfbba0ec349acbcc437578fd20aec38fe3fda4bf1d",
+   "why": "calls no function the template calls",
+   "to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+   "selector": "0xcef6d209"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1f8328d5c9bb9c14e10430bc83eea95c8734aeb1176119171ed7226156f36b24",
+   "block": "26496351",
+   "sender": {
+    "kind": "safe",
+    "address": "0xcacf663afbc97d414a72a58c973a8e59a613f840"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798251672"
+    }
+   ],
+   "time": "1795659731"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x1ba17b32dd0b1c5659b7054dc55a199b91fcd1e13e67e11f5719f8a63b3fba01",
+   "block": "26496434",
+   "sender": {
+    "kind": "safe",
+    "address": "0xcacf663afbc97d414a72a58c973a8e59a613f840"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798252693"
+    }
+   ],
+   "time": "1795660727"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x3ce934e123006adb62f30098c08c10c7d7dcc355fdd765defc2d50804839f102",
+   "block": "26496494",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xd73ff259a061f6d591b1632dc1c8715c079c1f83",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "0"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798253152"
+    }
+   ],
+   "time": "1795661447"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4aeb0b3793e2ad72236c86e6c0651428579fbd68585838e3c9a4b9384c067e97",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbeb3fc144f6e87b9844370fb0780792bf5579f663e3047e137d567ab4ef16d40",
+   "why": "calls no function the template calls",
+   "to": "0x49e4509914ec90238ca0cd19d2c12d4daa4016bf",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x05c90cf33dab0594f0d08f26ad41119fc3806d441d00e8c05e5218496e6a776f",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xd2e2a602142eefa1f80ab3f0d85f54e13eb981d3be8783e7bfabee6068a59eae",
+   "block": "26498051",
+   "sender": {
+    "kind": "safe",
+    "address": "0x16e911348d90e25457508d864a7b3e92d5791ac6"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798272124"
+    }
+   ],
+   "time": "1795680203"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x335f4ad12cd5f58413ab8b993f6c6955700f61bd5a6fc98a2e0c73d388388846",
+   "block": "26498070",
+   "sender": {
+    "kind": "safe",
+    "address": "0x16e911348d90e25457508d864a7b3e92d5791ac6"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0x58d97b57bb95320f9a05dc918aef65434969c2b2"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798272373"
+    }
+   ],
+   "time": "1795680431"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xeb1aca65f7544fb50d88060e2e9a0438bb04f33f78d91e95fdda35599ddeeb7d",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb3716df682ae94120a37e23f9df7dfd2f363a6a6d166fcb53842376c1b4e4ec7",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe6f980ebafb322b534e3b35197a9c9d362ce15449e9e47b72a49115d110713e2",
+   "why": "calls no function the template calls",
+   "to": "0xd731aa279e1a3a932cb41ff5a21793c0ec725850",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x560c814809c298b53d4bcb9d92cf44a50d4e0d44715c28ece2823bb148afbd4a",
+   "block": "26499425",
+   "sender": {
+    "kind": "safe",
+    "address": "0x83be837d4583936cb25cd02eea27179441fc8378"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795697907"
+    }
+   ],
+   "time": "1795696715"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x2048b7ebf90c244cd66002aca2fade75a50a23922e67388fadf256b2f911828c",
+   "block": "26499427",
+   "sender": {
+    "kind": "safe",
+    "address": "0x83be837d4583936cb25cd02eea27179441fc8378"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795697937"
+    }
+   ],
+   "time": "1795696739"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xab5545e724e06a49b5eb2567a2fc252c3c03a782e3ae56a94654d47b70197d76",
+   "block": "26499433",
+   "sender": {
+    "kind": "safe",
+    "address": "0x83be837d4583936cb25cd02eea27179441fc8378"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795697999"
+    }
+   ],
+   "time": "1795696811"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xeb57b71f60ec0549333d213358b880b640611c4e99ec79eaec877e7711d23b81",
+   "why": "calls no function the template calls",
+   "to": "0xa243d7d2e2e7984511331dbbf2cf3acfe7dccc96",
+   "selector": "0xda64f0f7"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa916e9bdc1cfffa275944abdc451349a786cabde63b191196591cecd456a9da8",
+   "why": "calls no function the template calls",
+   "to": "0xf9600d1eaffc06fd62c0b67b9f60bbd887053415",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xe758620a6658c463b9ad99e096b29e246ba48e323cbec78db249737f86f801ed",
+   "block": "26499764",
+   "sender": {
+    "kind": "safe",
+    "address": "0x2ab8f0925d01ed17887f882ad2aabfe33bde0011"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "selector": "0x15337bc0"
+     },
+     {
+      "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "selector": "0x15337bc0"
+     },
+     {
+      "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "selector": "0x095ea7b3"
+     },
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     },
+     {
+      "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "selector": "0x095ea7b3"
+     },
+     {
+      "to": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "selector": "0xec6cb13f"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798292668"
+    }
+   ],
+   "time": "1795700807"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3a8de6628e1c00151e704d92f8eca8fc2702c7e9bcbe0bca1e05113aa7f85612",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x83f0717f8d6a5f078d156019cadca49ac6e1c7935536217b71f5cdd80f50ec89",
+   "why": "calls no function the template calls",
+   "to": "0xc61ff4b1acda4299f80e54878f724207380400a1",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf9a3a2da5a47a3dfcb0c9cc5e3dfd89995960db46b2175c241275c168f3e6721",
+   "why": "calls no function the template calls",
+   "to": "0x0fac6d17fc33efb763ab374c187cda275d80cdd4",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x48434c3480af28770e51b0d3b4f09ec09688e0202c3e7bc6afbb35e48a5dec53",
+   "block": "26500827",
+   "sender": {
+    "kind": "safe",
+    "address": "0x19b16fc233fa269ce873dea3210d27059163ee97"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795714809"
+    }
+   ],
+   "time": "1795713647"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x72f4737673c61e9796659b9c9332467164fc68285c2727e413e5f0638da96f72",
+   "why": "calls no function the template calls",
+   "to": "0x9356bf6bb3de41ddbf3c7a3f9134f8a8c8e16059",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x5c1358b15e2c4f0e49b6b644bbebca18e153406479ac967a468243c87f8cf9db",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x285035b21508a6f641c0b63a19e537a7435798451e6dda22c707b3965b04079b",
+   "why": "calls no function the template calls",
+   "to": "0x36ae32d80aa55fc70efa25bb41a7d404685ee5a2",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc3abc91cff388963569fddad3bb322dc41801dcd701229a5217a3ab876f85660",
+   "why": "calls no function the template calls",
+   "to": "0x8fb293bde980b7b1e96efe7495272d250372cc47",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd77332ea8566e155742f3ac1bba8ac6c09730563814532663f7aa476a3374c01",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xb87c40a9f5217c7feb675bbb4709a8e73d25b02ee00ba27ff3484fddd79a3988",
+   "block": "26502690",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xa775b61619e467d7fd4d95a260010f59889a6893",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "27202408878775302133019541617665"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "281474976710655"
+    }
+   ],
+   "time": "1795736075"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb2a619103d04e62a28f1cf02961fc7b3a8a28ef1fd727e0cc74a967aaad4f4e1",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfc08dd44f1f596a2960b3f840c475d5c53082757d14b771456583f3d232ccd2c",
+   "why": "calls no function the template calls",
+   "to": "0xbb9121830af90a966a7f92f7ae87c7817d741c35",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x4896dfbd2f08103fa9c1ddfb701578f178d2565214e62d1b52fb3ded61089373",
+   "block": "26504327",
+   "sender": {
+    "kind": "safe",
+    "address": "0x2ab8f0925d01ed17887f882ad2aabfe33bde0011"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798347748"
+    }
+   ],
+   "time": "1795755803"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd3f0fbb75585d322c65c448a555c9a86e35d0efcff806e6ef1f08c63af07e6c6",
+   "why": "calls no function the template calls",
+   "to": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xefa95c1dbe905938f1e6f84e6374765e76f7198faa62df6d3864df0e5d316124",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x6e29c33728e7cba1c1bc8a22952dc28fb4f2f6504c3cf2d6092130e12a12b6d2",
+   "block": "26505320",
+   "sender": {
+    "kind": "safe",
+    "address": "0x19b16fc233fa269ce873dea3210d27059163ee97"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795768946"
+    }
+   ],
+   "time": "1795767767"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbb8c155551e98bbdd47b088e492d7fa3f2e8ab8b02ed6a07515bf373b9a901e3",
+   "why": "calls no function the template calls",
+   "to": "0x6f45d5244c49b51a06673816dba5706013c7d57e",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf083e9d9877f59644c52b94139d4bd36b8312a922b905d04913138e4e56478ba",
+   "why": "calls no function the template calls",
+   "to": "0xa8ba9fdb6670642dbd2d479e5e8589c029d4791d",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc99a7e8d49a435dce7c5b4d1c8617ef9c1112f6eb635f76655f2156f56a3d9dd",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7a16a555ea6b35d62e8af3b1a0de272c6bdf72d60bd1b530b1299d4c0c0afe3e",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x109acd84c73057e2d3afe1711f85276899f9dbee954ce9e1736471f8b53e7e3b",
+   "why": "calls no function the template calls",
+   "to": "0x04e151e8990d300da625340592fdff30c3332081",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xcf76a93e6d41cbbdd8db39c6de0a8a69c8d0d9895cb9b15d4d23c32c118eea7c",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x007ebcf34d303ee536115e63197fefea79b270ec78fc74808c6e021711ccf4aa",
+   "block": "26507365",
+   "sender": {
+    "kind": "safe",
+    "address": "0x2d1607b4d32cdbdfffced1d8d284c65f48532462"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1797083532"
+    }
+   ],
+   "time": "1795792391"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x7b28fc54a30e6bfa1fa23400a5fc2d29b512ed75d657c58ae602b36f7e0582f6",
+   "block": "26507382",
+   "sender": {
+    "kind": "safe",
+    "address": "0xd87c9e89948be17cbdfa9f547227b41c21dc7933"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795793787"
+    }
+   ],
+   "time": "1795792595"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x62728f0baceba09b6194ff629a9841b81481d229b6a9cfa48829bdcdf543b958",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8c932dd1d7b851e2abae9d385bba1386c49d7d1dfadaf50d694fcdf9b4669fea",
+   "why": "calls no function the template calls",
+   "to": "0xb5de4acc9b60be5dbae63ca4be460f5b20950ebb",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9708723754513936c7d651f86ffd92ec5f2445ad5608cb83905509911027be51",
+   "why": "calls no function the template calls",
+   "to": "0xb5de4acc9b60be5dbae63ca4be460f5b20950ebb",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x98061539799b9271c42d39fa359e3569a8eb6a02bb338f3a776a59860d923456",
+   "block": "26507856",
+   "sender": {
+    "kind": "safe",
+    "address": "0xd87c9e89948be17cbdfa9f547227b41c21dc7933"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795799471"
+    }
+   ],
+   "time": "1795798283"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x65a1ac7a0a16b6f5409f86b7d275fb9d19ddf026a4963b215044f2396edfe9d9",
+   "block": "26507969",
+   "sender": {
+    "kind": "safe",
+    "address": "0x96839e0a3979e9bda9ad0e8bc476199c4af896e6"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1795800801"
+    }
+   ],
+   "time": "1795799639"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xaf68f78952cc66f4f1e866758045454a8410be111d8c28e2e83c38489b6e44a0",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x215da6dd99c90ad652336d19c897c52e3ef43cd10d713e9836356575eaabc138",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2a844294498615cc97cc71dd9274cd332ff91577f876dace7d16ab4aa1baecb7",
+   "why": "calls no function the template calls",
+   "to": "0xe1615e2595280775aac1b0c707dcfe2be48d41d2",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xabd5d220326bf6bc7080a43d71052a071d4b69e5b9b848d675e7cae9f9d86e83",
+   "block": "26509329",
+   "sender": {
+    "kind": "eoa",
+    "address": "0x16ec0bba2a44d6d397ab6a6eba3f86676893560f",
+    "call": 1
+   },
+   "reason": {
+    "kind": "field",
+    "at": "call.approve.amount",
+    "expected": "1461501637330902918203684832716283019655932542975",
+    "actual": "0"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798407435"
+    }
+   ],
+   "time": "1795815995"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xad766451197415b977130c4a7a86754eb5e71c8e9328acdaf15a3ea0473cdfe9",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3b3618c1f719fd9f9f979678586cae44a46a3ae6096cf95a28ea128721b01b82",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x5c5d1671adff5b0e12dfc1d824a81d22316f1f49e5ef65a39e060118a5c2fbfb",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf62f1bfb63bf60151509d274acb690121893b58baa8992249bfcbf9b543bb36c",
+   "why": "calls no function the template calls",
+   "to": "0xf5b8769f01fec8578b52042dd849a6d8dd405e13",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe33425365f2b8021431363ab3dc99966e7bafdd079f9dbfb8782b74cf7bdace3",
+   "why": "calls no function the template calls",
+   "to": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x276606008b1656a3488393ee6dbb333a652641cc1111c6cb60da12f7108bb435",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xacdbab5346a6451016197c00ae4c97aa4744861ede4281fd6994dca8e22910e6",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3d094393cd79160f6c58857f33d589b9f3ae6277ce4bc4ff057a95b5986da423",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb3af816f97df143970aba735c3a605d0a154ce3d05c28770f8f8a29e82620055",
+   "why": "calls no function the template calls",
+   "to": "0xdea79dc29f15bc08e82c0fa4c1ecd3ac50aeece2",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0f7284aed8d5a8611ffcdda413b16efa2b349c7a47e072c420d927beb088c8d7",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xed419cbef0fc45e866c41ce681a040e68167d6ea6959412dd7d8ec482c102035",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9ff563838ea1eb09994fd554a2c1c4d84b640c2779f84dff2379ce5ee64845de",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8f9c03b6ffce5a6de7d9da6f8a46cc8749698dd0a2b33a6f569e067b71b5fe73",
+   "why": "calls no function the template calls",
+   "to": "0x6e7ad8e205eae9a5193fafe22868ea0a4d67a11a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xef58eb8ad9ac76f16b69ef11bb3dc5c5247c145d1ba2a41ad210af2747edfc66",
+   "why": "calls no function the template calls",
+   "to": "0x2d08cb1a341cdbe407ce1449ae7ea8947569d72d",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1dfcfc3a0551f37f4112eee1db1c49e87c087db21f387098977957a39b18c206",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9ab38e8ef1718325cf110877b755c4d3a1411e16bd728a4b6495df18131aa3ca",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf5e5e2ee38a79b14ee6b7360ec5f95378f0bbf90eef11387c88dade80df349f0",
+   "why": "calls no function the template calls",
+   "to": "0xeb704b4fc08a6e7fdca6764540dcb156ccc7dd52",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9ae6ba6cf835d33c121d306f2e5f96a2e73758fc5672302663fff7eb2426a033",
+   "why": "calls no function the template calls",
+   "to": "0x1063066a417086a7a8d996449c3b02a7b3b1114b",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfa324c2916e91aeea29d448728553120f4b3a407f23e00d1d72b394a6f2c2318",
+   "why": "calls no function the template calls",
+   "to": "0x19e7212bf762692b76e1e11b58e4c8a4c3ecfd95",
+   "selector": "0x34fcd5be"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x5959c6792cf46047121d43dea8976d58792418e228e731697235be8264ed536a",
+   "why": "calls no function the template calls",
+   "to": "0x8b5d9c07e61bbad73c213f88f89832a1f4ad90ef",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1e4053c5954e5fd59625ac2cf952f5e1c611b9ddf80c40ad02266889c5cdc9ad",
+   "why": "calls no function the template calls",
+   "to": "0x68d17e867efb7517c2634a16e818cea00451295a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb504919eaeb9ac284e39507836203da401218f3e43316a5561dc3be3a72535de",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf16c384dd27672414a2d42ddbe1a904948f0d7a5442ff085040f821756b6b316",
+   "why": "calls no function the template calls",
+   "to": "0x046805c8e4efa25ef705528b9f549711837f1d0c",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x0f34ed3361d21c35516f40c7a1b7dc25bba798ecdcd619a122578311f729db55",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa86cbeb19ff85acb466678b95ebe5560ed108503a9b0ba64d2a43a15c58f351d",
+   "why": "calls no function the template calls",
+   "to": "0x7fd6c9a049421c4a1a21254f109bbee8a2be162b",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x2c6e46693b21c32ea39d2164f67ff06c6e78d23d069cd68d2ce01a5de3721429",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa59d05a5095bdbdaf12caf3edfd0e61455ffed12e9b61ee17a19daeee228a7a5",
+   "why": "calls no function the template calls",
+   "to": "0x91272cadd198ec9d8af02036ae3da4176050c783",
+   "selector": "0xb59bbfde"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xd4a66836e130cb9e3d7ddbc504978776ae00dd6e1b413cc5d41b337656fc027f",
+   "why": "calls no function the template calls",
+   "to": "0x4e1526a2067259aef4f3e07fbb22ceec364f335f",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x90928cf1a52098bc3d686294b9c18e006ab12e8247e84fe05067c98dd949422d",
+   "why": "calls no function the template calls",
+   "to": "0xa36f24858cc3111b8c06d2963b98d72e8cbe95a5",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8b8204d74d41d98790875330ed71b923d86ad8ddfb5f26308f72835ea840f422",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb33c68f9a24ff39615dc8a9841e5bae9f0bdae11c6dc993f95e6d8f820c80e5b",
+   "why": "calls no function the template calls",
+   "to": "0x0189de6c082ed57ee053ab2e5c8a8e9f4626fc30",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xfb79971a823cc8fdc8bcdb588442b799bc9d1d3e86f2ccffd525da82905c7876",
+   "why": "calls no function the template calls",
+   "to": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xcdd5fc313ab5ca1dd4f541be1fac0fcca2ba9488287aca60d1c8c40ee3d1177d",
+   "why": "calls no function the template calls",
+   "to": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+   "selector": "0xcef6d209"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x94da9bd48fabbb1e53005da8660e1e374330fb32db870f4382f132007b265570",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xcbf4698671aa806947e71c748b95cba584f296e130d82655b2244c787ff6f164",
+   "block": "26524452",
+   "sender": {
+    "kind": "safe",
+    "address": "0x820e3b2d672c0cb264ea8183c080341a475a3215"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798589705"
+    }
+   ],
+   "time": "1795997927"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe0d5d608de40d47f9287ad25d65da37bc3960d1126448798d63e3bd21e47a4b7",
+   "why": "calls no function the template calls",
+   "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "selector": "0x1fad948c"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4e3e30e41dbdd57fef147f7c87bbe76c9f5ee82fa21ed967cae3fd7d9ce078d5",
+   "why": "calls no function the template calls",
+   "to": "0x75a18eec183795af3c82a4dee8639606c0e31e58",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x125ed7dcf15c29fb1ee880a7333a37335d5f24638b43a10dd2be9d5108e24580",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9d8dd2478690885a9b4d9bd61e45f089e7a63401577f7043ba376dc99c2cf1d6",
+   "why": "calls no function the template calls",
+   "to": "0x004f25e4c94efd92a082ed222154bfd63d418caf",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb28c4aa75cae9bcb17da9805c6a1c7e63466bb45ff0d84c2532e912b931a2ddd",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x7f5ea86e14aae3fcc22d31a46427e1495133405b287d711e2824d0574df9be57",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe9a56352b6c3f59557847b9c9111cc83b218430db3ccb1b2b026e673dbfed35b",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x429c49f3baa9bd98ae076efd2a2960900e9b2a09955ad9e1cb22d5e9d32441ec",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4f6889c881265c063ef1a18f07b676341520f489430702bd7f7e909ea68b5efb",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x479eec9681eccc81aa121f97c8b229059b9d1c7f7d01a4e06cf8ca3e98479187",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x56d61f8b8ebf1a3f87242efefc7c079770b68520aba606e7274cce79b6bbb988",
+   "block": "26528810",
+   "sender": {
+    "kind": "safe",
+    "address": "0xa30072ad3e6b5a62ba86655128985d40cb681a5f"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798642226"
+    }
+   ],
+   "time": "1796050319"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xae8c348d8e0b15d85f005f4d647bd818b890a14b8327e12425ecd1f0c6ecb616",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x48172e12c45fee61d20a22e55298a38a63900085058da111045f824ac3ea4ff7",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9511831e163603c9611c83dd7e2ae30e0268acb5efac67931b87fa52b1e60bbe",
+   "why": "calls no function the template calls",
+   "to": "0xa26ab045abf5907648dba1116815016bf90dac1b",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xa7bf2e9d2cabdec4909769dfacadb911ffcd01d5a85ced0dc5236ef8947e8e73",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x8e11ffb2625e9d8cd7c9bdbe9642142958a1b666cae84eecf503031938b51fc9",
+   "why": "calls no function the template calls",
+   "to": "0xd918c3cc54bbf4cc128d7aa41289e69c16c02c8e",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9d5ee79a8f18cbd82d7a296e55c0a35cee7069ac4c12286dba9575dc3c08729f",
+   "why": "calls no function the template calls",
+   "to": "0x4cff29b14ad70fc2b2d1dce56a70303ee967ff6a",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xd67a67749f0106178e02f63c777f6d409abc1ed23cf76bfa6afadb66de13c14e",
+   "block": "26530293",
+   "sender": {
+    "kind": "safe",
+    "address": "0xb4b3d52bf7ee96b5375ba629019d78b8cfbad507"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798660072"
+    }
+   ],
+   "time": "1796068187"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe49dee88c239e5e9999d78562b87643f033f10cbe7963ae21125ecf2cf3380b1",
+   "why": "calls no function the template calls",
+   "to": "0x95b7817da3a45cc2450be7fa5d1b55a9226b297b",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6aefacb815d52d6f795a89d65229e7f20056770b81bd897814d3ce473d63d77a",
+   "why": "calls no function the template calls",
+   "to": "0x74fcc431fe6373263bb690fe8313fe5137d40124",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x22b3ac647f30112560501934101defbbb73ba40991a6de1ef8b74cd083976b9b",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc770f1c181a3c29731c7246b93d04495fe84de3d5d8d9e13419e5285d334f2a2",
+   "why": "calls no function the template calls",
+   "to": "0xbdbf72d597a2c49b3b3903e9635bb6270ad3eaab",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6a6c7555732ac4f4decdecbfd3235e2743434c073b3294f7bf12228e525f2667",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xcca640c8010cc3c75592de78782c2a716e2dd1655198f7324dc2f5565c829648",
+   "why": "calls no function the template calls",
+   "to": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "selector": "0x765e827f"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1422ea814ecc13bc7286dc067c8661ef79b4b8f0050e742ab8c6495e36f0874b",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf877819bff43807d07c51dbae31e0c4e23b15b2797cba62ee0e4772f8297f41d",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x6efa372ac64bb19fccdac6f04986ed2a20448e5ef740010472209c628b3a0795",
+   "why": "calls no function the template calls",
+   "to": "0x2d8d6710231e7c16b01175f3fb3d955ee08167ae",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc65d50bbb2998ab404c886c0e43ff409629d815c6e1b6dba9a5df94e05f9228b",
+   "why": "calls no function the template calls",
+   "to": "0xc80c7aceded9a7caee6c32a7e735863efd226dc4",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xe9ffe835b83c6ac57cfe4cd76912fd4abb2ebb0a88ca38957e68a9f616c0525a",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xb0133f037a6d9a52c8dfe50f25de6fbb1e9f144b75e11c543010a1532aebc0b0",
+   "why": "calls no function the template calls",
+   "to": "0x0e94cbca436283284ad3b69de790e08022eb2a41",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x1aee82d2c6a7a9be31d7b40f94aed1ed2256cfed4b21649c7d08bf596e1cb395",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xeac4d9ed198f004bc343e50a506773e7accd0fd72651e0065a567dd548dfae16",
+   "block": "26534959",
+   "sender": {
+    "kind": "safe",
+    "address": "0xd87c9e89948be17cbdfa9f547227b41c21dc7933"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1796125624"
+    }
+   ],
+   "time": "1796124431"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xce700c98de9f5b446806a77e05751e8be4dd387ce607aaab38fb3abfbed86246",
+   "why": "calls no function the template calls",
+   "to": "0xcc0907229032a7d946ed204d7d68e6406c99e513",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x6c219354d9fd02da6489e979e493bfdec0b9bbbbdc799de827a680b758c8c558",
+   "block": "26535327",
+   "sender": {
+    "kind": "safe",
+    "address": "0xe85207b1b4e9f8b46ad295d7c7ad632f81be5ebc"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798720649"
+    }
+   ],
+   "time": "1796128871"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xd020799be96c4ec66e286a432fc4c15e2a7ad178b0059dab063361934aa377ae",
+   "block": "26535393",
+   "sender": {
+    "kind": "safe",
+    "address": "0xe64862c84c870992df47699cc5db52f47b6a3866"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798721534"
+    }
+   ],
+   "time": "1796129663"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xedf34f090127da69b249b91d399c40198c9bb4ff42bc4e58a3874de2b0dc320c",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x444ba4440b573ac609711377d09856c158cf3100567ccb4c70798ce097e1d1af",
+   "block": "26535750",
+   "sender": {
+    "kind": "safe",
+    "address": "0x8cf0b3ae1df2e811fbb2b60f2c7e4434bd3c03b7"
+   },
+   "reason": {
+    "kind": "calls",
+    "calls": [
+     {
+      "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "selector": "0x87517c45"
+     },
+     {
+      "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+      "selector": "0x3593564c"
+     }
+    ]
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798725901"
+    }
+   ],
+   "time": "1796133983"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xb389e206b46218f71a001e362b06c04c9b24c1cb3427eb4cb6d5984a7316d0f0",
+   "block": "26535774",
+   "sender": {
+    "kind": "safe",
+    "address": "0x8cf0b3ae1df2e811fbb2b60f2c7e4434bd3c03b7"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798726165"
+    }
+   ],
+   "time": "1796134271"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x3fb92b0bff32bf93a4bb9079f7def36f99138dcf79b5fb00b3b8d2078b3422c1",
+   "block": "26535828",
+   "sender": {
+    "kind": "safe",
+    "address": "0x8a5dcf3d4aa94f9d6279555ce0321d27c514c593"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 11
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798726831"
+    }
+   ],
+   "time": "1796134919"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xed62724fdb6b315eed4405ee4e753c8729b0c7752ccd60b993fb5301c82b99a8",
+   "block": "26535843",
+   "sender": {
+    "kind": "safe",
+    "address": "0x8a5dcf3d4aa94f9d6279555ce0321d27c514c593"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 11
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798727057"
+    }
+   ],
+   "time": "1796135099"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x3f96d7a8658ce6f6ce75ba5b80e37a3b24a2f1eb56e000aff5fb3e28f628fd38",
+   "why": "calls no function the template calls",
+   "to": "0x25e9d9c0dbb97c202b638e22d6b5525dac50f684",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x008832c53ed1fcd55b2e222004d5c3914754ad8b8fdf352f80db6fe9feacd28f",
+   "block": "26535925",
+   "sender": {
+    "kind": "safe",
+    "address": "0x99d4217122deb0d6e15e7ed50556f96e8f813d30"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 4
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798728013"
+    }
+   ],
+   "time": "1796136083"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xe75755266b9482e961827402f80a2e74c0fcd30550c23a5e2cddf60fad6a6645",
+   "block": "26535938",
+   "sender": {
+    "kind": "safe",
+    "address": "0x99d4217122deb0d6e15e7ed50556f96e8f813d30"
+   },
+   "reason": {
+    "kind": "field",
+    "at": "multiSend[2].execute.inputs[0].encoding",
+    "expected": "canonical V4_SWAP(bytes,bytes[])",
+    "actual": "differs at byte 846"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798728185"
+    }
+   ],
+   "time": "1796136239"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x456a3c8d4169cc2e99567b3b4cf204eaa7fd3c41834747e967ea54e278882c10",
+   "block": "26536044",
+   "sender": {
+    "kind": "safe",
+    "address": "0xf8e56236c3b9e1c895a0a7f6abc9217c61fdff42"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 9
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798729468"
+    }
+   ],
+   "time": "1796137523"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x287176e46b225add464c215fba32f53e21c910f20c0b25eeff3e27c8e268df91",
+   "block": "26536077",
+   "sender": {
+    "kind": "safe",
+    "address": "0xf8e56236c3b9e1c895a0a7f6abc9217c61fdff42"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798729802"
+    }
+   ],
+   "time": "1796137919"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xc89250674a81ab4755afb0eddfceafdaf0b519826298e75a6c3850330f4f968d",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xe1caa31863e878fc4a76d44e557ba0a13346037d650a1df616076ca548b67555",
+   "block": "26536203",
+   "sender": {
+    "kind": "safe",
+    "address": "0x074a84e113b096529910e8faf5768b6685e532ed"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798731354"
+    }
+   ],
+   "time": "1796139431"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x3993b88d7000ff2122d3ac7bd953ecb97077daf19565e03ade830b5b7f18161d",
+   "block": "26536231",
+   "sender": {
+    "kind": "safe",
+    "address": "0x074a84e113b096529910e8faf5768b6685e532ed"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798731674"
+    }
+   ],
+   "time": "1796139767"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x939c4a5c7336d185bcdf5416a69307840c843965e21a95341cf0a6e6bd66e26e",
+   "block": "26536421",
+   "sender": {
+    "kind": "safe",
+    "address": "0x6fd052fb9aa164b68d5f4b7e1fe0a5270c5c8c85"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 5
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798733991"
+    }
+   ],
+   "time": "1796142047"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4432833422b374a5085f2e10373743399a7f71ec2a3dcd7fac5ec1c6e0a9da57",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x31d06aafbe36e7d3baf41d708c35ae89961eff6a4c57b50ade07aeeec209c04f",
+   "block": "26536436",
+   "sender": {
+    "kind": "safe",
+    "address": "0x6fd052fb9aa164b68d5f4b7e1fe0a5270c5c8c85"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 6
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798734068"
+    }
+   ],
+   "time": "1796142227"
+  },
+  {
+   "kind": "fit",
+   "hash": "0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9",
+   "block": "26536459",
+   "sender": {
+    "kind": "safe",
+    "address": "0x714feedbef41ea0123be57b72facaaf3618e8b3e"
+   },
+   "paths": [
+    "multiSend[0].to",
+    "multiSend[0].value",
+    "multiSend[0].approve._spender",
+    "multiSend[0].approve._value",
+    "multiSend[1].to",
+    "multiSend[1].value",
+    "multiSend[1].approve.token",
+    "multiSend[1].approve.spender",
+    "multiSend[1].approve.amount",
+    "multiSend[1].approve.expiration",
+    "multiSend[2].to",
+    "multiSend[2].value",
+    "multiSend[2].execute.commands",
+    "multiSend[2].execute.inputs[0].V4_SWAP.actions",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.currency",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.amount",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[0].SETTLE.payerIsUser",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency0",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.fee",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.tickSpacing",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.hooks",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.zeroForOne",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountIn",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.amountOutMinimum",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.minHopPriceX36",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.hookData",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.currency",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.recipient",
+    "multiSend[2].execute.inputs[0].V4_SWAP.params[2].TAKE.amount",
+    "multiSend[2].execute.inputs[1].SWEEP.token",
+    "multiSend[2].execute.inputs[1].SWEEP.recipient",
+    "multiSend[2].execute.inputs[1].SWEEP.amountMin",
+    "multiSend[2].execute.deadline"
+   ],
+   "types": [
+    "address",
+    "uint256",
+    "address",
+    "uint256",
+    "address",
+    "uint256",
+    "address",
+    "address",
+    "uint160",
+    "uint48",
+    "address",
+    "uint256",
+    "bytes",
+    "bytes",
+    "address",
+    "uint256",
+    "bool",
+    "address",
+    "address",
+    "uint24",
+    "int24",
+    "address",
+    "bool",
+    "uint128",
+    "uint128",
+    "uint256",
+    "bytes",
+    "address",
+    "address",
+    "uint256",
+    "address",
+    "address",
+    "uint256",
+    "uint256"
+   ],
+   "values": [
+    "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "0",
+    "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "0",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+    "1461501637330902918203684832716283019655932542975",
+    "1798734416",
+    "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+    "0",
+    "0x1004",
+    "0x0b060e",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "7435759258",
+    "true",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "8388608",
+    "1",
+    "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
+    "false",
+    "7435759258",
+    "7392520467",
+    "0",
+    "0x",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+    "0",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+    "0",
+    "1796144219"
+   ],
+   "outside": [],
+   "time": "1796142503"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xacda9dcba029e671d5210ed2fbe8fb8998744313f32f1b6dcbdf5ce92308180e",
+   "block": "26536484",
+   "sender": {
+    "kind": "safe",
+    "address": "0x714feedbef41ea0123be57b72facaaf3618e8b3e"
+   },
+   "reason": {
+    "kind": "field",
+    "at": "multiSend[2].execute.inputs[0].encoding",
+    "expected": "canonical V4_SWAP(bytes,bytes[])",
+    "actual": "differs at byte 827"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798734644"
+    }
+   ],
+   "time": "1796142803"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x0aea9f0ed95afe906628319705a2a941584bf237eff57a5ebed88d39b8cc3734",
+   "block": "26536495",
+   "sender": {
+    "kind": "safe",
+    "address": "0x714feedbef41ea0123be57b72facaaf3618e8b3e"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 1
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798734831"
+    }
+   ],
+   "time": "1796142935"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x371a402eb852d4eea393180950c2372960f44f590c5914e33b6ae657e2091482",
+   "block": "26536529",
+   "sender": {
+    "kind": "safe",
+    "address": "0x39ac362a0a972061b3cda2d5aff3e8184c39a85b"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 3
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798735273"
+    }
+   ],
+   "time": "1796143343"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0xd8038a3d819c81922891f71de28a08eca288e8e6f091dff673dc22300aabb250",
+   "block": "26536556",
+   "sender": {
+    "kind": "safe",
+    "address": "0x39ac362a0a972061b3cda2d5aff3e8184c39a85b"
+   },
+   "reason": {
+    "kind": "items",
+    "at": "multiSend[2].execute.inputs",
+    "expected": 2,
+    "got": 5
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798735609"
+    }
+   ],
+   "time": "1796143667"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9e7b2969b09c3a31e03d163619b7a475cbc4d91c7e4b0e78682c5d8963573a14",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x4b3f31dafefc4a1cf403cc747e4b51c7d43662053f48327a7733694f87f6df63",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x81183d3cc6cb167e52bb0bcac4b5f412a849bc0d80e5d278f108dc889ea82cc1",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xbc78c61493d73568d58eacd1d8ad2dc9767cad2503863d0a010e57f935644a9e",
+   "why": "calls no function the template calls",
+   "to": "0xe7658715a0ae6595d0eefa89164df388dc51cad3",
+   "selector": "0xe9ae5c53"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x68eb944080efc5ffad1a9e398ba257d6d09e16d317e4dc3bc498b6453a6dbedb",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "misfit",
+   "hash": "0x153f3719bd300b3bf853da448dde6a3ee170a01cdbc32f0d62b0ca0955623a50",
+   "block": "26537951",
+   "sender": {
+    "kind": "safe",
+    "address": "0xeb6471167fda0a60e8fc20dff1bb55f6142976eb"
+   },
+   "reason": {
+    "kind": "entry",
+    "at": "multiSend[0].to",
+    "expected": [
+     "usdt"
+    ],
+    "actual": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+   },
+   "free": [
+    {
+     "field": 9,
+     "type": "uint48",
+     "value": "1798752385"
+    }
+   ],
+   "time": "1796160491"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf2a115a9fab8e32d47afe7b4cecc3ad1af40a8387930e42b6dc93ed2cccb1a0d",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0xf78a88b4d4a1c1a507e4a5dbf0cc1d3633853d90c673e31038c192c860ee5b15",
+   "why": "calls no function the template calls",
+   "to": "0x3fb0763ee226336f7712f69801be97bb3991b7b3",
+   "selector": "0x99e1d016"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x23bc9cf4de3ec5b1a24b63262d6ee3fd128b2efc8f8c170652de3d871af5af83",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  },
+  {
+   "kind": "not-studied",
+   "hash": "0x9149918b756ebc97a4c0ba8be61801398a7ca9e154a390584add00d50299d810",
+   "why": "calls no function the template calls",
+   "to": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "selector": "0x5f575529"
+  }
+ ],
+ "measurements": [
+  {
+   "hash": "0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9",
+   "kind": "measured",
+   "differences": [
+    {
+     "effect": 0,
+     "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "party": "sender",
+     "by": "0"
+    }
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "kind": "traced",
+   "hash": "0xf6a420ca9c7c53d2b702ec2621332c249633e33512dbcc0228bca7257687d428",
+   "sender": {
+    "kind": "eoa",
+    "address": "0xa172d567c51c73e1cdda565ce5e1bc5f08cf3712",
+    "call": 1
+   },
+   "calls": [
+    {
+     "depth": 0,
+     "type": "CALL",
+     "from": "0xa172d567c51c73e1cdda565ce5e1bc5f08cf3712",
+     "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "selector": "0x87517c45"
+    }
+   ]
+  },
+  {
+   "kind": "traced",
+   "hash": "0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9",
+   "sender": {
+    "kind": "safe",
+    "address": "0x714feedbef41ea0123be57b72facaaf3618e8b3e"
+   },
+   "calls": [
+    {
+     "depth": 0,
+     "type": "CALL",
+     "from": "0xb3a08bd2fa96c7aa898096c4b7573ecaf2ab5419",
+     "to": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "selector": "0x6a761202"
+    },
+    {
+     "depth": 1,
+     "type": "DELEGATECALL",
+     "from": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "to": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+     "selector": "0x6a761202"
+    },
+    {
+     "depth": 2,
+     "type": "STATICCALL",
+     "from": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "to": "0x0000000000000000000000000000000000000001",
+     "selector": "0x4dd3910f"
+    },
+    {
+     "depth": 2,
+     "type": "DELEGATECALL",
+     "from": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "to": "0x9641d764fc13c8b624c04430c7356c1c7c8102e2",
+     "selector": "0x8d80ff0a"
+    },
+    {
+     "depth": 3,
+     "type": "CALL",
+     "from": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "selector": "0x095ea7b3",
+     "args": [
+      "0x000000000022d473030f116ddee9f6b43ac78ba3"
+     ]
+    },
+    {
+     "depth": 3,
+     "type": "CALL",
+     "from": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "selector": "0x87517c45"
+    },
+    {
+     "depth": 3,
+     "type": "CALL",
+     "from": "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+     "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "selector": "0x3593564c"
+    },
+    {
+     "depth": 4,
+     "type": "CALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0x48c89491"
+    },
+    {
+     "depth": 5,
+     "type": "CALL",
+     "from": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "to": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "selector": "0x91dd7346"
+    },
+    {
+     "depth": 6,
+     "type": "CALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0xa5841194"
+    },
+    {
+     "depth": 7,
+     "type": "STATICCALL",
+     "from": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "selector": "0x70a08231"
+    },
+    {
+     "depth": 6,
+     "type": "CALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "selector": "0x36c78516"
+    },
+    {
+     "depth": 7,
+     "type": "CALL",
+     "from": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "selector": "0x23b872dd",
+     "args": [
+      "0x714feedbef41ea0123be57b72facaaf3618e8b3e",
+      "0x000000000004444c5dc75cb358380d2e3de08a90"
+     ]
+    },
+    {
+     "depth": 6,
+     "type": "CALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0x11da60b4"
+    },
+    {
+     "depth": 7,
+     "type": "STATICCALL",
+     "from": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "to": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "selector": "0x70a08231"
+    },
+    {
+     "depth": 6,
+     "type": "CALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0xf3cd914c"
+    },
+    {
+     "depth": 7,
+     "type": "CALL",
+     "from": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "to": "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
+     "selector": "0x575e24b4"
+    },
+    {
+     "depth": 8,
+     "type": "DELEGATECALL",
+     "from": "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
+     "to": "0x5f216d21b1c81346938eddc1df7e0111a0f64000",
+     "selector": "0x575e24b4"
+    },
+    {
+     "depth": 9,
+     "type": "STATICCALL",
+     "from": "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0x1e2eaeaf"
+    },
+    {
+     "depth": 7,
+     "type": "CALL",
+     "from": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "to": "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
+     "selector": "0xb47b2fb1"
+    },
+    {
+     "depth": 8,
+     "type": "DELEGATECALL",
+     "from": "0x0000113dcf4add69999fad8f20f2b63f979bfcc0",
+     "to": "0x5f216d21b1c81346938eddc1df7e0111a0f64000",
+     "selector": "0xb47b2fb1"
+    },
+    {
+     "depth": 6,
+     "type": "STATICCALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0xf135baaa"
+    },
+    {
+     "depth": 6,
+     "type": "CALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "selector": "0x0b0d9c09"
+    },
+    {
+     "depth": 7,
+     "type": "CALL",
+     "from": "0x000000000004444c5dc75cb358380d2e3de08a90",
+     "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "selector": "0xa9059cbb",
+     "args": [
+      "0x714feedbef41ea0123be57b72facaaf3618e8b3e"
+     ]
+    },
+    {
+     "depth": 8,
+     "type": "DELEGATECALL",
+     "from": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "to": "0x43506849d7c04f9138d1a2050bbf3a0c054402dd",
+     "selector": "0xa9059cbb",
+     "args": [
+      "0x714feedbef41ea0123be57b72facaaf3618e8b3e"
+     ]
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "from": "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+     "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "selector": "0x70a08231"
+    },
+    {
+     "depth": 5,
+     "type": "DELEGATECALL",
+     "from": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "to": "0x43506849d7c04f9138d1a2050bbf3a0c054402dd",
+     "selector": "0x70a08231"
+    }
+   ]
+  }
+ ]
+}

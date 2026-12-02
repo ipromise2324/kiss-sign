@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>uniswap/swap 報告</title>
+<style>
+:root{
+  --bg:#0b0c0e; --sunk:#08090a; --hover:#121317; --pop:#1a1c20; --line:#212328; --line2:#30333a;
+  --fg:#eceef0; --fg2:#b0b4ba; --fg3:#8a8f97;
+  --ok:#4cb782; --warn:#eda152; --bad:#ec6a5e;
+  --shadow:rgb(4 5 8 / .55);
+  --r:6px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --t-body:16px; --t-row:15px; --t-small:14px; --t-label:13px; --t-mono:14px;
+  color-scheme:dark;
+  scrollbar-color:var(--line2) transparent;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:var(--t-body);line-height:1.65;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--line2)}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{text-decoration-color:var(--fg2)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+[data-ai]{overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:var(--t-mono);color:var(--fg);border:1px solid var(--line2);border-radius:var(--r);padding:1px 4px;overflow-wrap:anywhere}
+.addr{font-family:var(--mono);font-size:var(--t-mono);letter-spacing:.01em;overflow-wrap:anywhere;color:var(--fg)}
+.addr.line{display:block;margin-top:4px}
+.num{font-variant-numeric:tabular-nums}
+.f2{color:var(--fg2)} .f3{color:var(--fg3)}
+b,strong{font-weight:590}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 120px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.i.ok{color:var(--ok)} .i.warn{color:var(--warn)} .i.bad{color:var(--bad)} .i.mute{color:var(--fg3)}
+
+.page{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 56px;align-items:start}
+.main{display:flex;flex-direction:column;gap:72px;max-width:880px;min-width:0}
+.rail{position:sticky;top:32px;font-size:var(--t-small)}
+.rail h2{font-size:var(--t-label);font-weight:590;color:var(--fg3);margin:0 0 10px;letter-spacing:.02em}
+.rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.rail a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 6px 14px;margin-left:-1px;border-left:1px solid transparent;color:var(--fg2);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.rail a:hover{color:var(--fg);border-left-color:var(--fg2)}
+.cnt{display:inline-flex;align-items:center;gap:5px;color:var(--fg3);font-variant-numeric:tabular-nums}
+.cnt .i{width:14px;height:14px}
+.tocfold{display:none}
+@media (max-width:1040px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .main{max-width:none}
+  .tocfold{display:block;margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tocfold>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:10px 0;color:var(--fg2);font-size:var(--t-small)}
+  .tocfold>summary::-webkit-details-marker{display:none}
+  .tocfold[open]>summary .chev{transform:rotate(90deg)}
+  .tocfold ol{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 16px}
+  .tocfold a{display:flex;justify-content:space-between;gap:8px;padding:6px 0;color:var(--fg2);text-decoration:none;font-size:var(--t-small)}
+}
+
+h1{font-size:30px;line-height:1.25;font-weight:590;letter-spacing:-.02em;margin:0;overflow-wrap:break-word}
+h1 .byai{vertical-align:6px}
+h1 .aiw>:first-child{margin-right:12px}
+.opid{display:block;font-family:var(--mono);font-size:var(--t-label);color:var(--fg3);margin-top:8px}
+.sub{color:var(--fg2);margin:14px 0 0;font-size:17px}
+:is(.sub,h3,.intro,.ans,.rec,.row .t,.role,.props dd) .aiw>:first-child{margin-right:8px}
+.verdict .byai{margin-left:8px}
+.checks{list-style:none;margin:28px 0 0;padding:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.checks li{display:flex;align-items:flex-start;gap:8px;font-size:var(--t-row);position:relative}
+.checks li>.i{margin-top:4px}
+.checks .n{color:var(--fg2)}
+@media (max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:18px;font-size:var(--t-row)}
+.verdict .lbl{color:var(--fg3);flex:none}
+.verdict .i{align-self:flex-start;margin-top:4px}
+.verdict .aiw>span:first-child{flex:1 1 14em}
+@media (max-width:600px){.verdict{display:grid;grid-template-columns:auto auto minmax(0,1fr);row-gap:8px}.verdict .byai{grid-column:3;justify-self:start;margin-left:0}}
+section{scroll-margin-top:24px}
+
+.byai{display:inline-block;font-size:12px;color:var(--fg2);border:1px dashed var(--fg3);border-radius:var(--r);padding:0 6px;line-height:20px;white-space:nowrap;font-weight:400;letter-spacing:0}
+.aiw{display:contents}
+.aisrc{color:var(--fg2);font-size:var(--t-small)}
+
+.tip{position:relative;display:inline-flex;cursor:help;color:var(--fg3)}
+.tip:hover,.tip:focus-visible{color:var(--fg)}
+.tip .bub{position:absolute;left:-8px;top:calc(100% + 8px);width:max-content;max-width:min(320px,calc(100vw - 48px));background:var(--pop);border:1px solid var(--line2);color:var(--fg);font-size:var(--t-small);line-height:1.55;padding:9px 12px;border-radius:var(--r);box-shadow:0 6px 14px var(--shadow);opacity:0;visibility:hidden;transition:opacity .12s ease-out,visibility 0s linear .12s;z-index:5;pointer-events:none;font-weight:400;letter-spacing:0}
+.tip:hover .bub{opacity:1;visibility:visible;transition:opacity .12s ease-out .25s,visibility 0s linear .25s}
+.tip:focus-visible .bub{opacity:1;visibility:visible;transition:none}
+.checks .tip{position:static}
+.checks .tip .bub{left:-8px;max-width:calc(100% + 16px)}
+.checks li>.tip{align-self:center}
+.checks li>.tip>.i{margin-top:0;vertical-align:0}
+@media (max-width:600px){.tip{position:static}.tip .bub{left:0;max-width:calc(100vw - 40px)}}
+
+section{border-top:1px solid var(--line2);padding-top:28px}
+section>h2 .tip{align-self:center}
+section>h2{font-size:22px;font-weight:590;letter-spacing:-.012em;margin:0 0 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+section>h2 .c{font-weight:400;font-size:var(--t-small);color:var(--fg3);letter-spacing:0}
+.lead{color:var(--fg3);font-size:var(--t-small);margin:0 0 20px}
+.lead.keylead{margin-top:12px}
+.intro{color:var(--fg2);margin:0 0 20px}
+h3{font-size:16px;font-weight:590;margin:36px 0 10px}
+
+.props{margin:0;font-size:var(--t-row);border-top:1px solid var(--line)}
+.props>div{display:grid;grid-template-columns:minmax(140px,24%) minmax(0,1fr) fit-content(45%);gap:0 20px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.props dt,.props dd{margin:0}
+.props dt{color:var(--fg2)}
+.props dd.src{text-align:right;font-size:var(--t-small);color:var(--fg3)}
+.props .sub2{display:block;font-size:var(--t-small);color:var(--fg3);margin-top:2px}
+.props .pos{color:var(--ok)}
+@media (max-width:600px){.props>div{grid-template-columns:minmax(0,1fr) fit-content(55%)}.props dt{grid-column:1/-1}}
+.props.two>div{grid-template-columns:minmax(140px,24%) minmax(0,1fr)}
+.nest{margin:10px 0 0;border-left:1px solid var(--line2);padding-left:16px}
+.nest.flat{margin-top:0}
+.nest{display:grid;grid-template-columns:minmax(96px,max-content) minmax(0,1fr);gap:0 16px}
+.nest>div{display:contents}
+.nest dt,.nest dd{padding:5px 0}
+.nest dt{color:var(--fg2)}
+.srcline{font-size:var(--t-small);color:var(--fg3);margin:12px 0 0}
+.request{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--fg3)}
+.request figcaption{font-size:var(--t-small);color:var(--fg3)}
+.request blockquote{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.srcline a{color:var(--fg2)}
+@media (max-width:600px){.props.two>div{grid-template-columns:minmax(0,1fr)}.nest{grid-template-columns:minmax(0,1fr)}.nest dd{padding-top:0}}
+
+.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)}
+.diagram svg{display:block;width:100%;min-width:660px;height:auto}
+svg .life{stroke:var(--line2);stroke-dasharray:2 4}
+svg .node{fill:var(--hover);stroke:var(--line2)}
+svg .nodet{fill:var(--fg);font:590 14px var(--sans)}
+svg .nodes{fill:var(--fg3);font:12.5px var(--sans)}
+svg .call{stroke:var(--fg);stroke-width:1.4;fill:none}
+svg .inner{stroke:var(--fg3);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+svg .inner.seen{stroke:var(--fg2);stroke-dasharray:none}
+svg .nested{stroke:var(--fg2);stroke-width:1.2;fill:none}
+svg .gain{stroke:var(--ok);stroke-width:1.4;fill:none}
+svg .ah{fill:var(--fg)}
+svg .fn{fill:var(--fg);font:400 14px var(--mono)}
+svg .no{fill:var(--fg3);font:400 14px var(--mono)}
+svg .cap{margin:0;display:flex;align-items:flex-start;gap:8px;padding-top:2px;color:var(--fg2);font:14px/20px var(--sans)}
+svg .cap code{font-size:13px;padding:2px 6px;white-space:nowrap}
+.mark{font-size:17px} .mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)}
+svg .capg{fill:var(--ok);font:590 14px var(--sans)}
+svg .bar{fill:var(--line2)} svg .bar.last{fill:var(--fg2)}
+svg .barna{fill:none;stroke:var(--fg3);stroke-dasharray:3 3}
+svg .axis{stroke:var(--line2)}
+svg .tick{fill:var(--fg3);font:12px var(--sans)}
+.chart svg{min-width:0}
+@media (max-width:600px){.chart .tick{font-size:18px}.chart .thin{display:none}}
+.legend{list-style:none;margin:10px 0 14px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:var(--t-small);color:var(--fg2)}
+.scrollhint{display:none;font-size:var(--t-label);color:var(--fg3);margin-top:6px}
+@media (max-width:700px){.scrollhint{display:block}}
+
+.deciders{margin:36px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.deciders h3{margin:0 0 10px;font-size:var(--t-small);color:var(--fg2)}
+.deciders dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.deciders .grp{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 16px;align-items:start}
+.deciders .gh{font-size:var(--t-small);line-height:24px;color:var(--fg);font-weight:590}
+.deciders .defs{margin:0;display:flex;flex-direction:column;gap:6px}
+.deciders .defs>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 14px;align-items:start;font-size:var(--t-small);line-height:24px;color:var(--fg2)}
+.deciders .who{justify-self:start}
+@media (max-width:560px){.deciders .grp{grid-template-columns:minmax(0,1fr)}}
+.cb{margin-top:40px}
+.callh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.callh .no{font-family:var(--mono);color:var(--fg3);font-size:var(--t-row)}
+.callh .fnn{font-family:var(--mono);font-size:16px;font-weight:590;overflow-wrap:anywhere}
+.callh .fnn .ct{color:var(--fg2);font-weight:400}
+.callh .sel{font-family:var(--mono);font-size:var(--t-label);color:var(--fg3)}
+.callh .what{font-size:16px;font-weight:590}
+.sends{font-size:var(--t-row);color:var(--fg2);padding:10px 0;border-bottom:1px solid var(--line)}
+.doc{display:flex;gap:8px;align-items:flex-start;font-size:var(--t-small);color:var(--fg2);margin-top:4px}
+.doc>.i{width:14px;height:14px;margin-top:3px}
+.cdoc{padding:10px 0;border-bottom:1px solid var(--line)}
+.cdoc .doc{margin-top:0}
+.arg{display:grid;grid-template-columns:248px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.arg .nm{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.arg .pn{font-family:var(--mono);font-size:var(--t-mono);color:var(--fg);overflow-wrap:anywhere}
+.arg .val{min-width:0}
+.arg .mid{margin-top:6px;font-size:var(--t-small);color:var(--fg3)}
+.arg .mid .addr{font-size:13px;color:var(--fg2)}
+.arg .raw{font-family:var(--mono);font-size:var(--t-mono);color:var(--fg);overflow-wrap:anywhere;line-height:1.5}
+.arg .is{color:var(--fg);font-size:var(--t-row);margin-top:4px}
+.arg .is .f3{font-size:var(--t-small)}
+:is(.arg,.props) .ai{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:var(--t-small);color:var(--fg2);line-height:1.6}
+:is(.arg,.props) .ai .byai{flex:none}
+.props>div>.ai{grid-column:1/-1;margin-top:6px}
+.who{display:inline-flex;align-items:center;font-size:var(--t-label);line-height:22px;padding:0 8px;border-radius:var(--r);border:1px solid var(--line2);color:var(--fg3);white-space:nowrap}
+.who.you{color:var(--fg);border-color:var(--fg2);font-weight:590}
+.who.app{color:var(--warn);border-color:rgb(237 161 82 / .45)}
+.arg .who{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.parts{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:0;margin-top:12px;border-left:1px solid var(--line2);padding-left:12px}
+.plabel{grid-column:1/-1;font-size:var(--t-small);color:var(--fg2);padding:2px 0 8px}
+.part{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.part:first-child,.plabel+.part{border-top:0;padding-top:2px}
+.part .pn{font-family:var(--mono);font-size:var(--t-small);color:var(--fg2);overflow-wrap:anywhere}
+.part .pchips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px;font-family:var(--sans)}
+.part .raw{font-size:var(--t-small)}
+.part .is{font-size:var(--t-small)}
+.part .ai{margin-top:4px}
+details.fixed>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--fg2);font-size:var(--t-small)}
+details.fixed>summary::-webkit-details-marker{display:none}
+details.fixed>summary:hover{color:var(--fg)}
+details.fixed[open]>summary .chev{transform:rotate(90deg)}
+.parts>details.fixed{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.parts>details.fixed[open]::details-content{display:contents}
+.parts>details.fixed>summary{grid-column:1/-1;padding:10px 0;border-bottom:0;border-top:1px solid var(--line)}
+.parts>details.fixed:first-child>summary,.plabel+details.fixed>summary{border-top:0;padding-top:2px}
+@media (max-width:720px){
+  .arg{grid-template-columns:minmax(0,1fr)}
+  .arg .nm{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+}
+
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 8px 16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.row:hover,.ad:hover{background:var(--hover)}
+.row .i{margin-top:4px}
+.row .t{font-weight:590;font-size:var(--t-body)}
+.row .t .grade{font-weight:400;font-size:var(--t-label);color:var(--fg3);margin-right:10px;padding-right:10px;border-right:1px solid var(--line2);vertical-align:1px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row .meta{font-size:var(--t-row);color:var(--fg2);margin-top:6px}
+.row .meta a{margin-left:8px;color:var(--fg2)}
+.row .rec{font-size:var(--t-row);margin-top:8px}
+.row .rec .lbl{color:var(--fg3);margin-right:8px}
+details.more>summary{cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;margin-top:6px;color:var(--fg3);font-size:var(--t-small)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:hover{color:var(--fg)}
+details.more[open]>summary .chev{transform:rotate(90deg)}
+
+.ad{scroll-margin-top:24px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;padding:16px 8px 16px 0;border-bottom:1px solid var(--line)}
+.ad .i{margin-top:4px}
+.ad .nm{font-weight:590}
+.ad .role{color:var(--fg3);font-size:var(--t-small);margin-left:10px}
+.ad .conf{margin-left:10px}
+.ad .reviewed{margin-left:10px;color:var(--fg2)}
+.ad .body{grid-column:2;display:flex;flex-direction:column;gap:8px}
+.srcs{display:flex;flex-direction:column;gap:6px;font-size:var(--t-row)}
+.src{display:flex;flex-direction:column;gap:4px}
+.srcrow{display:flex;gap:8px;align-items:flex-start}
+.ad .srcrow>.i{width:14px;height:14px;margin-top:5px}
+.site{display:flex;gap:6px;align-items:flex-start;padding-left:22px;font-size:var(--t-small);color:var(--fg2)}
+.ad .site .i{width:14px;height:14px;margin-top:3px;flex:none}
+.src .why{padding-left:22px;font-size:var(--t-small);color:var(--fg2)}
+.src .site+.why{padding-left:42px}
+.aisrcs{font-size:var(--t-row);padding-top:8px;border-top:1px solid var(--line)}
+.aisrcs>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;font-size:var(--t-small);color:var(--fg3)}
+.aisrcs>summary::-webkit-details-marker{display:none}
+.aisrcs>summary:hover{color:var(--fg)}
+.aisrcs[open]>summary .chev{transform:rotate(90deg)}
+.aisrcs>div{margin-top:6px;overflow-wrap:anywhere}
+.aisrcs .byai{margin-right:8px}
+.aires{margin-left:8px;font-size:var(--t-small);color:var(--fg3)}
+.res{margin-left:10px;color:var(--fg2)}
+.confirmed{font-size:var(--t-small);color:var(--fg2)}
+details.fold{border-bottom:1px solid var(--line)}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 0;color:var(--fg2);font-size:var(--t-row)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{color:var(--fg)}
+.chev{color:var(--fg3);transition:transform .15s ease-out}
+details.fold[open]>summary .chev{transform:rotate(90deg)}
+details.fold .ad:last-child{border-bottom:0}
+
+.warnline{display:flex;gap:10px;font-size:var(--t-row);color:var(--fg2);margin-top:14px}
+.ans{margin:0 0 10px;color:var(--fg2)}
+.ans b{color:var(--fg)}
+.cap{margin:8px 0 0;font-size:var(--t-small);color:var(--fg3)}
+.lm{color:var(--warn)}
+.sh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:var(--t-small);color:var(--fg2);margin-top:18px}
+.sc{overflow-x:auto;margin:12px 0 8px}
+.pt2{border-collapse:collapse;width:100%;font-size:var(--t-small);font-variant-numeric:tabular-nums}
+.pt2 th{font-size:var(--t-label);font-weight:400;color:var(--fg3);text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--line2);white-space:nowrap}
+.pt2 td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg2)}
+.pt2 td.what{min-width:200px;color:var(--fg);overflow-wrap:anywhere}
+.pt2 .n{text-align:right}
+.pt2 th{vertical-align:bottom}
+.pt2 th.n{white-space:normal}
+.pt2 td.nw{white-space:nowrap}
+.pt2 td.v{color:var(--fg);font-weight:590}
+.pt2 .tx{min-width:104px}
+@media (max-width:760px){
+  .pt2,.pt2 tbody,.pt2 tr{display:block}
+  .pt2 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pt2 tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .pt2 td,.pt2 td.n{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;padding:3px 0;border-bottom:0;text-align:left}
+  .pt2 td::before{content:attr(data-label);font-size:var(--t-label);font-weight:400;color:var(--fg3)}
+  .pt2 td.nw{white-space:normal}
+  .pt2 td.what{min-width:0}
+}
+@media (max-width:600px){.pg{grid-template-columns:minmax(0,1fr);padding-left:0}}
+.warnline .i{margin-top:4px;color:var(--fg3)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
+ol.steps>li{display:grid;grid-template-columns:32px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line);counter-increment:s}
+ol.steps>li::before{content:counter(s) ".";font-family:var(--mono);color:var(--fg3);font-size:var(--t-row)}
+.cmd{margin:10px 0 0;padding:10px 12px;background:var(--sunk);border:1px solid var(--line2);border-radius:var(--r);overflow-x:auto}
+.cmd code{border:0;padding:0;white-space:pre}
+.then{margin:8px 0 0;font-size:var(--t-row);color:var(--fg2)}
+.hash{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-size:var(--t-row);margin-top:10px}
+.hash span:nth-child(odd){color:var(--fg3)}
+.auto ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:var(--t-row);color:var(--fg2)}
+.auto li{display:flex;gap:10px;align-items:baseline}
+.auto li .i{width:14px;height:14px;color:var(--fg3);align-self:center}
+.ut{border-collapse:collapse;width:100%;margin:16px 0 12px;font-size:var(--t-row)}
+.ut th,.ut td{padding:9px 0;border-bottom:1px solid var(--line);font-weight:400;text-align:left;color:var(--fg2)}
+.ut thead th{font-size:var(--t-label);color:var(--fg3);border-bottom-color:var(--line2)}
+.ut th+td,.ut th+th{text-align:right;font-variant-numeric:tabular-nums}
+.ut tfoot th,.ut tfoot td{color:var(--fg);font-weight:590;border-bottom:0}
+.foot{font-size:var(--t-small);color:var(--fg3);border-top:1px solid var(--line);padding-top:16px}
+.foot code{border:0;padding:0;font-size:13px;color:var(--fg2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path style="stroke:var(--bg)" d="M5 8.2l2 2 4-4.4" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.6v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.1" r=".95" fill="currentColor"/></symbol>
+  <symbol id="bad" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path style="stroke:var(--bg)" d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="ask" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.6 1.9"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".9" fill="currentColor"/></symbol>
+  <symbol id="na" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8h5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+<div class="page">
+
+<nav class="rail" aria-label="目錄">
+  <h2>目錄</h2>
+  <ol><li><a href="#review">待確認 <span class="cnt" data-state="ask"><svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>4</span></a></li><li><a href="#flow">流程 <span class="cnt">3 個呼叫</span></a></li><li><a href="#protocol-uniswap-v4">uniswap-v4</a></li><li><a href="#wallet">錢包顯示</a></li><li><a href="#addresses">地址 <span class="cnt">6 + 4</span></a></li><li><a href="#past">過去交易</a></li><li><a href="#next">下一步</a></li><li><a href="#usage">AI 用量</a></li></ol>
+</nav>
+
+<div class="main">
+
+<header>
+  <figure class="request"><figcaption>你的要求（建立這個模板時，原文）</figcaption><blockquote>I want to swap USDT to USDC on Uniswap. build me the template and its report
+
+Answers to the AI&#39;s questions:
+- the route is the Uniswap v4 USDC/USDT pool with the StablePair hook
+- I accept that hook being upgradeable (an upgrade makes verify refuse until re-reviewed)
+- few Safe test transactions is acceptable, ship with what exists</blockquote></figure>
+  <h1><span class="aiw" data-ai><span>在 Uniswap v4 的 StablePair 池子把 USDT 換成 USDC，先做授權</span><span class="byai">AI 研究</span></span></h1>
+  <span class="opid">uniswap/swap</span>
+  <p class="sub"><span class="aiw" data-ai><span>用 Universal Router v2.1.2，在 Uniswap v4 的 USDC/USDT StablePair 池子剛好賣出你填的 USDT 數量，至少換回你填的 USDC 最低值，付給 Safe。之前先讓 Permit2 可以動用無上限的 USDT，並讓 router 透過 Permit2 動用 USDT 30 天，這兩步你的 Safe 還沒做過。其他池子、路徑或 router 都會被拒絕。</span><span class="byai">AI 研究</span></span></p>
+  <ul class="checks">
+    <li data-state="ok" data-line="sources"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>交易地址 <span class="n num">6 / 6</span>
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t1"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t1" role="tooltip">6 個地址都至少在 2 個地方確認：官方頁（GitHub 上的檔案算它的 GitHub 組織，跟文件網站是不同的地方）、協議 API、CoinGecko、登記工廠（連同它的檢查問到的其他合約）、Immunefi 漏洞賞金範圍、釘選的 SDK 套件或共用的部署者列出同一個地址。</span></span></li>
+    <li data-state="ok" data-line="reference"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>參考地址 <span class="n num">4 / 4</span>
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t2"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t2" role="tooltip">4 個參考地址只需 1 個地方確認：交易不會碰到它們，card new 只從它們讀一個數字，由你確認。價格來源錯了會壓低最少收到的數量，只有這組代幣有池子時才會拿池子的平均價格比對。</span></span></li>
+    <li data-state="ok" data-line="abi"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>原始碼驗證 <span class="n num">8 / 8</span>
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t3"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t3" role="tooltip">Etherscan 上驗證的原始碼用固定版本的編譯器重新編譯，跟鏈上的程式碼一模一樣，所以解碼交易用的函式定義確實屬於這些合約。usdc、usdt、chainlink-usdc-usd、chainlink-usdt-usd 重新編譯後只有 metadata hash 跟鏈上不同，所以函式選擇器和參數型別有證明，算通過；參數名稱沒有證明。uniswap-v4-pool-manager、stable-pair-hook 沒有呼叫直接打到，也不用它的函式定義解碼，所以沒有證明，不算在內；它跑的程式碼在「合約沒被換掉」比對。</span></span></li>
+    <li data-state="ok" data-line="code"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>合約沒被換掉 <span class="n num">10 / 10</span>
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t4"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t4" role="tooltip">每次簽名都確認卡片用到的每個合約還是研究時那份程式碼。被升級或換掉就擋下。chainlink-usdc-usd、chainlink-usdt-usd、uniswap-v3-factory、uniswap-v3-usdc-usdt-100 簽名時不碰，只有報告比對它的程式碼。uniswap-v4-pool-manager、stable-pair-hook 沒有 ABI 證明比對它今天的程式碼，報告另外在最新區塊讀它跑的程式碼，跟 code pin 現在那一份比對。</span></span></li>
+    <li data-state="ok" data-line="params"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>參數保護 <span class="n num">1 / 1</span>
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t5"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t5" role="tooltip">程式把 1 筆測試交易的每個綁定參數逐一改掉，都要變成 MISMATCH；不限的參數換成別的值，結果要跟原本一樣。</span></span></li>
+    <li data-state="ok" data-line="trace"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>呼叫追蹤 <span class="n num">2 / 2</span>
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t6"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t6" role="tooltip">程式在過去交易的呼叫追蹤裡找 AI 寫的每條流程線，也確認每筆動到錢的內部呼叫都有模板或流程線說明；2 項裡 2 項通過。追蹤只來自 drpc，其中代幣的轉帳和授權都跟兩家節點都同意的收據核對過。</span></span></li>
+    <li data-state="ok" data-line="providers"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>雙節點比對
+      <span class="tip" tabindex="0" aria-label="說明" aria-describedby="t7"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t7" role="tooltip">鏈上資料都同時問兩家節點，答案不一樣就不給結果。研究時有三種資料只有一個來源，都不會影響判定：過去交易的呼叫追蹤（drpc）、搜尋過去交易（Alchemy 或 Etherscan 找到的都算，找事件只用 Etherscan），和金庫曾經收過份額的地址名單（Alchemy，每個地址的餘額仍問兩家）。</span></span></li>
+  </ul>
+  <div class="verdict" data-state="ok"><span class="lbl">建議</span><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span class="aiw" data-ai><span>會留下兩個給 Uniswap 合約的 USDT 授權，池子的 hook 可由 Uniswap 治理升級。</span><span class="byai">AI 研究：要小心</span></span></div>
+  <details class="tocfold"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>目錄</summary>
+    <ol><li><a href="#review">待確認 <span class="cnt" data-state="ask"><svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>4</span></a></li><li><a href="#flow">流程 <span class="cnt">3 個呼叫</span></a></li><li><a href="#protocol-uniswap-v4">uniswap-v4</a></li><li><a href="#wallet">錢包顯示</a></li><li><a href="#addresses">地址 <span class="cnt">6 + 4</span></a></li><li><a href="#past">過去交易</a></li><li><a href="#next">下一步</a></li><li><a href="#usage">AI 用量</a></li></ol>
+  </details>
+</header>
+
+<section id="review">
+  <h2>待確認 <span class="c"> <span class="cnt" data-state="ask"><svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>4</span></span></h2>
+  <p class="lead">每一項 AI 都先查過，附上建議。</p>
+  <div class="rows">
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>路徑：Uniswap app 在一個 MultiSend 裡送出給 Permit2 的 USDT 授權、給 Universal Router v2.1.2 的 Permit2 授權，以及它的 execute；Uniswap API 預設走 v2.1.2。</span><span class="byai">AI 研究</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>細節</summary>
+          <div class="rec"><span class="aiw" data-ai><span>2026-12-02 你的 Safe 兩個授權都沒有。 <a class="aisrc" href="https://developers.uniswap.org/docs/changelog/completed-notifications/sunset-of-universal-router-2-0-and-2-1-1">來源 1</a> <a class="aisrc" href="https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9">來源 2</a></span><span class="byai">AI 研究</span></span></div>
+          <div class="rec"><span class="lbl">建議</span><span class="aiw" data-ai><span>走其他池子、多跳路徑或其他 router 的兌換會得到 MISMATCH；不帶授權的也會。那時再請 AI 做那個 template。</span><span class="byai">AI 研究</span></span></div>
+        </details></div>
+    </div>
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>兌換後會留下兩個 USDT 授權：給 Permit2 的無上限授權，以及 Permit2 裡給 router 的 2^160-1、30 天。</span><span class="byai">AI 研究</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>細節</summary>
+          <div class="rec"><span class="aiw" data-ai><span>只有你的 Safe 之後自己送出的 execute 能動用它們，而那筆交易 verify 會檢查。 <a class="aisrc" href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/contracts/modules/Permit2Payments.sol">來源 1</a> <a class="aisrc" href="https://github.com/Uniswap/permit2/blob/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/src/AllowanceTransfer.sol">來源 2</a></span><span class="byai">AI 研究</span></span></div>
+          <div class="rec"><span class="lbl">建議</span><span class="aiw" data-ai><span>不再用 Uniswap 換 USDT 時，另外發一筆交易把兩個授權都設回 0。</span><span class="byai">AI 研究</span></span></div>
+        </details></div>
+    </div>
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>StablePair hook 是可升級的 proxy，管理者是 Uniswap 治理 Timelock；你已接受這點。</span><span class="byai">AI 研究</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>細節</summary>
+          <div class="rec"><span class="aiw" data-ai><span>它的權限不回傳任何數量，所以只能設定手續費。升級會改變它的 code pin，verify 會拒絕，直到重新審查。 <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md">來源 1</a> <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/src/base/BaseDynamicFeeHook.sol">來源 2</a></span><span class="byai">AI 研究</span></span></div>
+          <div class="rec"><span class="lbl">建議</span><span class="aiw" data-ai><span>verify 因 hook 程式碼改變而拒絕時，簽之前請 AI 重新研究 hook。</span><span class="byai">AI 研究</span></span></div>
+        </details></div>
+    </div>
+    <div class="row">
+      <svg class="i mute" role="img" aria-label="AI 判斷"><use href="#ask"/></svg>
+      <div><div class="t"><span class="aiw" data-ai><span>測試：這個池子太忙，每次 past-txs 搜尋只回溯 8 到 37 天，而且最多只對找到的 5,000 筆交易查發送者是不是 Safe。</span><span class="byai">AI 研究</span></span></div>
+        <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>細節</summary>
+          <div class="rec"><span class="aiw" data-ai><span>四次搜尋中有三次研究到一筆這種形狀的 Safe 交易，來自一個 Safe，就是這次的測試；搜尋池子兌換的那次也找到它，但沒有研究它。 <a class="aisrc" href="https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9">來源</a></span><span class="byai">AI 研究</span></span></div>
+          <div class="rec"><span class="lbl">建議</span><span class="aiw" data-ai><span>你自己的第一筆兌換就是第二個真實測試：對它跑 verify，逐行讀。</span><span class="byai">AI 研究</span></span></div>
+        </details></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>流程 <span class="c">3 個呼叫</span></h2>
+  <p class="lead">實線是 Safe 發出的呼叫、模板綁定的內部呼叫，和程式在過去交易裡看到的流程線；虛線是還沒核對的 AI 研究；綠線是你得到的。</p>
+  <div class="diagram">
+  <svg viewBox="0 0 1130 372" role="img" aria-labelledby="dt dd">
+    <title id="dt">交易流程</title>
+    <desc id="dd">呼叫 1：Safe 呼叫 usdt 的 approve。呼叫 2：Safe 呼叫 permit2 的 approve。呼叫 3：Safe 呼叫 universal-router-2-1-2 的 execute。結果：你得到 usdc。</desc>
+    <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+    <line class="life" x1="90" y1="58" x2="90" y2="364"/>
+    <rect class="node" x="24" y="14" width="132" height="44" rx="6"/><text class="nodet" x="90" y="34" text-anchor="middle">你的 Safe</text><text class="nodes" x="90" y="50" text-anchor="middle">發起</text>
+    <line class="life" x1="280" y1="58" x2="280" y2="364"/>
+    <rect class="node" x="214" y="14" width="132" height="44" rx="6"/><text class="nodet" x="280" y="34" text-anchor="middle">usdt</text><text class="nodes" x="280" y="50" text-anchor="middle">代幣</text>
+    <line class="life" x1="470" y1="58" x2="470" y2="364"/>
+    <rect class="node" x="404" y="14" width="132" height="44" rx="6"/><text class="nodet" x="470" y="34" text-anchor="middle">permit2</text><text class="nodes" x="470" y="50" text-anchor="middle">授權合約</text>
+    <line class="life" x1="660" y1="58" x2="660" y2="364"/>
+    <rect class="node" x="573" y="14" width="174" height="44" rx="6"/><text class="nodet" x="660" y="34" text-anchor="middle">universal-router-2-1-2</text><text class="nodes" x="660" y="50" text-anchor="middle">路由合約</text>
+    <line class="life" x1="850" y1="58" x2="850" y2="364"/>
+    <rect class="node" x="763" y="14" width="174" height="44" rx="6"/><text class="nodet" x="850" y="34" text-anchor="middle">uniswap-v4-pool-manager</text><text class="nodes" x="850" y="50" text-anchor="middle">池子管理合約</text>
+    <line class="life" x1="1040" y1="58" x2="1040" y2="364"/>
+    <rect class="node" x="974" y="14" width="132" height="44" rx="6"/><text class="nodet" x="1040" y="34" text-anchor="middle">usdc</text><text class="nodes" x="1040" y="50" text-anchor="middle">代幣</text>
+    <text class="no" x="102" y="90">1</text><text class="fn" x="120" y="90">approve</text>
+    <line class="call" x1="90" y1="104" x2="277" y2="104" marker-end="url(#head)"/>
+    <text class="no" x="102" y="142">2</text><text class="fn" x="120" y="142">approve</text>
+    <line class="call" x1="90" y1="156" x2="467" y2="156" marker-end="url(#head)"/>
+    <text class="no" x="102" y="194">3</text><text class="fn" x="120" y="194">execute</text>
+    <line class="call" x1="90" y1="208" x2="657" y2="208" marker-end="url(#head)"/>
+    <foreignObject x="292" y="229" width="838" height="24"><div class="cap" data-ai><span class="mark ok">①</span><span>Permit2 用 <code>transferFrom</code> 把 USDT 從 Safe 轉進 PoolManager，用的是第 1、2 個呼叫給的授權</span></div></foreignObject>
+    <line class="inner seen" x1="470" y1="256" x2="283" y2="256" marker-end="url(#head)"/>
+    <foreignObject x="698.8000000000001" y="265" width="431.19999999999993" height="44"><div class="cap" data-ai><span class="mark ok">②</span><span>PoolManager 用 <code>transfer</code> 把兌換得到的 USDC 付給 Safe</span></div></foreignObject>
+    <line class="inner seen" x1="850" y1="312" x2="1037" y2="312" marker-end="url(#head)"/>
+    <text class="capg" x="104" y="338">你得到 usdc</text>
+    <line class="gain" x1="1040" y1="348" x2="93" y2="348" marker-end="url(#head)"/>
+  </svg>
+  </div>
+  <div class="scrollhint">圖可以左右滑動，最右邊是 usdc</div>
+  <ul class="legend">
+    <li data-state="ok">兩邊都確認：程式在過去交易的呼叫追蹤裡看到這條線（<a href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/contracts/modules/Permit2Payments.sol">①</a> 1 筆中 1 筆、<a href="https://github.com/Uniswap/v4-core/blob/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/src/PoolManager.sol#L291">②</a> 1 筆中 1 筆），AI 也讀過合約原始碼；每條線旁的說明是 AI 寫的。</li>
+  </ul>
+  <p class="lead">呼叫追蹤只顯示過去交易走過的路；合約可能依當時狀態走別條路，簽名時保護你的是效果檢查。</p>
+  <div class="deciders">
+    <h3>每個值由誰決定</h3>
+    <dl>
+      <div class="grp"><dt class="gh">你</dt><dd class="defs">
+        <div><span class="who you">你填</span><span>每次簽名你自己填。</span></div>
+        <div><span class="who you">你選</span><span>每次簽名你從清單裡選。</span></div></dd></div>
+      <div class="grp"><dt class="gh">kiss-sign</dt><dd class="defs">
+        <div><span class="who">程式算</span><span>card new 每次簽名用價格來源和池子算，你核對；沒有獨立價格可用時，你自己填。</span></div>
+        <div><span class="who">固定</span><span>模板定的。改了就 MISMATCH。</span></div></dd></div>
+      <div class="grp"><dt class="gh">app</dt><dd class="defs">
+        <div><span class="who app">這裡不檢查</span><span>換成別的值，結果一樣或交易失敗。</span></div>
+        <div><span class="who app">有上限</span><span>超過上限就 MISMATCH。</span></div></dd></div>
+    </dl>
+  </div>
+  <p class="lead keylead">下面逐一列出交易的每個呼叫。每個參數都寫出由誰決定、它的值或必須符合的規則，以及它的作用。</p>
+  
+  <div class="cb">
+    <div class="callh"><span class="no">1</span><span class="fnn"><span class="ct">usdt.</span>approve</span><span class="sel">0x095ea7b3</span></div><div class="cdoc"><div class="doc" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><span class="f3">文件：</span><a href="https://github.com/ethereum/ERCs/blob/ae65e89408f387ffb47d220879925c4ab384dfc2/ERCS/erc-20.md">ERC-20 標準頁</a> <span class="f3">標準定義這個函式，不代表合約照標準做</span></span></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 個固定的值；改了任何一個都是 MISMATCH</summary>
+    <div class="arg" data-field="1.approve._spender">
+      <div class="nm"><span class="pn">_spender</span><span class="who">固定</span></div>
+      <div class="val"><div class="raw">0x000000000022D473030F116dDEE9F6B43aC78BA3</div><div class="is"><a href="#a-permit2">permit2</a></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Permit2，它持有授權，只讓 Safe 在它上面指定的 spender 拉走 USDT。</span></span></div></div>
+    </div>
+    <div class="arg" data-field="1.approve._value">
+      <div class="nm"><span class="pn">_value</span><span class="who">固定</span></div>
+      <div class="val"><div class="raw">115792089237316195423570985008687907853269984665640564039457584007913129639935</div><div class="is">固定值</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>無上限，Uniswap app 每個代幣都這樣要一次。光靠 Permit2 動不了 USDT；第二個呼叫指定誰可以。</span></span></div></div>
+    </div>
+      </details>
+  </div>
+  <div class="cb">
+    <div class="callh"><span class="no">2</span><span class="fnn"><span class="ct">permit2.</span>approve</span><span class="sel">0x87517c45</span></div><div class="cdoc"><div class="doc" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><span class="f3">文件：</span><a href="https://developers.uniswap.org/docs/protocols/permit2/concepts/allowance-transfer">developers.uniswap.org/docs/protocols/permit2/concepts</a></span></div></div>
+    <div class="arg" data-field="2.approve.token">
+      <div class="nm"><span class="pn">token</span><span class="who you">你選：代幣（sell-token）</span></div>
+      <div class="val"><div class="raw">0xdAC17F958D2ee523a2206206994597C13D831ec7</div><div class="is"><a href="#a-usdt">usdt</a> <span class="f3">你選的代幣（sell-token）</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>賣出的代幣 USDT。</span></span></div></div>
+    </div>
+    <div class="arg" data-field="2.approve.expiration">
+      <div class="nm"><span class="pn">expiration</span><span class="who app">有上限</span></div>
+      <div class="val"><div class="is">最多比區塊時間晚 30 天</div><details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>怎麼算</summary><div class="meta">剛好 2592000 秒。區塊時間：還沒執行的交易用 verify 讀到的最新區塊，已執行的用它所在的區塊；更晚就 MISMATCH。</div></details>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>router 的 Permit2 授權何時到期。app 設 30 天；上限是 verify 讀的區塊之後 30 天，更長的授權不會通過。</span></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>30 天的上限：由 AI 選定，不是協議或它的 app 定的；理由寫在上面的說明。</span></span></div></div>
+    </div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 個固定的值；改了任何一個都是 MISMATCH</summary>
+    <div class="arg" data-field="2.approve.spender">
+      <div class="nm"><span class="pn">spender</span><span class="who">固定</span></div>
+      <div class="val"><div class="raw">0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85</div><div class="is"><a href="#a-universal-router-2-1-2">universal-router-2-1-2</a></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Universal Router v2.1.2，它只能透過 Permit2 從呼叫它 execute 的人那裡拉 USDT。</span></span></div></div>
+    </div>
+    <div class="arg" data-field="2.approve.amount">
+      <div class="nm"><span class="pn">amount</span><span class="who">固定</span></div>
+      <div class="val"><div class="raw">1461501637330902918203684832716283019655932542975</div><div class="is">固定值</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>2^160-1，Permit2 的最大值，Permit2 不會扣減它；app 就是這樣授權。</span></span></div></div>
+    </div>
+      </details>
+  </div>
+  <div class="cb">
+    <div class="callh"><span class="no">3</span><span class="fnn"><span class="ct">universal-router-2-1-2.</span>execute</span><span class="sel">0x3593564c</span></div><div class="cdoc"><div class="doc" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><span class="f3">文件：</span><a href="https://developers.uniswap.org/docs/protocols/universal-router/concepts/commands">developers.uniswap.org/docs/protocols/universal-router</a></span></div></div><div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>參數後面最多放行 22 bytes：由 AI 選定，不是協議或它的 app 定的。理由：Uniswap app 會在 execute 的引數後面附上 22 bytes 的標記（unix 字樣和時間），研究過的每筆 Safe 對這個 router 的交易都有；router 的程式碼從不讀它三個引數之後的資料。</span></span></div>
+    <div class="arg" data-field="3.execute.inputs">
+      <div class="nm"><span class="pn">inputs</span></div>
+      <div class="val"><div class="is">2 項</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>每個指令一個輸入，依序。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">[0]</div><div><div class="is"><code>V4_SWAP</code> 的參數</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>V4_SWAP 的輸入：v4 動作清單，每個動作一組參數。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">params</div><div><div class="is">3 項</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>三個動作的參數，依序。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">[0]</div><div><div class="is"><code>SETTLE</code> 的參數</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SETTLE：付給 pool manager 兌換欠的 USDT。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">currency<div class="pchips"><span class="who you">你選：代幣（sell-token）</span></div></div><div><div class="raw">0xdAC17F958D2ee523a2206206994597C13D831ec7</div><div class="is"><a href="#a-usdt">usdt</a> <span class="f3">你選的代幣（sell-token）</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>付出的代幣 USDT。</span></span></div></div></div>
+        <div class="part"><div class="pn">amount<div class="pchips"><span class="who you">你填：金額</span></div></div><div><div class="is">你填的金額 <span class="f3">卡片記著這個值，交易裡不同就 MISMATCH</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>剛好是你賣出的數量。</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>1 個固定的值；改了任何一個都是 MISMATCH</summary>
+        <div class="part"><div class="pn">payerIsUser<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">true</div><div class="is">固定為 true</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>true：router 透過 Permit2 從 Safe（execute 的呼叫者）拉 USDT。</span></span></div></div></div>
+      </details>
+      </div></div>
+        <div class="part"><div class="pn">[1]</div><div><div class="is"><code>SWAP_EXACT_IN_SINGLE</code> 的參數</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SWAP_EXACT_IN_SINGLE：在一個池子賣出確定的數量。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">params</div><div><div class="is">6 個部分</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>兌換參數：哪個池子、哪個方向、投入多少、最少拿回多少。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">poolKey</div><div><div class="is">5 個部分</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>池子的 key；這五個值算出池子 id 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">currency0<div class="pchips"><span class="who you">你選：代幣（buy-token）</span></div></div><div><div class="raw">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div><div class="is"><a href="#a-usdc">usdc</a> <span class="f3">你選的代幣（buy-token）</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>USDC，這對代幣中地址較小的。</span></span></div></div></div>
+        <div class="part"><div class="pn">currency1<div class="pchips"><span class="who you">你選：代幣（sell-token）</span></div></div><div><div class="raw">0xdAC17F958D2ee523a2206206994597C13D831ec7</div><div class="is"><a href="#a-usdt">usdt</a> <span class="f3">你選的代幣（sell-token）</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>USDT，地址較大的。</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>3 個固定的值；改了任何一個都是 MISMATCH</summary>
+        <div class="part"><div class="pn">fee<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">8388608</div><div class="is">固定為 8388608</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>0x800000，動態手續費旗標：每次兌換的手續費由 hook 決定。</span></span></div></div></div>
+        <div class="part"><div class="pn">tickSpacing<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">1</div><div class="is">固定為 1</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>1，StablePair 池子的 tick spacing。</span></span></div></div></div>
+        <div class="part"><div class="pn">hooks<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0</div><div class="is"><a href="#a-stable-pair-hook">stable-pair-hook</a></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>StablePair hook；和另外四個值一起固定成這一個池子。</span></span></div></div></div>
+      </details>
+      </div></div>
+        <div class="part"><div class="pn">amountIn<div class="pchips"><span class="who you">你填：金額</span></div></div><div><div class="is">你填的金額 <span class="f3">卡片記著這個值，交易裡不同就 MISMATCH</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>剛好是你賣出的數量。</span></span></div></div></div>
+        <div class="part"><div class="pn">amountOutMinimum<div class="pchips"><span class="who">程式算：最少收到的數量</span></div></div><div><div class="is">至少程式算的最少收到的數量 <span class="f3">比這個少就 MISMATCH；<a href="#next-min-buy">這份報告裡 card new 怎麼填</a></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>兌換拿回的 USDC 少於這個值時 router 會 revert；它必須至少是你的最低值。</span></span></div></div></div>
+        <div class="part"><div class="pn">minHopPriceX36<div class="pchips"><span class="who app">這裡不檢查</span></div></div><div><div class="is">每筆不同 <span class="f3">只有效果檢查限制它，而且只透過卡片的數量規則：Safe 給出和收到的數量仍符合這些規則的值都會通過，即使 Safe 因此收到得比較少。測試看到的：換成別的值測過，結果不變或交易失敗</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>router 兌換後檢查的可選價格下限；0 代表不檢查，任何值都只會讓兌換 revert。</span></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>模板為什麼不檢查它：兌換價格的下限（乘以 1e36），router 在兌換後檢查；app 送 0，代表不檢查。任何值都只會讓兌換 revert；收到的數量由 amountOutMinimum 把關，它綁定你的最低值。</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 個固定的值；改了任何一個都是 MISMATCH</summary>
+        <div class="part"><div class="pn">zeroForOne<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">false</div><div class="is">固定為 false</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>false：賣 currency1（USDT）換 currency0（USDC）。</span></span></div></div></div>
+        <div class="part"><div class="pn">hookData<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">0x</div><div class="is">固定為 0x</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>空的：傳給 hook 的資料，StablePair hook 從不讀它。</span></span></div></div></div>
+      </details>
+      </div></div>
+      </div></div>
+        <div class="part"><div class="pn">[2]</div><div><div class="is"><code>TAKE</code> 的參數</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>TAKE：付出池子欠的 USDC。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">currency<div class="pchips"><span class="who you">你選：代幣（buy-token）</span></div></div><div><div class="raw">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div><div class="is"><a href="#a-usdc">usdc</a> <span class="f3">你選的代幣（buy-token）</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>收到的代幣 USDC。</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 個固定的值；改了任何一個都是 MISMATCH</summary>
+        <div class="part"><div class="pn">recipient<div class="pchips"><span class="who">固定</span></div></div><div><div class="is">你的 Safe</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Safe。</span></span></div></div></div>
+        <div class="part"><div class="pn">amount<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">0</div><div class="is">固定為 0</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>0 代表池子欠的全部 USDC。</span></span></div></div></div>
+      </details>
+      </div></div>
+      </div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>1 個固定的值；改了任何一個都是 MISMATCH</summary>
+        <div class="part"><div class="pn">actions<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">0x0b060e</div><div class="is">固定為 0x0b060e</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SETTLE（0x0b）、SWAP_EXACT_IN_SINGLE（0x06）、TAKE（0x0e）：付款、在一個池子兌換、取出。</span></span></div></div></div>
+      </details>
+      </div></div>
+        <div class="part"><div class="pn">[1]</div><div><div class="is"><code>SWEEP</code> 的參數</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>SWEEP 的輸入：把 router 裡剩下的 USDC 送給 Safe。</span></span></div></div>
+      <div class="parts">
+        <div class="part"><div class="pn">token<div class="pchips"><span class="who you">你選：代幣（buy-token）</span></div></div><div><div class="raw">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div><div class="is"><a href="#a-usdc">usdc</a> <span class="f3">你選的代幣（buy-token）</span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>USDC。</span></span></div></div></div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>2 個固定的值；改了任何一個都是 MISMATCH</summary>
+        <div class="part"><div class="pn">recipient<div class="pchips"><span class="who">固定</span></div></div><div><div class="is">你的 Safe</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>Safe。</span></span></div></div></div>
+        <div class="part"><div class="pn">amountMin<div class="pchips"><span class="who">固定</span></div></div><div><div class="raw">0</div><div class="is">固定為 0</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>0：router 通常沒有餘額，因為 TAKE 直接付給 Safe。</span></span></div></div></div>
+      </details>
+      </div></div>
+      </div>
+    </div>
+    <div class="arg" data-field="3.execute.deadline">
+      <div class="nm"><span class="pn">deadline</span><span class="who app">有上限</span></div>
+      <div class="val"><div class="is">最多比區塊時間晚 30 分鐘</div><details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>怎麼算</summary><div class="meta">剛好 1800 秒。區塊時間：還沒執行的交易用 verify 讀到的最新區塊，已執行的用它所在的區塊；更晚就 MISMATCH。</div></details>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>過了這個時間 router 會 revert。app 設 30 分鐘；上限是 verify 讀的區塊之後 30 分鐘。</span></span></div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>30 分鐘的上限：由 AI 選定，不是協議或它的 app 定的；理由寫在上面的說明。</span></span></div></div>
+    </div>
+      <details class="fixed"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>1 個固定的值；改了任何一個都是 MISMATCH</summary>
+    <div class="arg" data-field="3.execute.commands">
+      <div class="nm"><span class="pn">commands</span><span class="who">固定</span></div>
+      <div class="val"><div class="raw">0x1004</div><div class="is">固定為 0x1004</div>
+        <div class="ai"><span class="aiw" data-ai><span class="byai">AI</span><span>兩個 router 指令：V4_SWAP（0x10），然後 SWEEP（0x04）。其他指令組合都會被拒絕。</span></span></div></div>
+    </div>
+      </details>
+  </div>
+  <h3>交易後</h3>
+  <dl class="props">
+    <div><dt>Safe 的 usdt</dt><dd class="">你填的金額</dd><dd class="src">剛好你填的金額</dd></div>
+    <div><dt>Safe 的 usdc</dt><dd class="pos">至少程式算的最少收到的數量</dd><dd class="src">收到的不能少於程式算的最少收到的數量；<a href="#next-min-buy">這份報告裡 card new 怎麼填</a></dd></div>
+    <div><dt>給 <a href="#a-permit2">permit2</a> 的 usdt 授權</dt><dd class="">可以留著，不限數量</dd><dd class="src">登記資料說明為什麼這個合約可以留著授權</dd></div>
+    <div><dt>透過 Permit2 給 <a href="#a-universal-router-2-1-2">universal-router-2-1-2</a> 的 usdt 授權</dt><dd class="">可以留著，不限數量</dd><dd class="src">到期時間記在 Permit2 裡，verify 的網頁會顯示</dd></div>
+  </dl>
+</section>
+
+<section id="protocol-uniswap-v4">
+  <h2>uniswap-v4</h2>
+  <p class="intro"><span class="aiw" data-ai><span>Uniswap v4：一個 PoolManager 合約存放所有池子；池子可以指定一個在兌換前後執行的 hook 合約，這裡是設定手續費的 StablePair hook。</span><span class="byai">AI 研究</span></span></p>
+  <dl class="props two">
+    <div><dt>TVL</dt><dd><span><span class="num">$988.58 M</span></span><span class="sub2">Ethereum 上 <span class="num">$610.65 M</span></span></dd></div>
+    <div><dt>上線</dt><dd><span><span class="num">2025-01-29</span></span><span class="sub2">DefiLlama 開始列的日期</span></dd></div>
+    <div><dt>proxy</dt><dd><span>4 個合約</span><span class="sub2">從 code pin 讀到</span>
+      <dl class="nest">
+        <div><dt><a href="#a-permit2">permit2</a></dt><dd>不是 proxy</dd></div>
+        <div><dt><a href="#a-universal-router-2-1-2">universal-router-2-1-2</a></dt><dd>不是 proxy</dd></div>
+        <div><dt><a href="#a-uniswap-v4-pool-manager">uniswap-v4-pool-manager</a></dt><dd>不是 proxy</dd></div>
+        <div><dt><a href="#a-stable-pair-hook">stable-pair-hook</a></dt><dd>是 proxy，可以換實作</dd></div>
+      </dl></dd></div>
+    <div><dt>稽核</dt><dd><span class="aiw" data-ai><span>v4-core 由 OpenZeppelin 和 Trail of Bits 審計，另有 ABDK、Certora、Spearbit 的草稿報告；v4 periphery 和 Universal Router 由 OpenZeppelin 審計，另有 ABDK、Spearbit 草稿；Permit2 由 ABDK 和 ChainSecurity 審計；StablePair hook 由 OpenZeppelin 審計（2026 年 3 月）。報告都在各 repo 固定 commit 的 audits 資料夾。 <a class="aisrc" href="https://github.com/Uniswap/v4-core/tree/bea7f6d1c11cd5dc4f0d5151ffa37a1c239feee6/docs/security/audits">來源 1</a> <a class="aisrc" href="https://github.com/Uniswap/v4-periphery/tree/c6e4754dab11bd38c6f08ac51c3c868569e93d64/audits">來源 2</a> <a class="aisrc" href="https://github.com/Uniswap/permit2/tree/cc56ad0f3439c502c246fc5cfcc3db92bb8b7219/audits">來源 3</a> <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/docs/audits/openzeppelin-stablepair.pdf">來源 4</a></span><span class="byai">AI 研究</span></span></dd></div>
+    <div><dt>事故</dt><dd><span>0 起</span><span class="sub2">DefiLlama hacks 列在這個協議或它上層協議下的</span></dd></div>
+  </dl>
+  <p class="srcline">程式在 2026-12-02 讀 <a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://defillama.com/hacks">DefiLlama hacks</a>和鏈上。標 AI 研究的是 AI 查的。</p>
+</section>
+
+<section id="wallet">
+  <h2>錢包顯示 <span class="c">ERC-7730 描述檔</span></h2>
+  <p class="lead">這筆 Safe 交易用 MultiSend 打包 3 個呼叫，沒有描述檔解得開打包在裡面的呼叫，所以請比對裝置上的 domain hash 和 message hash，跟 <code>verify</code> 產生的頁面上的是否一樣。</p>
+  <dl class="props two">
+    <div><dt>Safe 交易（SafeTx）</dt><dd>
+      <dl class="nest flat">
+        <div><dt><code>to</code></dt><dd>官方 MultiSend，是這 8 個 Safe 部署之一：<span class="addr line">0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761</span><span class="addr line">0x998739BFdAAdde7C933B942a68053933098f9EDa</span><span class="addr line">0x40A2aCCbd92BCA938b02010E17A5b8929b49130D</span><span class="addr line">0xA1dabEF33b3B82c7814B6D82A79e50F4AC44102B</span><span class="addr line">0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526</span><span class="addr line">0x9641d764fc13c8B624c04430C7356C1C7C8102e2</span><span class="addr line">0x218543288004CD07832472D464648173c77D7eB7</span><span class="addr line">0xA83c336B20401Af773B6219BA5027174338D1836</span></dd></div>
+        <div><dt><code>value</code></dt><dd><span class="addr">0</span></dd></div>
+        <div><dt><code>operation</code></dt><dd>Delegate Call（1），呼叫官方 MultiSend</dd></div>
+        <div><dt><code>data</code></dt><dd>MultiSend 打包的呼叫，只顯示原始資料</dd></div>
+        <div><dt><code>baseGas</code></dt><dd><span class="addr">0</span></dd></div>
+        <div><dt><code>gasPrice</code></dt><dd><span class="addr">0</span></dd></div>
+        <div><dt><code>gasToken</code></dt><dd>無（零地址）</dd></div>
+        <div><dt><code>refundReceiver</code></dt><dd>無（零地址）</dd></div>
+      </dl></dd></div>
+  </dl>
+  <div class="warnline"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>你的 Safe 是 proxy：Ledger 透過 Ledger 自己的伺服器把它解析成 safe-1.3.0 或 safe-1.4.1，才用得上這些描述檔；不解析 proxy 的錢包只顯示原始資料。</span></div>
+  <div class="warnline"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>SafeTx：錢包不顯示 <code>safeTxGas</code>、<code>nonce</code>，只有 hash 涵蓋它們。</span></div>
+  <div class="warnline"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>用 Ledger 簽的話，先在 Ethereum app 的設定打開「Transaction hash」：套用描述檔時，要打開它裝置才會顯示 domain hash 和 message hash。比對這兩個 hash 才是 kiss-sign 靠的檢查，解讀看起來再對也要比。</span></div>
+</section>
+
+<section id="addresses">
+  <h2>地址 <span class="c">6 + 4 個</span><span class="tip" tabindex="0" aria-label="信心等級說明" aria-describedby="t8"><svg class="i" aria-hidden="true"><use href="#info"/></svg><span class="bub" id="t8" role="tooltip">每個地址至少要在兩個地方確認：官方頁（GitHub 上的檔案算它的 GitHub 組織，跟文件網站是不同的地方）、協議 API、CoinGecko、登記工廠（連同它的檢查問到的其他合約）、Immunefi 漏洞賞金範圍、釘選的 SDK 套件或共用的部署者列出同一個地址。高信心：沒有要你看的結果，確認的地方有官方頁，code pin 也在鏈上確認過。中信心：沒有要你看的結果，但確認的地方沒有官方頁，或少了 code pin 的確認。低信心：有結果要你看。標「–」的是那個來源沒資料，只是不算確認，不是問題；來源下面的「網站」行標「–」，不影響那個來源算不算確認。AI 補查不改變信心等級。</span></span></h2>
+  <h3>交易會碰到的地址 6 個</h3>
+  <div class="rows">
+    <div class="ad" id="a-uniswap-v4-pool-manager" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">uniswap-v4-pool-manager</span><span class="role"><span class="aiw" data-ai><span>Uniswap v4 的 PoolManager，存放所有 v4 池子代幣的唯一合約，包括 StablePair 池子</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x000000000004444c5dc75cB358380D2e3dE08A90</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x000000000004444c5dc75cb358380d2e3de08a90">部署者</a><span class="res">證明不了是誰部署</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁、developers.uniswap.org/deployments</div>
+        <div class="confirmed">沒有呼叫直接打到這個合約，所以沒有 ABI 證明。每次簽名碰到 <a href="#a-universal-router-2-1-2">universal-router-2-1-2</a> 時，程式也確認它的程式碼還是 code pin 記錄的那份。</div>
+        <details class="aisrcs" open><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 4 處 · AI 判斷：要注意</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts 固定 commit 的 deployments/1.md：Pool Manager 標題下的 Address 就是這個地址。 <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap 的 deployments 頁在 PoolManager 下的 Ethereum 列出這個地址。 <a class="aisrc" href="https://developers.uniswap.org/deployments">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap sdk-core 固定 commit 的 addresses.ts 在主網把這個地址當作 v4PoolManagerAddress。 <a class="aisrc" href="https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/sdk-core/src/addresses.ts">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 PoolManager。find-sources 無法證明它的建立：它在區塊 21688329 由 CREATE2 建立，不是 0x48E516B34A1274f49457b9C6182097796D0498Cb 的一般 CREATE。 <a class="aisrc" href="https://etherscan.io/address/0x000000000004444c5dc75cB358380D2e3dE08A90#code">來源</a></span></span><span class="aires">AI 判斷：要注意</span></div>
+        </details></div>
+    </div>
+    <details class="fold">
+      <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>另外 5 個地址都沒有要你看的結果</summary>
+    <div class="ad" id="a-usdc" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">usdc</span><span class="role"><span class="aiw" data-ai><span>你收到的代幣：Circle 發行的 USDC</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://developers.circle.com/stablecoins/usdc-contract-addresses">developers.circle.com/stablecoins</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 circle-usdc（<a href="https://defillama.com/protocol/circle-usdc">DefiLlama</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x95ba4cf87d6723ad9c0db21737d862be80e93911">部署者 0x95Ba4cF87D6723ad9C0Db21737D862bE80e93911</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁、CoinGecko</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 3 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Circle 的 USDC 合約地址頁在 Mainnet 的 Ethereum 旁列出這個地址。 <a class="aisrc" href="https://developers.circle.com/stablecoins/usdc-contract-addresses">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>CoinGecko 的 usd-coin 在 Ethereum 列出這個地址。 <a class="aisrc" href="https://www.coingecko.com/en/coins/usd-coin">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 FiatTokenProxy，建立者 0x95Ba4cF87D6723ad9C0Db21737D862bE80e93911。 <a class="aisrc" href="https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-usdt" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">usdt</span><span class="role"><span class="aiw" data-ai><span>你賣出的代幣：Tether 發行的 USDT</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0xdAC17F958D2ee523a2206206994597C13D831ec7</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://tether.to/en/supported-protocols/">tether.to/en/supported-protocols</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 tether（<a href="https://defillama.com/protocol/tether">DefiLlama</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://www.coingecko.com/en/coins/tether">CoinGecko</a></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x36928500bc1dcd7af6a2b4008875cc336b927d57">部署者 0x36928500Bc1dCd7af6a2B4008875CC336b927D57</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁、CoinGecko</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 3 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Tether 的 supported protocols 頁把這個地址列為以太坊上的 USD₮ 合約地址。 <a class="aisrc" href="https://tether.to/en/supported-protocols/">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>CoinGecko 的 tether 在 Ethereum 列出這個地址。 <a class="aisrc" href="https://www.coingecko.com/en/coins/tether">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 TetherToken，建立者 0x36928500Bc1dCd7af6a2B4008875CC336b927D57。 <a class="aisrc" href="https://etherscan.io/address/0xdAC17F958D2ee523a2206206994597C13D831ec7#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-permit2" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">permit2</span><span class="role"><span class="aiw" data-ai><span>Uniswap 的 Permit2：持有 Safe 給的 USDT 額度，只讓 Safe 在它上面指定的 spender 動用 USDT</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x000000000022D473030F116dDEE9F6B43aC78BA3</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0xd32ff78579352ca78f416120a9f68b65c410871b">部署者 0xD32Ff78579352cA78f416120A9f68b65c410871b</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁、developers.uniswap.org/deployments</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 4 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts 固定 commit 的 deployments/1.md：Permit2 標題下的 Address 就是這個地址。 <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap 的 deployments 頁在 Permit2 下的 Ethereum 列出這個地址。 <a class="aisrc" href="https://developers.uniswap.org/deployments">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>universal-router 固定 commit 的 DeployMainnet.s.sol 把 permit2 設為這個地址。 <a class="aisrc" href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/script/deployParameters/DeployMainnet.s.sol">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 Permit2，由 0xD32Ff78579352cA78f416120A9f68b65c410871b 送出的交易 0xf2f1fe96c16ee674bb7fcee166be52465a418927d124f5f1d231b36eae65d377 建立。 <a class="aisrc" href="https://etherscan.io/address/0x000000000022D473030F116dDEE9F6B43aC78BA3#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-stable-pair-hook" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">stable-pair-hook</span><span class="role"><span class="aiw" data-ai><span>Uniswap Labs 的 StablePair hook：每次兌換前設定 USDC/USDT 池子的手續費；是可升級的 proxy</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md">github.com/Uniswap/v4-hooks-public</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments">developers.uniswap.org/docs/protocols/uniswap-labs-hooks</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0xe49acc3b16c097ec88dc9352ce4cd57ab7e35b95">部署者 0xE49ACc3B16c097ec88Dc9352CE4Cd57aB7e35B95</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁、developers.uniswap.org/docs/protocols/uniswap-labs-hooks</div>
+        <div class="confirmed">沒有呼叫直接打到這個合約，所以沒有 ABI 證明。每次簽名，卡片用到它時，程式確認它的程式碼還是 code pin 記錄的那份。</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 5 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/v4-hooks-public 固定 commit 的 README：StablePairHook 的 Ethereum 列，proxy (hook) 是這個地址，implementation 0x5f216d21b1C81346938EDDc1Df7e0111A0F64000。 <a class="aisrc" href="https://github.com/Uniswap/v4-hooks-public/blob/d75a8bf5d69c5568741c1ae7973d0bc3dd27580e/README.md">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap 的 StablePair deployments 頁在 Ethereum 把這個地址列為 StablePairHook (hook)，USDC/USDT 池子 id 是 0x2b21c65d9a7dc6926ee330a1c6e5a8037fd81774f3dc066536f800128e39f634，tickSpacing 1，動態手續費。 <a class="aisrc" href="https://developers.uniswap.org/docs/protocols/uniswap-labs-hooks/stable-pair/deployments">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap 的 deployments 頁在 StablePairHook 下的 Ethereum 列出這個地址。 <a class="aisrc" href="https://developers.uniswap.org/deployments">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>PoolManager 對這個池子 id 的 Initialize 紀錄寫著這個 hook、USDC、USDT、手續費 0x800000、tickSpacing 1（區塊 25947644）。 <a class="aisrc" href="https://etherscan.io/tx/0x114c707c6d8de91faf911387766f977e8958b9b2b9dcb25c2bf21a692d6330dd#eventlog">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 ERC1967Proxy，由 0xE49ACc3B16c097ec88Dc9352CE4Cd57aB7e35B95 在交易 0x09688cef7e724472f0d822cec48fcc47ecca5ddb9365488bd0d44345f2490ff7 建立，它也建立了 StablePairHook implementation。 <a class="aisrc" href="https://etherscan.io/address/0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-universal-router-2-1-2" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">universal-router-2-1-2</span><span class="role"><span class="aiw" data-ai><span>Uniswap 的 Universal Router v2.1.2，Uniswap app 的兌換交易呼叫的合約</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts">github.com/Uniswap/sdks</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v4（<a href="https://defillama.com/protocol/uniswap-v4">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x2179a60856e37dfeaaca0ab043b931fe224b27b6">部署者 0x2179a60856E37dfeAacA0ab043B931fE224b27B6</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁 + github.com/Uniswap/sdks (github.com/uniswap)、developers.uniswap.org/deployments</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 5 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts 固定 commit 的 deployments/1.md：Universal Router (v2.1.2) 標題下的 Address 就是這個地址。 <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/50238947f2f2cbe550347e45cb4ec585599277d4/deployments/1.md">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap 的 deployments 頁在 UniversalRouter 下的 Ethereum 列出這個地址。 <a class="aisrc" href="https://developers.uniswap.org/deployments">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>universal-router 固定 commit 的 deploy-addresses/mainnet.json 稱它為 UniversalRouterV2_1_2。 <a class="aisrc" href="https://github.com/Uniswap/universal-router/blob/3be05ae044039af7610414da0ac36e4944eea566/deploy-addresses/mainnet.json">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap SDK 固定 commit 的 constants.ts 在主網把這個地址給 UniversalRouterVersion.V2_1_2。 <a class="aisrc" href="https://github.com/Uniswap/sdks/blob/74827a8ad193277ffe42a31635fd77a53f48ae71/sdks/universal-router-sdk/src/utils/constants.ts">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 UniversalRouter，由 0x2179a60856E37dfeAacA0ab043B931fE224b27B6 送出的交易 0x350510f7398242ffc778c086ae6bbe9cc744c33a04468f1a7978e54164638257 建立，Universal Router v2.0 也是它建立的。 <a class="aisrc" href="https://etherscan.io/address/0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    </details>
+  </div>
+  <h3>參考地址 4 個（不在交易裡）</h3>
+  <p class="lead">填卡片時，程式從這些地址讀價格。交易不會碰到它們。</p>
+  <div class="rows">
+    <div class="ad" id="a-uniswap-v3-usdc-usdt-100" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">uniswap-v3-usdc-usdt-100</span><span class="role"><span class="aiw" data-ai><span>Uniswap v3 USDC/USDT 0.01% 池子，card new 的第二個價格。minLiquidity 6,660,000,000,000：略低於一年內量到的最低值（壓力日），遇到同樣的壓力仍能報價。</span><span class="byai">AI 研究</span></span><span class="conf">中信心</span></span></div>
+      <div class="body"><span class="addr">0x3416cF6C708Da44DB2624D63ea0AAef7113527C6</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Factory.sol">github.com/Uniswap/v3-core</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v3（<a href="https://defillama.com/protocol/uniswap-v3">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>最新版（main）：沒列出這個地址</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://etherscan.io/address/0x1f98431c8ad98523631ae4a59f267346ea31f984">工廠</a></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x3416cf6c708da44db2624d63ea0aaef7113527c6">部署者</a><span class="res">證明不了是誰部署</span></span></span></div></div>
+        <div class="confirmed">在 1 個地方確認：工廠</div>
+        <div class="confirmed">只需 1 個地方確認：它是最少收到的數量的價格來源，card new 印出的數字由你確認。</div>
+        <details class="aisrcs" open><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 3 處 · AI 判斷：要注意</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>factory 的 getPool(USDC, USDT, 100) 回答這個地址，兩個節點一致。 <a class="aisrc" href="https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/contracts/UniswapV3Factory.sol">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>2026-12-02 跑 pool-depth --auto --min 6660000000000：平穩 38828779206544468（區塊 25546713），壓力 5248584604871476（區塊 26309913），最低 289240846653878，30 分鐘；366 天 0 天低於它。--blocks 25546713,26301108：6660026988514。 <a class="aisrc" href="https://etherscan.io/address/0x3416cF6C708Da44DB2624D63ea0AAef7113527C6">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>沒有官方頁面列出這個池子的地址；Etherscan 顯示已驗證的 UniswapV3Pool。 <a class="aisrc" href="https://etherscan.io/address/0x3416cF6C708Da44DB2624D63ea0AAef7113527C6#code">來源</a></span></span><span class="aires">AI 判斷：要注意</span></div>
+        </details></div>
+    </div>
+    <details class="fold">
+      <summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>另外 3 個地址都沒有要你看的結果</summary>
+    <div class="ad" id="a-chainlink-usdc-usd" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">chainlink-usdc-usd</span><span class="role"><span class="aiw" data-ai><span>Chainlink 的 USDC / USD 價格來源，card new 用它算最少要收到多少。</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">github.com/smartcontractkit/hardhat-chainlink</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 chainlink-requests（<a href="https://www.coingecko.com/en/coins/chainlink">CoinGecko</a>、<a href="https://github.com/smartcontractkit">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://immunefi.com/bug-bounty/chainlink/">Immunefi 漏洞賞金範圍</a><span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x536ee6348b3790ec74c21fcbe3d990066e9b8ec7">部署者 0x536Ee6348B3790EC74c21FCbe3D990066E9B8eC7</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 1 個地方確認：官方頁</div>
+        <div class="confirmed">只需 1 個地方確認：它是最少收到的數量的價格來源，card new 印出的數字由你確認。</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 3 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>smartcontractkit/hardhat-chainlink 的 DataFeeds.json：USDC / USD、鏈 1，proxyAddress 就是這個地址。 <a class="aisrc" href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Chainlink 價格來源清單（它文件載入的 vercel 主機）：USDC / USD，heartbeat 82800 秒、偏差 0.25%、8 位小數、attributeType cex_price。 <a class="aisrc" href="https://reference-data-directory.vercel.app/feeds-mainnet.json">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>鏈上 description() 回答 USDC / USD，decimals() 回答 8。Etherscan：已驗證的 EACAggregatorProxy。 <a class="aisrc" href="https://etherscan.io/address/0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-chainlink-usdt-usd" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">chainlink-usdt-usd</span><span class="role"><span class="aiw" data-ai><span>Chainlink 的 USDT / USD 價格來源，card new 用它算最少要收到多少。</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x3E7d1eAB13ad0104d2750B8863b489D65364e32D</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">github.com/smartcontractkit/hardhat-chainlink</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 chainlink-requests（<a href="https://www.coingecko.com/en/coins/chainlink">CoinGecko</a>、<a href="https://github.com/smartcontractkit">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://immunefi.com/bug-bounty/chainlink/">Immunefi 漏洞賞金範圍</a><span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x536ee6348b3790ec74c21fcbe3d990066e9b8ec7">部署者 0x536Ee6348B3790EC74c21FCbe3D990066E9B8eC7</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 1 個地方確認：官方頁</div>
+        <div class="confirmed">只需 1 個地方確認：它是最少收到的數量的價格來源，card new 印出的數字由你確認。</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 3 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>smartcontractkit/hardhat-chainlink 的 DataFeeds.json：USDT / USD、鏈 1，proxyAddress 就是這個地址。 <a class="aisrc" href="https://github.com/smartcontractkit/hardhat-chainlink/blob/f181816637778064fc2bde3c373a5ffc9a4a0790/src/registries/json/DataFeeds.json">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Chainlink 價格來源清單（它文件載入的 vercel 主機）：USDT / USD，heartbeat 86400 秒、偏差 0.25%、8 位小數、attributeType cex_price。 <a class="aisrc" href="https://reference-data-directory.vercel.app/feeds-mainnet.json">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>鏈上 description() 回答 USDT / USD，decimals() 回答 8。Etherscan：已驗證的 EACAggregatorProxy。 <a class="aisrc" href="https://etherscan.io/address/0x3E7d1eAB13ad0104d2750B8863b489D65364e32D#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    <div class="ad" id="a-uniswap-v3-factory" data-state="ok">
+      <svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg>
+      <div><span class="nm">uniswap-v3-factory</span><span class="role"><span class="aiw" data-ai><span>Uniswap v3 的 factory，用來確認 card new 讀的 USDC/USDT 池子是它建的。</span><span class="byai">AI 研究</span></span><span class="conf">高信心</span></span></div>
+      <div class="body"><span class="addr">0x1F98431c8aD98523631AE4a59f267346ea31F984</span>
+        <div class="srcs"><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://github.com/Uniswap/contracts/blob/064a8db9b34117c3abb9d7ca90ff51f91430e83d/deployments/1.md">github.com/Uniswap/contracts</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v3（<a href="https://defillama.com/protocol/uniswap-v3">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a>、<a href="https://github.com/uniswap">GitHub 驗證網域</a> 對照）</span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>最新版（main）也列這個地址</span></span></div><div class="src"><span class="srcrow" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span><a href="https://developers.uniswap.org/deployments">developers.uniswap.org/deployments</a></span></span><span class="site" data-state="ok"><svg class="i ok" role="img" aria-label="通過"><use href="#ok"/></svg><span>網站屬於 uniswap-v3（<a href="https://defillama.com/protocol/uniswap-v3">DefiLlama</a>、<a href="https://www.coingecko.com/en/coins/uniswap">CoinGecko</a> 對照）</span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span>Immunefi 漏洞賞金範圍<span class="res">沒列出這個地址</span></span></span></div><div class="src"><span class="srcrow" data-state="na"><svg class="i mute" role="img" aria-label="沒資料可比"><use href="#na"/></svg><span><a href="https://etherscan.io/address/0x6c9fc64a53c1b71fb3f9af64d1ae3a4931a5f4e9">部署者 0x6C9FC64A53c1b71FB3f9Af64d1ae3A4931A5f4E9</a><span class="res">沒有已確認的合約同一個部署者</span></span></span></div></div>
+        <div class="confirmed">在 2 個地方確認：官方頁、developers.uniswap.org/deployments</div>
+        <div class="confirmed">只需 1 個地方確認：它支援最少收到的數量的價格來源，card new 印出的數字由你確認。</div>
+        <details class="aisrcs"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>AI 補查 3 處 · AI 判斷：沒問題</summary>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap/contracts 固定 commit 的 deployments/1.md：Uniswap V3 Factory 就是這個地址。 <a class="aisrc" href="https://github.com/Uniswap/contracts/blob/064a8db9b34117c3abb9d7ca90ff51f91430e83d/deployments/1.md">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Uniswap 的 deployments 頁在 Ethereum 列出這個地址。 <a class="aisrc" href="https://developers.uniswap.org/deployments">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+          <div><span class="aiw" data-ai><span class="byai">AI</span><span>Etherscan：已驗證的 UniswapV3Factory，建立者 0x6C9FC64A53c1b71FB3f9Af64d1ae3A4931A5f4E9。 <a class="aisrc" href="https://etherscan.io/address/0x1F98431c8aD98523631AE4a59f267346ea31F984#code">來源</a></span></span><span class="aires">AI 判斷：沒問題</span></div>
+        </details></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section id="past">
+  <h2>過去交易</h2>
+  <h3>1. 這個模板的交易以前成功過嗎？</h3>
+  <p class="ans"><b>成功過，1 個 Safe 一共做過 1 次。</b> EOA：33 次，來自 33 個地址，各自送模板的一個呼叫。最近一次是 2026-12-01。全部成功執行。最近 3 筆：<a href="https://etherscan.io/tx/0x0e9bb752320cdb2e40917623765e304c6242fe679f72e745a2697a8b81aceff9">0x0e9bb752…</a> <a href="https://etherscan.io/tx/0xf8d5ba49cf7728e72b94e3bb3802abc219be19e383a9c01104cdddeeb49b5fff">0xf8d5ba49…</a> <a href="https://etherscan.io/tx/0xafc063bea798884ba57910b82da088afb3f711b7b50f506be107f00122e1b6ef">0xafc063be…</a></p>
+  <h3>2. app 填的值，一般是多少？</h3>
+  <div class="sh"><code>expiration</code><span>設在多久之後，從交易所在的區塊起算</span></div><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">交易</th><th scope="col" class="n">數量</th><th scope="col" class="nw v">最短</th><th scope="col" class="nw v">一半不超過</th><th scope="col" class="nw v">最長</th></tr></thead><tbody>
+    <tr><td class="what" data-label="交易"><span>Safe，符合模板</span></td><td class="n" data-label="數量"><span><span class="num">1</span></span></td><td class="nw v" data-label="最短"><span><span class="num">29 天 23 小時</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">30 天</span></span></td><td class="nw v" data-label="最長"><span><span class="num">30 天</span></span></td></tr>
+    <tr><td class="what" data-label="交易"><span>Safe，別的地方不同</span></td><td class="n" data-label="數量"><span><span class="num">70</span></span></td><td class="nw v" data-label="最短"><span><span class="num">7 分鐘 19 秒</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">30 天</span></span></td><td class="nw v" data-label="最長"><span><span class="num">30 天</span></span></td></tr>
+    <tr><td class="what" data-label="交易"><span>EOA，呼叫符合模板</span></td><td class="n" data-label="數量"><span><span class="num">1</span></span></td><td class="nw v" data-label="最短"><span><span class="num">29 天 23 小時</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">30 天</span></span></td><td class="nw v" data-label="最長"><span><span class="num">30 天</span></span></td></tr>
+    <tr><td class="what" data-label="交易"><span>EOA，別的地方不同</span></td><td class="n" data-label="數量"><span><span class="num">5</span></span></td><td class="nw v" data-label="最短"><span><span class="num">2 天 2 小時</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">27 天 18 小時</span></span></td><td class="nw v" data-label="最長"><span><span class="num">30 天</span></span></td></tr></tbody></table></div>
+  <p class="cap">模板上限：<b class="lm">30 天</b>。更久就 MISMATCH。</p>
+  <p class="cap">Safe，別的地方不同：另外 10 筆設成 0，不是一個時間（合約把它當成沒設，或當成區塊本身的時間），不在表裡。</p>
+  <p class="cap">Safe，別的地方不同：另外 3 筆設成它能存的最大數，也就是沒有期限，不在表裡。</p>
+  <p class="cap">EOA，別的地方不同：另外 3 筆設成它能存的最大數，也就是沒有期限，不在表裡。</p>
+  <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>完整數字</summary><div class="meta"><code>approve.expiration</code>，單位是秒：Safe，符合模板: 2591913 / 2591913 / 2591913; Safe，別的地方不同: 439 / 2591861 / 2591977; EOA，呼叫符合模板: 2591982 / 2591982 / 2591982; EOA，別的地方不同: 180604 / 2395154 / 2591705</div></details>
+  <div class="sh"><code>minHopPriceX36</code><span>填的值</span></div><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">值</th><th scope="col" class="n">Safe，符合模板</th><th scope="col" class="n">Safe，別的地方不同</th><th scope="col" class="n">EOA，別的地方不同</th></tr></thead><tbody>
+    <tr><td class="what" data-label="值"><span><span class="num">0</span></span></td><td class="n" data-label="Safe，符合模板"><span><span class="num">1</span></span></td><td class="n" data-label="Safe，別的地方不同"><span><span class="num">1</span></span></td><td class="n" data-label="EOA，別的地方不同"><span><span class="num">1</span></span></td></tr></tbody></table></div>
+  <div class="sh"><code>deadline</code><span>設在多久之後，從交易所在的區塊起算</span></div><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">交易</th><th scope="col" class="n">數量</th><th scope="col" class="nw v">最短</th><th scope="col" class="nw v">一半不超過</th><th scope="col" class="nw v">最長</th></tr></thead><tbody>
+    <tr><td class="what" data-label="交易"><span>Safe，符合模板</span></td><td class="n" data-label="數量"><span><span class="num">1</span></span></td><td class="nw v" data-label="最短"><span><span class="num">28.6 分鐘</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">28.6 分鐘</span></span></td><td class="nw v" data-label="最長"><span><span class="num">28.6 分鐘</span></span></td></tr>
+    <tr><td class="what" data-label="交易"><span>Safe，別的地方不同</span></td><td class="n" data-label="數量"><span><span class="num">1</span></span></td><td class="nw v" data-label="最短"><span><span class="num">28 分鐘 21 秒</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">28 分鐘 21 秒</span></span></td><td class="nw v" data-label="最長"><span><span class="num">28 分鐘 21 秒</span></span></td></tr>
+    <tr><td class="what" data-label="交易"><span>EOA，別的地方不同</span></td><td class="n" data-label="數量"><span><span class="num">1</span></span></td><td class="nw v" data-label="最短"><span><span class="num">29.2 分鐘</span></span></td><td class="nw v" data-label="一半不超過"><span><span class="num">29.2 分鐘</span></span></td><td class="nw v" data-label="最長"><span><span class="num">29.2 分鐘</span></span></td></tr></tbody></table></div>
+  <p class="cap">模板上限：<b class="lm">30 分鐘</b>。更久就 MISMATCH。</p>
+  <details class="more"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg>完整數字</summary><div class="meta"><code>execute.deadline</code>，單位是秒：Safe，符合模板: 1716 / 1716 / 1716; Safe，別的地方不同: 1701 / 1701 / 1701; EOA，別的地方不同: 1752 / 1752 / 1752</div></details>
+  <h3>3. 其他交易哪裡不同？</h3>
+  <p class="ans">156 筆交易做了這個模板不允許的事。</p>
+  <p class="ans"><span class="aiw" data-ai><span>這個池子的兌換大多是 EOA 的多跳路徑；授權 USDT 給 Permit2 的 Safe 多半用其他 app。搜尋研究到的剛好這種兌換的 Safe 交易只有一筆，就是測試。</span><span class="byai">AI 研究</span></span></p>
+  <details class="fold"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><span>顯示這 32 種不同</span></summary><div class="sc"><table class="pt2"><thead><tr><th scope="col" class="what">哪裡不同</th><th scope="col" class="n">Safe</th><th scope="col" class="n">EOA</th><th scope="col" class="nw">最近</th><th scope="col" class="tx">例子（最多 3 筆）</th></tr></thead><tbody>
+    <tr><td class="what" data-label="哪裡不同"><span><code>approve._value</code> 是 15 種別的值，模板要 <span class="addr">uint256 max (2^256 - 1)</span></span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">25</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x72b2745977012595cde0b4282a6d88d9a52595140d632782b936b99cd86dbfb3">0x72b27459…</a> <a href="https://etherscan.io/tx/0xc69b0753d80e08a29061e83e90a8c259c914918de87ebc8894da5efa2a7dc4f0">0xc69b0753…</a> <a href="https://etherscan.io/tx/0x4eda0bd65687f20ef9b995ae52a1244886d8eed13c1a9a97c99fab91ea1afeac">0x4eda0bd6…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>delegatecall 到不是官方 MultiSend 的合約</span></td><td class="n" data-label="Safe"><span><span class="num">24</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x17f6e49a487c5cee8e2719f626b584177b9d35cdfc07cf3e15b1006205a916fa">0x17f6e49a…</a> <a href="https://etherscan.io/tx/0x54f878bd3e02dbbad929eaaf92472da958184d55840981edc944fb986962455d">0x54f878bd…</a> <a href="https://etherscan.io/tx/0x0c4b21bbc9d22f5a37461b3161df38bf4d7cc770b670a7761ff5eb416326a946">0x0c4b21bb…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 1 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">12</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x0aea9f0ed95afe906628319705a2a941584bf237eff57a5ebed88d39b8cc3734">0x0aea9f0e…</a> <a href="https://etherscan.io/tx/0x3993b88d7000ff2122d3ac7bd953ecb97077daf19565e03ade830b5b7f18161d">0x3993b88d…</a> <a href="https://etherscan.io/tx/0xd2e2a602142eefa1f80ab3f0d85f54e13eb981d3be8783e7bfabee6068a59eae">0xd2e2a602…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>沒有 <code>approve</code>：只有 <code>permit2.approve → universal-router-2-1-2.execute</code></span></td><td class="n" data-label="Safe"><span><span class="num">11</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x444ba4440b573ac609711377d09856c158cf3100567ccb4c70798ce097e1d1af">0x444ba444…</a> <a href="https://etherscan.io/tx/0xd020799be96c4ec66e286a432fc4c15e2a7ad178b0059dab063361934aa377ae">0xd020799b…</a> <a href="https://etherscan.io/tx/0x6c219354d9fd02da6489e979e493bfdec0b9bbbbdc799de827a680b758c8c558">0x6c219354…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>to</code> 是 2 個別的地址，不是模板的 usdt</span></td><td class="n" data-label="Safe"><span><span class="num">10</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x153f3719bd300b3bf853da448dde6a3ee170a01cdbc32f0d62b0ca0955623a50">0x153f3719…</a> <a href="https://etherscan.io/tx/0xeac4d9ed198f004bc343e50a506773e7accd0fd72651e0065a567dd548dfae16">0xeac4d9ed…</a> <a href="https://etherscan.io/tx/0x56d61f8b8ebf1a3f87242efefc7c079770b68520aba606e7274cce79b6bbb988">0x56d61f8b…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>沒有 <code>approve、execute</code>：只有 <code>usdt.approve</code></span></td><td class="n" data-label="Safe"><span><span class="num">10</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-02</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xa8b3c9765ef7122e3dd92a9bff8312fc87fe419266a4e2811f5e06f22c88cabc">0xa8b3c976…</a> <a href="https://etherscan.io/tx/0xe437e1b48db860aa9d3d86975852437ff8cb72d9576989c6d0f6801166c91662">0xe437e1b4…</a> <a href="https://etherscan.io/tx/0x282b450a82a234c056e9c04176b186179ec16d555afd0b66931780cdd159a659">0x282b450a…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>approve.amount</code> 是 4 種別的值，模板要 <span class="addr">uint160 max (2^160 - 1)</span></span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">8</span></span></td><td class="nw" data-label="最近"><span>2026-11-27</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xabd5d220326bf6bc7080a43d71052a071d4b69e5b9b848d675e7cae9f9d86e83">0xabd5d220…</a> <a href="https://etherscan.io/tx/0xb87c40a9f5217c7feb675bbb4709a8e73d25b02ee00ba27ff3484fddd79a3988">0xb87c40a9…</a> <a href="https://etherscan.io/tx/0x3ce934e123006adb62f30098c08c10c7d7dcc355fdd765defc2d50804839f102">0x3ce934e1…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 3 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">8</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x371a402eb852d4eea393180950c2372960f44f590c5914e33b6ae657e2091482">0x371a402e…</a> <a href="https://etherscan.io/tx/0xe1caa31863e878fc4a76d44e557ba0a13346037d650a1df616076ca548b67555">0xe1caa318…</a> <a href="https://etherscan.io/tx/0x287176e46b225add464c215fba32f53e21c910f20c0b25eeff3e27c8e268df91">0x287176e4…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>一次超過 4 個呼叫的批次</span></td><td class="n" data-label="Safe"><span><span class="num">8</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xf7a65246f8e6071485fe868c85dd89059c14459d460247095d4febbcb0d6c5b5">0xf7a65246…</a> <a href="https://etherscan.io/tx/0x4f581cee4e138c9c5cf2fdb86281a04e538f3a81a254cb4292c446ad9285b6b6">0x4f581cee…</a> <a href="https://etherscan.io/tx/0x958db22edbf56045c24546220e07d75b9742b8f23ca3b6799c9d10325d31bfc7">0x958db22e…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 4 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">5</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x6482def4cce1300d709d3cc33760d5dacdcf513dc5fc310adb3888f96620b572">0x6482def4…</a> <a href="https://etherscan.io/tx/0x59d5b72645e98fc1f4c6f6ab7f6f4a7540ffbd4b3105ed946718f47789c8e0c3">0x59d5b726…</a> <a href="https://etherscan.io/tx/0xcd2aeb886c9f0c9f5cf5d76f5b19b31a1fdd7e8d8f1fbc13f054edfab81986c1">0xcd2aeb88…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 3 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">5</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x1da7fe6e37a74c44387063e8b03081b2679c38307dd7aff296ee6e8a0ff1deea">0x1da7fe6e…</a> <a href="https://etherscan.io/tx/0xceda8e76f1899e8630fd529a076aa901caab8c62313c5678bde2a1117284a54f">0xceda8e76…</a> <a href="https://etherscan.io/tx/0x86ba8b8760aae136fd760bc5050fb7e914ff4697a743ce3b9ce32a5084d2f293">0x86ba8b87…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 7 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">3</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x1836a53a2c066684c25063395aeb14ff7ce52646aec1c5ee60dacd093bd13d9e">0x1836a53a…</a> <a href="https://etherscan.io/tx/0x21760d99d5b94fcc63996c6fd9cf1fff2c96b7bd5ae90a7b4e290491b38c3e1e">0x21760d99…</a> <a href="https://etherscan.io/tx/0x8ddb4ecef2bcd5b28550131a063e3681e412775a16698ece567c38bf28aa4d53">0x8ddb4ece…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>沒有 <code>approve、execute</code>：只有 <code>permit2.approve</code></span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-27</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x007ebcf34d303ee536115e63197fefea79b270ec78fc74808c6e021711ccf4aa">0x007ebcf3…</a> <a href="https://etherscan.io/tx/0x6de5443109b242efd51a74aa883291010b9b33fa7263ad678d9744eb77f2a5e8">0x6de54431…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 11 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xed62724fdb6b315eed4405ee4e753c8729b0c7752ccd60b993fb5301c82b99a8">0xed62724f…</a> <a href="https://etherscan.io/tx/0x3fb92b0bff32bf93a4bb9079f7def36f99138dcf79b5fb00b3b8d2078b3422c1">0x3fb92b0b…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 4 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x008832c53ed1fcd55b2e222004d5c3914754ad8b8fdf352f80db6fe9feacd28f">0x008832c5…</a> <a href="https://etherscan.io/tx/0xc95663da4ef8c1d5e7f157d7b8f18878391803ba3162531104d32d3eca6c979d">0xc95663da…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>資料不是 <code>V4_SWAP(bytes,bytes[])</code> 的標準編碼</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xacda9dcba029e671d5210ed2fbe8fb8998744313f32f1b6dcbdf5ce92308180e">0xacda9dcb…</a> <a href="https://etherscan.io/tx/0xe75755266b9482e961827402f80a2e74c0fcd30550c23a5e2cddf60fad6a6645">0xe7575526…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 5 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xd8038a3d819c81922891f71de28a08eca288e8e6f091dff673dc22300aabb250">0xd8038a3d…</a> <a href="https://etherscan.io/tx/0x939c4a5c7336d185bcdf5416a69307840c843965e21a95341cf0a6e6bd66e26e">0x939c4a5c…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>呼叫了別的函式：<code>permit2.approve → permit2.approve → 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xdd46508f</code></span></td><td class="n" data-label="Safe"><span><span class="num">2</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-21</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xb17b278cd08c3d8768f7a166705ff334dd06914c01f877a8db2ef3e1025a79d9">0xb17b278c…</a> <a href="https://etherscan.io/tx/0x922315e0fd13c6a866f352b5c28e90ab1f98d2f11f0fc86e69da77d8b9b6b641">0x922315e0…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 5 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">2</span></span></td><td class="nw" data-label="最近"><span>2026-11-28</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xf07ffc0d795ebb19d234963dd803dddbc7d78b62ae1e1485460d3bfefda9df8f">0xf07ffc0d…</a> <a href="https://etherscan.io/tx/0x1bd412746fa2d8facfc261e2b5825146a474345338672f0451d0c35b01508093">0x1bd41274…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 9 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x456a3c8d4169cc2e99567b3b4cf204eaa7fd3c41834747e967ea54e278882c10">0x456a3c8d…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 6 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x31d06aafbe36e7d3baf41d708c35ae89961eff6a4c57b50ade07aeeec209c04f">0x31d06aaf…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs[0].V4_SWAP.params</code> 有 4 項，模板是 3 項</span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-05</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xc3b77db1092e843fdf934d6ceb2325a850bf73f42b675c2dbd8949f7efded936">0xc3b77db1…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>呼叫了別的函式：<code>permit2.approve → 0xbD216513d74C8cf14cf4747E6AaA6420FF64ee9e.0xac9650d8</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-24</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x899e8804f680c4e2cc9aee1e53d7a8583fda13ab864962643e2e3dc564cf72e5">0x899e8804…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>呼叫了別的函式：<code>0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84.approve → 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE.0x5fd9ae2e</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-25</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xecc6088e9bbd65d94850c422a0a02f0c2c276938c3af40d75f101d82e21031a7">0xecc6088e…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 8 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="最近"><span>2026-11-25</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xab976644b4acc74a07699b4ed11c3b3583048f97b6fba076b69733d4299dea06">0xab976644…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs[0].V4_SWAP.params</code> 有 8 項，模板是 3 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="最近"><span>2026-11-27</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x1ea406ef4398b11b3ccab746d8a2cb6e01574f1c6fdbc0b3552358a39afcfefd">0x1ea406ef…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 6 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="最近"><span>2026-11-28</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x0a976b1f8b3ee0c2e2403f1efd1bb23755808d4746f1c0bb71885aa8ebf3f240">0x0a976b1f…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs</code> 有 10 項，模板是 2 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="最近"><span>2026-11-29</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xa753bd28bf2eb75f55b4e3c190e01ffbbb1da231e97dbd7a029d6fcbe8a50c24">0xa753bd28…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs[0].V4_SWAP.params</code> 有 4 項，模板是 3 項</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="最近"><span>2026-11-30</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x68625842226a54850fceec307c6f42f0e6da06ed31382b573fb2be7cd136d23d">0x68625842…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span><code>execute.inputs[0].V4_SWAP.params[0].SETTLE.currency</code> 跟 <code>execute.inputs[0].V4_SWAP.params[1].SWAP_EXACT_IN_SINGLE.params.poolKey.currency1</code> 的值不同，模板要兩個一樣</span></td><td class="n" data-label="Safe"><span><span class="num">0</span></span></td><td class="n" data-label="EOA"><span><span class="num">1</span></span></td><td class="nw" data-label="最近"><span>2026-12-01</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x8d9dcd265c5a46bb580395039c01b3b49552e3179f067c8fe87185955048e272">0x8d9dcd26…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>呼叫了別的函式：<code>0xEe826eDbf34f4f33DAd062405d7FbFDFdf405205（不呼叫任何函式：1 位元組資料） → usdt.approve → usdt.approve</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-21</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0xad58c7bd240bb9cdfa20e79c294c0661b31de10daa1c2f03e043b1c721c9781d">0xad58c7bd…</a></span></td></tr>
+    <tr><td class="what" data-label="哪裡不同"><span>呼叫了別的函式：<code>usdt.approve → 0xe41c726421007e133a59365432fE886a73B45126.0xca931073</code></span></td><td class="n" data-label="Safe"><span><span class="num">1</span></span></td><td class="n" data-label="EOA"><span><span class="num">0</span></span></td><td class="nw" data-label="最近"><span>2026-11-30</span></td><td class="tx" data-label="例子（最多 3 筆）"><span><a href="https://etherscan.io/tx/0x43d9f625e39bb250c4bacb45df9bdd6a890371f490e479063ddaa4feb7467d9a">0x43d9f625…</a></span></td></tr></tbody></table></div>
+  </details>
+  <details class="fold"><summary><svg class="i chev" aria-hidden="true"><use href="#chev"/></svg><span>程式怎麼搜尋</span></summary>
+  <h3>搜尋 permit2 的 Approval，找到 19390 筆，研究 240 筆，找到的 19390 筆中 5000 筆讀取了參與方是否為 Safe，含證實為 Safe 的參與方的 47 筆全數研究</h3>
+  <p class="cap">從最新的區塊往回，搜尋了區塊 26467449（2026-11-22）到區塊 26540263（2026-12-02）的每一筆交易，共 72815 個區塊，約 10 天 3 小時，沒有遺漏；搜尋到 50 頁（每頁 1,000 筆）的上限就停止，所以最近一年裡更早的交易沒有搜尋。只有 Etherscan 搜尋事件，找到 <span class="num">19390</span> 筆；Alchemy 免費方案的 eth_getLogs 一次只讀 10 個區塊。</p>
+  <p class="cap">這些交易是從事件紀錄（log）找到的，失敗的交易不會留下這種紀錄。</p>
+  <p class="cap">另外 184 筆是別的操作，不列入：<code>0x881D40237659C251811CEC9c364ef91dC08D300C.0x5f575529</code> 85 筆、<code>0xa243d7D2E2E7984511331dbbF2Cf3AcfE7DccC96.0xda64f0f7</code> 6 筆、<code>0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108.0x765e827f</code> 5 筆、<code>0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3.0xcef6d209</code> 3 筆，還有別的。</p>
+  <h3>搜尋 permit2 的 Approval，找到 27847 筆，研究 240 筆，找到的 27847 筆中 5000 筆讀取了參與方是否為 Safe，含證實為 Safe 的參與方的 156 筆全數研究</h3>
+  <p class="cap">從最新的區塊往回，搜尋了區塊 26271617（2026-10-25）到區塊 26540304（2026-12-02）的每一筆交易，共 268688 個區塊，約 37 天 10 小時，沒有遺漏；搜尋到 50 頁（每頁 1,000 筆）的上限就停止，所以最近一年裡更早的交易沒有搜尋。只有 Etherscan 搜尋事件，找到 <span class="num">27847</span> 筆；Alchemy 免費方案的 eth_getLogs 一次只讀 10 個區塊。</p>
+  <p class="cap">另外 207 筆是別的操作，不列入：<code>0x881D40237659C251811CEC9c364ef91dC08D300C.0x5f575529</code> 41 筆、<code>0xc953972Cd006d1f12686fd7185c6D443b15900Cd.0x7a1a0d66</code> 37 筆、<code>0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3.0x7a1a0d66</code> 35 筆、<code>0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699.0x3aada4d2</code> 15 筆，還有別的。</p>
+  <h3>搜尋 uniswap-v4-pool-manager 的 Swap，找到 18743 筆，研究 240 筆，找到的 18743 筆中 5000 筆讀取了參與方是否為 Safe，含證實為 Safe 的參與方的 14 筆全數研究</h3>
+  <p class="cap">從最新的區塊往回，搜尋了區塊 26484532（2026-11-24）到區塊 26540185（2026-12-02）的每一筆交易，共 55654 個區塊，約 7 天 18 小時，沒有遺漏；搜尋到 50 頁（每頁 1,000 筆）的上限就停止，所以最近一年裡更早的交易沒有搜尋。只有 Etherscan 搜尋事件，找到 <span class="num">18743</span> 筆；Alchemy 免費方案的 eth_getLogs 一次只讀 10 個區塊。</p>
+  <p class="cap">另外 212 筆是別的操作，不列入：<code>gpv2-settlement.0x13d79a0b</code> 11 筆、<code>0x0000000000001fF3684f28c67538d4D072C22734.0x2213bc0b</code> 9 筆、<code>0x5567954cD026CEbFE486062cb75848e0f1c12E58.0xf9e4bab4</code> 7 筆、<code>0x0000000071727De22E5E9d8BAf0edAc6f37da032.0x765e827f</code> 6 筆，還有別的。</p>
+  <h3>搜尋 usdt 的 Approval，找到 18900 筆，研究 240 筆，找到的 18900 筆中 5000 筆讀取了參與方是否為 Safe，含證實為 Safe 的參與方的 142 筆全數研究</h3>
+  <p class="cap">從最新的區塊往回，搜尋了區塊 26426011（2026-11-16）到區塊 26540223（2026-12-02）的每一筆交易，共 114213 個區塊，約 15 天 21 小時，沒有遺漏；搜尋到 50 頁（每頁 1,000 筆）的上限就停止，所以最近一年裡更早的交易沒有搜尋。只有 Etherscan 搜尋事件，找到 <span class="num">18900</span> 筆；Alchemy 免費方案的 eth_getLogs 一次只讀 10 個區塊。</p>
+  <p class="cap">另外 152 筆是別的操作，不列入：<code>0xc953972Cd006d1f12686fd7185c6D443b15900Cd.0x7a1a0d66</code> 51 筆、<code>0xc953972Cd006d1f12686fd7185c6D443b15900Cd.0x536f6b7e</code> 22 筆、<code>0xe5c6318456a7Cb6f74f93B4eee4616dB5fcef699.0x3aada4d2</code> 13 筆、<code>gpv2-settlement.0x13d79a0b</code> 10 筆，還有別的。</p>
+  </details>
+</section>
+
+<section id="next">
+  <h2>下一步</h2>
+  <ol class="steps">
+    <li><div>核准前，到「<a href="#addresses">地址</a>」逐一打開每個地址的來源，確認每個網域都是協議自己的，而且頁面上列著這個地址。</div></li>
+    <li><div>第一次用這個模板，或模板改過之後，先核准它<pre class="cmd"><code>pnpm kiss-sign template approve uniswap/swap</code></pre>
+      <p class="then">它印出模板、GitHub 上 main 的 commit 和模板的 keccak256。是你審過的那份才回答 <code>y</code>。</p></div></li>
+    <li><div>做卡片<pre class="cmd"><code>pnpm kiss-sign card new uniswap/swap</code></pre>
+      <p class="then">你這份 clone 的 <code>templates/</code> 或 <code>registry/</code> 跟 GitHub 上的 main 不一樣時，它什麼都不問就停下，叫你先跑 <code>git pull</code> 。</p></div></li>
+    <li id="next-sell-token"><div>代幣（<code>sell-token</code>）：它列出可選的合約，每個附完整地址。選 <a href="#a-usdt">usdt</a>，地址是 <span class="addr">0xdAC17F958D2ee523a2206206994597C13D831ec7</span>
+      <p class="then">列表的編號可能跟別人的不同，照名字選；也可以直接打名字 <code>usdt</code> 。</p></div></li>
+    <li id="next-buy-token"><div>代幣（<code>buy-token</code>）：它列出可選的合約，每個附完整地址。選 <a href="#a-usdc">usdc</a>，地址是 <span class="addr">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span>
+      <p class="then">列表的編號可能跟別人的不同，照名字選；也可以直接打名字 <code>usdc</code> 。</p></div></li>
+    <li id="next-sell-amount"><div>金額（<code>sell-amount</code>）：打 usdt 的數量，用整顆幣，例如 <code>1250.5</code> ；可以有千位逗號，例如 <code>1,000,611.448606</code> 。
+      <p class="then">它在問 [y/N] 之前顯示的卡片列出整顆和 base units 兩種寫法，核對數字是你要的。</p></div></li>
+    <li id="next-min-buy"><div>最少收到的數量（<code>min-buy</code>）：程式用你選的兩個代幣的獨立價格，替 <code>sell-amount</code> 算最少要收到多少。
+      <p class="then">usdt 換 usdc：即時檢查都通過時程式算，價格來源是 chainlink-usdt-usd、chainlink-usdc-usd；第二來源是池子 uniswap-v3-usdc-usdt-100（流動性至少 6660000000000）。</p>
+      <p class="then">兩個代幣都有價格來源、又錨定同一個價格時，它問 app 顯示的滑價（按 Enter 是 0.50%，最多 1.00%），印出讀到的價格，取比較嚴的那個，扣掉滑價和 0.25% 餘裕，無條件捨去。這個餘裕是程式定的，每組代幣都一樣，留給價格來源本身的誤差和 app 最少收到數量裡的手續費。核對 app 的最少收到數量不低於它印出的 usdc 數量。</p>
+      <p class="then">「程式算」只在 card new 簽名當下的檢查都通過時成立：每個價格來源夠新、錨定的代幣離錨定價不遠、價格來源和池子的價格相符、池子流動性夠也讀得到。任何一項沒過，它會說是哪一項，改成你填 app 顯示的最少收到數量，而且要填兩次一樣的數量。</p>
+      <p class="then"><span class="aiw" data-ai><span class="byai">AI</span><span>池子 uniswap-v3-usdc-usdt-100 的最低流動性 6660000000000：由 AI 選定，不是協議或它的 app 定的。理由：維持 6,660,000,000,000，略低於 2026-10-29 壓力時（區塊 26301108）的池子深度；今天的每日抽樣沒抽到那天，抽到最薄的一天是它的 43 倍深。</span></span></p></div></li>
+    <li><div>它印出整張卡片，每個名字都附完整地址，最後問 <code>Is this what you mean to do? [y/N]</code> 。全部是你要的才打 <code>y</code> 。
+      <p class="then">它印出 <code>Sealed card 0x…</code> ，這是卡片的 hash，下一步要用。</p></div></li>
+    <li><div>在 Safe web app 提出交易（第一次用這個模板，先用小額），複製它的 safeTxHash，然後跑<pre class="cmd"><code>pnpm kiss-sign verify --card &#60;card hash&#62; --safe-tx-hash &#60;safeTxHash&#62;</code></pre>
+      <p class="then"><code>MATCH</code>：它印出 safeTxHash 和一個網頁的路徑，網頁上有 domain hash、message hash 和比對清單，往下走。</p>
+      <p class="then"><code>MISMATCH</code> 或 <code>UNVERIFIABLE</code>：不要簽。看它列出的檢查，再看本報告「<a href="#review">待確認</a>」裡 AI 的判斷，可能說明原因。</p></div></li>
+    <li><div>加強等級：在獨立電腦上跑<pre class="cmd"><code>./check.sh &#60;nonce&#62;</code></pre>
+      <p class="then">它算出的 hash 跟硬體錢包比對；它的網頁上的比對清單跟 <code>verify</code> 網頁上的逐列比對。</p></div></li>
+    <li><div>硬體錢包上的 domain hash 和 message hash，跟 <code>verify</code> 網頁上的逐字比對，一樣才簽。
+      <p class="then">用 Ledger 簽的話，先在 Ethereum app 的設定打開「Transaction hash」：套用描述檔時，要打開它裝置才會顯示 domain hash 和 message hash。比對這兩個 hash 才是 kiss-sign 靠的檢查，解讀看起來再對也要比。</p>
+      <div class="hash"><span>比對</span><span class="f2">domain hash 和 message hash，都是 0x 開頭 64 個字元</span></div></div></li>
+  </ol>
+  <div class="auto"><h3>程式每次簽名自動做的事</h3>
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>交易只有這 3 個呼叫，MultiSend 也一個個解開</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>每個參數符合上面的規則，重新編碼要一模一樣</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>模擬後 Safe 給出的 usdt 剛好是你填的金額</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>模擬後 Safe 收到 usdc，不少於程式算的最少收到的數量</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>除了上面「交易後」列出可以留著的授權，沒有任何授權在交易後變高</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#info"/></svg><span>卡片用到的每個登記合約，程式碼還是 code pin 記錄的那份</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="usage">
+  <h2>AI 用量</h2>
+  <p class="lead">Opus 5.5 用 162 次呼叫、74 分鐘做出這份報告。</p>
+  <table class="ut"><thead><tr><th scope="col">項目</th><th scope="col">token</th></tr></thead><tbody><tr><th scope="row">重複讀取（cache 讀取）</th><td class="num">36.1M</td></tr><tr><th scope="row">新讀入（input 與 cache 寫入）</th><td class="num">0.34M</td></tr><tr><th scope="row">output</th><td class="num">0.09M</td></tr></tbody><tfoot><tr><th scope="row">總共</th><td class="num">36.5M</td></tr></tfoot></table>
+  <p class="cap">來源：Claude Code 對話紀錄裡 API 回報的用量，不含協調者。這些數字程式不檢查。</p>
+</section>
+
+<footer class="foot">由 <code>pnpm report uniswap/swap --record</code> 從 <code>templates/uniswap/swap/template.json</code>、<code>templates/uniswap/swap/docs.json</code>、<code>registry/contracts.json</code>、<code>testdata/report/uniswap-swap.json</code>、<code>testdata/abi</code>、<code>testdata/research/uniswap-swap-permit2-router.json</code>、<code>testdata/research/uniswap-swap-permit2-usdt.json</code>、<code>testdata/research/uniswap-swap-stablepair.json</code>、<code>testdata/research/uniswap-swap-usdt-permit2.json</code>、<code>testdata/perturb</code>、<code>testdata/safe-tx</code>、<code>templates/uniswap/swap/notes.json</code>、<code>testdata/usage/uniswap-swap.json</code> 寫出，資料在 2026-12-02 讀取。不要手改；<code>pnpm test</code> 會重算並比對。notes.json 是 AI 寫的，標 AI 的文字沒有程式檢查。用量的數字程式也不檢查。</footer>
+
+</div>
+</div>
+</div>
+</body>
+</html>
