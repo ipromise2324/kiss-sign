@@ -833,11 +833,12 @@ test("an entry every instance with a report names is described once, in the temp
   assert.throws(() => generatedHtml(repoWithNotes({ [sharedPath]: shared, [minePath]: { ...mine, reviews: { ...mine.reviews, 'fluid-lending-factory/abi': review } } }), inputs, title), /"fluid-lending-factory\/abi" is about fluid-lending-factory, which every instance/);
 });
 
-test('notes-needed asks nothing of a committed report, and names a text left empty, a language left out and a key the page refuses', () => {
+test("notes-needed asks nothing of a committed report but a frozen one's missing request, and names a text left empty, a language left out and a key the page refuses", () => {
   for (const [dir, { inputs }] of pages) {
-    const { root } = reportOf(dir);
+    const { root, target } = reportOf(dir);
     const needed = notesNeeded(root, inputs, ['zh-TW']);
-    assert.deepEqual([needed.skeleton, needed.remove], [{}, []], dir);
+    const asked = root === FROZEN ? { [notesPath('', target.template)]: { request: '' } } : {};
+    assert.deepEqual([needed.skeleton, needed.remove], [asked, []], dir);
   }
   const { inputs } = pages.get(join(ROOT, TEMPLATES_DIR, 'safe/add-owner')) ?? assert.fail('safe/add-owner');
   const path = notesPath('', 'safe/add-owner');
