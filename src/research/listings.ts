@@ -16,8 +16,9 @@ import { registrableDomain } from './public-suffix.ts';
 import { IMMUNEFI_WEBSITE_ASSET, SiteListingError, githubOrg, httpsUrl, parseCoinLinks, parseImmunefiPrograms, verifiedDomains } from './site-listings.ts';
 import type { CoinLinks, ImmunefiProgram, OrgDomains, SiteListings, SiteUnread } from './site-listings.ts';
 import type { PublicSuffixList, SuffixListUnavailable } from './public-suffix.ts';
+import { retryingGetUntilGithubLimit } from './github-limit.ts';
 import type { GithubToken } from './github-token.ts';
-import { MAX_LABEL_ADDRESS_GAP, commitKey, fetchPage, findOnPage, githubRef, httpsGet, isGitHubPage, labelBindings, pageUrlOf, retryingGet, sourceHoldsAddress, tipUrlOf } from './source-page.ts';
+import { MAX_LABEL_ADDRESS_GAP, commitKey, fetchPage, findOnPage, githubRef, httpsGet, isGitHubPage, labelBindings, pageUrlOf, sourceHoldsAddress, tipUrlOf } from './source-page.ts';
 import type { CommitCheck, HttpGet, Page, PageBlock, SourcePages } from './source-page.ts';
 
 /** A protocol DefiLlama lists, with the CoinGecko coin it names (`gecko_id`) and the parent protocol it belongs to, such as Fluid for `fluid-lending`. */
@@ -970,7 +971,7 @@ export const liveListingReads = (
   note: NoteUnread,
   githubToken: GithubToken | undefined,
   list: ListingReads['list'] = (target) => fetchListing(target, note),
-  get: HttpGet = retryingGet(httpsGet(githubToken), note),
+  get: HttpGet = retryingGetUntilGithubLimit(httpsGet(githubToken), githubToken !== undefined, note),
 ): ListingReads => ({ list, org: (org) => orgDomains(org, get) });
 
 /**

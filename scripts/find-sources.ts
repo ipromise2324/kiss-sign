@@ -12,7 +12,8 @@ import { readGithubToken } from '../src/research/github-token.ts';
 import { fetchListing } from '../src/research/listings.ts';
 import { loadPublicSuffixList } from '../src/research/public-suffix.ts';
 import { turns } from '../src/research/turns.ts';
-import { httpsGet, retryingGet } from '../src/research/source-page.ts';
+import { httpsGet } from '../src/research/source-page.ts';
+import { retryingGetUntilGithubLimit } from '../src/research/github-limit.ts';
 import { parseFlags } from '../src/cli/flags.ts';
 import { addressOfWord } from '../src/script-args.ts';
 import { exitOnHelp, usageExit } from '../src/script-help.ts';
@@ -97,7 +98,7 @@ const etherscanTurn = turns(400);
 const sourceOf = key === undefined ? undefined : etherscanHttps(key);
 const lines = await findSources({ addresses, slug: flags.protocol, pages, githubOrg }, registry, suffixes, {
   list: (target) => fetchListing(target, ignore),
-  get: retryingGet(httpsGet(githubToken), ignore, [2000]),
+  get: retryingGetUntilGithubLimit(httpsGet(githubToken), githubToken !== undefined, ignore, [2000]),
   source: sourceOf === undefined ? undefined : retryingEtherscan((address) => etherscanTurn(() => sourceOf(address)), ignore),
   creations: (wanted) =>
     liveCreations(wanted.map((address) => ({ address })), process.env, ignore, () => openMainnetReader(process.env, httpsTransport()), (hintKey, note) => (addresses) => etherscanTurn(() => etherscanHints(hintKey, note)(addresses))),
