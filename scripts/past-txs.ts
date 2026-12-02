@@ -93,7 +93,8 @@ replace the search with one range.
 A signed message the template names by its digest, such as a CoW order, is read from the
 template's lookup.
 For each free number the template leaves, and each withinSeconds time it bounds, it prints the
-spread of values, less the block's time for a time.
+spread of values, less the block's time for a time; a time set to 0 or to the largest its type
+holds names no moment, so it is counted apart and left out of the spread.
 Senders are counted by type: a proven Safe (Safe proxy code and an official singleton), a
 contract that is not a proven Safe, and an EOA making one of the template's calls directly.
 The Safe in $KISS_SIGN_HOME/config.json is left out of every count and example, and its address out
