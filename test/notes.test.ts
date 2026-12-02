@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { selectorOf } from '../src/decode/abi.ts';
 import { loadRegistry } from '../src/registry.ts';
 import type { Ledger, Result } from '../src/research/ledger.ts';
-import { BEFORE_REQUESTS, NotesError, REQUEST_LIMIT, fieldKeys, mergeNotes, notesLanguages, notesPath, notesScope, parseNotes, readJson, readNotes } from '../src/research/notes.ts';
+import { NotesError, REQUEST_LIMIT, fieldKeys, mergeNotes, notesLanguages, notesPath, notesScope, parseNotes, readJson, readNotes } from '../src/research/notes.ts';
 import type { Language } from '../src/language.ts';
 import type { NotesScope } from '../src/research/notes.ts';
 import type { ProtocolFacts } from '../src/research/protocol-facts.ts';
@@ -504,11 +504,11 @@ test("an instance's notes hold the request that added its report, and only there
   assert.throws(() => readNotes(dir, 'a/b'), (error: unknown) => error instanceof NotesError && /instanceRequest: is about one instance/.test(error.message));
 });
 
-test("every committed template built since requests were kept holds the signer's request in its notes", () => {
+test("every committed template holds the signer's request in its notes", () => {
   const repo = join(import.meta.dirname, '..');
   const ids = readdirSync(join(repo, TEMPLATES_DIR))
     .flatMap((protocol) => readdirSync(join(repo, TEMPLATES_DIR, protocol)).map((operation) => `${protocol}/${operation}`))
-    .filter((id) => existsSync(join(repo, TEMPLATES_DIR, id, 'template.json')) && !BEFORE_REQUESTS.has(id));
+    .filter((id) => existsSync(join(repo, TEMPLATES_DIR, id, 'template.json')));
   const missing = ids.filter((id) => {
     const notes = readJson(join(repo, TEMPLATES_DIR, id, 'notes.json'));
     const request = typeof notes === 'object' && notes !== null ? (notes as { request?: unknown }).request : undefined;

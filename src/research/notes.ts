@@ -318,14 +318,6 @@ const str =
 /** The most characters a signer's request may hold. */
 export const REQUEST_LIMIT = 2000;
 
-/** Templates committed before the signer's request was kept; every other template's notes must hold it. */
-export const BEFORE_REQUESTS: ReadonlySet<string> = new Set([
-  'compound/supply', 'cow/swap', 'cow/swap-approve', 'erc20/transfer', 'eth/transfer', 'fluid/vault-deposit', 'morpho/vault-deposit',
-  'morpho/vault-v2-adapter-cap-accept', 'morpho/vault-v2-adapter-cap-submit', 'morpho/vault-v2-cap-accept', 'morpho/vault-v2-cap-decrease',
-  'morpho/vault-v2-cap-submit', 'morpho/vault-v2-collateral-cap-submit', 'morpho/vault-v2-revoke', 'safe/add-owner', 'safe/change-threshold',
-  'safe/remove-owner', 'safe/swap-owner', 'uniswap/allow-router', 'uniswap/approve-permit2', 'uniswap/swap', 'uniswap/swap-no-hook',
-]);
-
 /** The signer's request, verbatim in whatever language they wrote it: line breaks kept, no other control or bidirectional character. */
 const request: P<string> = (path, raw) => {
   if (typeof raw !== 'string' || raw.trim() === '') return refuse(path, "not a non-empty string: the signer's request, word for word");
