@@ -43,17 +43,24 @@ export function newestFirst(of: readonly Studied[]): Studied[] | undefined {
 }
 
 /**
- * The past values at one place the template leaves to the app. `time`: each value's distance from its block's time.
+ * The past values at one place the template leaves to the app. `time`: each value's distance from its block's time, apart
+ * from those that name no moment.
  * `numbers`: too many different numbers to list. `values`: each value, few enough to list. `distinct`: too many to list
  * and no number. Each keeps the transactions the template accepts apart from those it refuses.
  */
 export type PastValues =
-  | { readonly kind: 'time'; readonly limit: bigint | undefined; readonly rows: readonly SpreadRow[] }
+  | { readonly kind: 'time'; readonly limit: bigint | undefined; readonly rows: readonly TimeRow[] }
   | { readonly kind: 'numbers'; readonly rows: readonly SpreadRow[] }
   | { readonly kind: 'values'; readonly groups: readonly PastGroupKind[]; readonly values: readonly ValueCount[] }
   | { readonly kind: 'distinct'; readonly rows: readonly DistinctRow[] };
 /** One group's values; `unrecorded` counts those whose block's time was not recorded. */
 export type SpreadRow = { readonly group: PastGroupKind; readonly spread: Spread | undefined; readonly unrecorded: number };
+/**
+ * One group's times less their blocks' times. `zero` counts those set to 0, which contracts read as unset or as the
+ * block's own time, and `noEnd` those set to the largest their type holds, which never comes: neither is a moment, so
+ * neither is in the spread. `unrecorded` counts the moments whose block time was not recorded.
+ */
+export type TimeRow = SpreadRow & { readonly zero: number; readonly noEnd: number };
 /** How many transactions of each group held the value. */
 export type ValueCount = { readonly value: string; readonly counts: Readonly<Record<PastGroupKind, number>> };
 /** One group's `count` transactions, how many different values they held, and the commonest of those. */
@@ -93,11 +100,10 @@ function entriesAt(field: number, studies: readonly Studied[], template: Templat
   });
 }
 
-function rows(entries: readonly Entry[], valueOf: (entry: Entry) => bigint | undefined): SpreadRow[] {
-  return PAST_GROUPS.flatMap((group): SpreadRow[] => {
+function rows<Row>(entries: readonly Entry[], of: (mine: readonly Entry[]) => Row): ({ readonly group: PastGroupKind } & Row)[] {
+  return PAST_GROUPS.flatMap((group) => {
     const mine = entries.filter((e) => groupOf(e.study) === group);
-    const values = mine.map(valueOf).filter((value) => value !== undefined);
-    return mine.length === 0 && group !== 'safe-exact' ? [] : [{ group, spread: spreadOf(values), unrecorded: mine.length - values.length }];
+    return mine.length === 0 && group !== 'safe-exact' ? [] : [{ group, ...of(mine) }];
   });
 }
 
@@ -107,7 +113,15 @@ function pastValues(place: Place, entries: readonly Entry[], declared: boolean):
   const { rule, node } = place;
   const number = NUMBERS.includes(node.param?.type.kind as AbiType['kind']);
   if (number && (isTime(rule) || declared)) {
-    return { kind: 'time', limit: rule.kind === 'within-seconds' ? rule.seconds : undefined, rows: rows(entries, ({ study, value }) => (study.time === undefined ? undefined : BigInt(value) - study.time)) };
+    const type = node.param?.type as Extract<AbiType, { kind: 'uint' | 'int' }>;
+    const largest = (1n << BigInt(type.kind === 'uint' ? type.bits : type.bits - 1)) - 1n;
+    const times = (mine: readonly Entry[]) => {
+      const set = (to: bigint) => mine.filter(({ value }) => BigInt(value) === to).length;
+      const moments = mine.filter(({ value }) => BigInt(value) !== 0n && BigInt(value) !== largest);
+      const relative = moments.flatMap(({ study, value }) => (study.time === undefined ? [] : [BigInt(value) - study.time]));
+      return { spread: spreadOf(relative), unrecorded: moments.length - relative.length, zero: set(0n), noEnd: set(largest) };
+    };
+    return { kind: 'time', limit: rule.kind === 'within-seconds' ? rule.seconds : undefined, rows: rows(entries, times) };
   }
   const total = (count: ValueCount): number => PAST_GROUPS.reduce((n, group) => n + count.counts[group], 0);
   const counts = new Map<string, Record<PastGroupKind, number>>();
@@ -120,7 +134,7 @@ function pastValues(place: Place, entries: readonly Entry[], declared: boolean):
   const held = (group: PastGroupKind): ValueCount[] => values.filter((v) => v.counts[group] > 0);
   const groups = PAST_GROUPS.filter((group) => group === 'safe-exact' || held(group).length > 0);
   if (values.length <= MOST_LISTED && values.every(({ value }) => number || value.length <= LONGEST_LISTED)) return { kind: 'values', groups, values };
-  if (number) return { kind: 'numbers', rows: rows(entries, (e) => BigInt(e.value)) };
+  if (number) return { kind: 'numbers', rows: rows(entries, (mine) => ({ spread: spreadOf(mine.map((e) => BigInt(e.value))), unrecorded: 0 })) };
   return {
     kind: 'distinct',
     rows: groups.flatMap((group): DistinctRow[] => {
