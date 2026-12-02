@@ -528,7 +528,7 @@ test('the report list verify reads at the trusted commit holds no report under v
   assert.deepEqual(at('instances'), ['v']);
 });
 
-test("a paged year's search line says how many transactions with a proven Safe party were studied, and from how many a party read from the transaction was read, and an older recording's says nothing more", async () => {
+test("a paged year's search line says how many transactions with a proven Safe party were studied, and an older recording's says nothing more", async () => {
   const id = bilingual((dir) => (pages.get(dir)?.inputs.pastTxs.length ?? 0) > 0);
   const { inputs, title, html } = pages.get(id) ?? assert.fail(id);
   const [first, ...rest] = inputs.pastTxs as [PastTxsSection, ...PastTxsSection[]];
