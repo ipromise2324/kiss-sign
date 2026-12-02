@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { SolcPin } from './solc-pins.ts';
+import { noteGithubAnswer } from '../research/github-limit.ts';
 import { githubAuthorization, noteTokenRejected } from '../research/github-token.ts';
 import type { GithubToken } from '../research/github-token.ts';
 
@@ -40,12 +41,16 @@ export const nodePinSolcIo = (githubToken: GithubToken | undefined): PinSolcIo =
     const read = (authorization: { readonly authorization?: string }) =>
       fetch(url, { redirect: 'error', headers: { accept: 'application/json', 'user-agent': 'kiss-sign', ...authorization } });
     const authorization = githubAuthorization(url, githubToken);
+    let withToken = authorization.authorization !== undefined;
     let response = await read(authorization);
-    if (response.status === 401 && authorization.authorization !== undefined) {
+    if (response.status === 401 && withToken) {
       noteTokenRejected();
+      withToken = false;
       response = await read({});
     }
-    return response.ok ? { kind: 'ok', value: await response.json() } : { kind: 'failed', status: response.status };
+    if (response.ok) return { kind: 'ok', value: await response.json() };
+    noteGithubAnswer(url, { status: response.status, text: await response.text(), headers: Object.fromEntries(response.headers) }, withToken);
+    return { kind: 'failed', status: response.status };
   },
   bytes: async (url) => {
     const response = await fetch(url, { headers: { 'user-agent': 'kiss-sign' } });

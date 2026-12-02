@@ -10,6 +10,7 @@ import { DEFILLAMA_HACKS, FactsRecordingError, factsRecording, factsScope, parse
 import type { FactsRecording, FactsSources, ProtocolFacts } from '../src/research/protocol-facts.ts';
 import { loadPublicSuffixList } from '../src/research/public-suffix.ts';
 import { entriesOf, loadReport, renderReport, reportRecordingPath } from '../src/research/report.ts';
+import { loadTemplate } from '../src/template/template.ts';
 import type { ReportRecording } from '../src/research/report.ts';
 import type { Hex } from '../src/safe/types.ts';
 import { NO_SITE_LISTINGS } from '../src/research/site-listings.ts';
@@ -135,4 +136,14 @@ test('a recording without the section prints that the facts were not read; a mal
   refused({ ...recorded, block: { number: '0x1', hash: recorded.block.hash } }, 'facts.block: not a block number and 32-byte hash');
   refused({ ...recorded, defillama: {} }, 'facts.defillama: not a list of objects');
   refused({ ...recorded, chain: [{ method: 'eth_call' }] }, 'facts.chain[0]: not a recorded exchange');
+});
+
+test("a contract an argument binds, such as a Uniswap v4 pool's hook, is listed with its protocol's contracts and shows as a proxy", async () => {
+  const swap = loadTemplate(ROOT, 'uniswap/swap', registry);
+  const facts = await protocolFacts(factsScope(swap, registry, []), registry, rawSources([], []));
+  const contracts = facts.protocols.find((p) => p.slug === 'uniswap-v4')?.contracts.map(({ entry, proxy }) => [entry.name, proxy]);
+  assert.deepEqual(contracts, [
+    ['universal-router-2.1.2', 'not a proxy'],
+    ['uniswap-stable-pair-hook', 'proxy'],
+  ]);
 });

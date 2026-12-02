@@ -8,7 +8,7 @@ import type { BlockRef } from '../chain/types.ts';
 import type { Market, Registry, RegistryEntry } from '../registry.ts';
 import type { Address, Hex } from '../safe/types.ts';
 import { bindView, numbersOf } from '../simulate/effects.ts';
-import { callTargetEntries, calledProtocols, protocolOf, scopeEntries } from '../template/template.ts';
+import { callRules, callTargetEntries, calledProtocols, protocolOf, scopeEntries } from '../template/template.ts';
 import type { Fact, Template, TokenRef } from '../template/template.ts';
 import { DEFILLAMA_PROTOCOLS, ListingError } from './listings.ts';
 
@@ -34,7 +34,7 @@ export type ProtocolSheet = {
   readonly listing: Reading<Listing>;
   /** Oldest first; empty when the listing was not read. */
   readonly hacks: readonly Hack[];
-  /** The contracts of this protocol a call targets, with whether each is a proxy, from its code pin. */
+  /** The contracts of this protocol a call targets or an argument binds, and those they depend on, with whether each is a proxy, from its code pin. */
   readonly contracts: readonly { readonly entry: RegistryEntry; readonly proxy: Proxy }[];
 };
 
@@ -68,8 +68,10 @@ export type FactsScope = {
 
 export function factsScope(template: Template, registry: Registry, entries: readonly RegistryEntry[]): FactsScope {
   const reads = template.facts.flatMap((fact) => valuesOf(template, fact.field, registry).map((value) => ({ fact, value })));
+  const bound = callRules(template).flatMap((rule) => (rule.kind === 'contract' ? [registry.entries.get(rule.name) as RegistryEntry] : []));
+  const boundOf = (slug: string): RegistryEntry[] => bound.filter((entry) => entry.kind !== 'token' && protocolOf(entry, registry).slug === slug);
   return {
-    protocols: [...calledProtocols(template, registry)].map(([slug, contracts]) => ({ slug, contracts: withDependencies(contracts, registry) })),
+    protocols: [...calledProtocols(template, registry)].map(([slug, contracts]) => ({ slug, contracts: withDependencies([...contracts, ...boundOf(slug)], registry) })),
     unlisted: callTargetEntries(template, registry).filter((entry) => entry.kind !== 'token' && protocolOf(entry, registry).slug === undefined),
     reads,
     tokens: entries.filter((entry) => entry.kind === 'token' || entry.kind === 'vault'),

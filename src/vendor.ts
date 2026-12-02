@@ -6,6 +6,7 @@ import { ERC7730_ARCHIVE, ERC7730_REGISTRY_PIN } from './research/erc7730.ts';
 import { PUBLIC_SUFFIX_PIN } from './research/public-suffix.ts';
 import { checkCommit, httpsGet } from './research/source-page.ts';
 import type { HttpGet } from './research/source-page.ts';
+import { retryingGetUntilGithubLimit } from './research/github-limit.ts';
 import type { GithubToken } from './research/github-token.ts';
 
 type PinnedFile = { readonly name: string; readonly file: string; readonly url: string; readonly sha256: string };
@@ -59,7 +60,7 @@ export const nodeVendorIo: VendorIo = {
 };
 
 /** `nodeVendorIo`, its GitHub reads sending the token. */
-export const nodeVendorIoWith = (githubToken: GithubToken | undefined): VendorIo => ({ ...nodeVendorIo, get: httpsGet(githubToken) });
+export const nodeVendorIoWith = (githubToken: GithubToken | undefined): VendorIo => ({ ...nodeVendorIo, get: retryingGetUntilGithubLimit(httpsGet(githubToken), githubToken !== undefined, () => {}, []) });
 
 const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 const matchesPin = (path: string, pin: PinnedFile): boolean => existsSync(path) && sha256(readFileSync(path)) === pin.sha256;

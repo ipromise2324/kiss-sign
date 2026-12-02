@@ -1893,7 +1893,11 @@ function pastNumbers({ name, key, past }: PastField, w: Words): PastNumbers {
         lead: w.pastTimeLead,
         table: spreadTable(past.rows, true, w),
         limit: past.limit === undefined ? undefined : w.pastLimit(past.limit),
-        notes: past.rows.flatMap(({ group, spread, unrecorded }) => (spread === undefined || unrecorded === 0 ? [] : [w.pastUnrecorded(w.pastGroup[group], unrecorded)])),
+        notes: [
+          ...past.rows.flatMap(({ group, spread, unrecorded }) => (spread === undefined || unrecorded === 0 ? [] : [w.pastUnrecorded(w.pastGroup[group], unrecorded)])),
+          ...past.rows.flatMap(({ group, zero }) => (zero === 0 ? [] : [w.pastZero(w.pastGroup[group], zero)])),
+          ...past.rows.flatMap(({ group, noEnd }) => (noEnd === 0 ? [] : [w.pastNoEnd(w.pastGroup[group], noEnd)])),
+        ],
         exact: exact.length === 0 ? undefined : [...w.pastExactTime(path), exact.join('; ')],
       };
     }

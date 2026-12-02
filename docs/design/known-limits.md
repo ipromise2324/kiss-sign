@@ -55,7 +55,8 @@ Part of [the kiss-sign design](../design.md).
   Such a batch is signed only after splitting it into one transaction per id.
   Several Safe transactions executed in one Ethereum transaction, as Gauntlet's curator ran seven cap submissions at once, are `UNVERIFIABLE` from their receipt.
 - The GitHub API allows 60 requests an hour without a token, and 5,000 with `GITHUB_TOKEN`; each pinned repository and commit costs two.
-  Past that, every GitHub line is `UNVERIFIABLE` until the hour passes.
+  Past that, every GitHub line is `UNVERIFIABLE` until the hour passes; the command says when GitHub's limit resets and asks GitHub nothing more in that run.
+  Every request to `api.github.com` without a token from the same machine counts against the same 60, an agent's own included.
 - No free API lists a token's holders: Etherscan's `tokenholderlist`, `tokenholdercount` and `topholders` are API Pro endpoints, and Alchemy has no holder list for ERC-20 tokens.
   `pnpm instance-evidence` takes its candidates from the Alchemy Transfers API alone; the sum against `totalSupply()` catches a missing holder but not a source that invents none.
   It counts addresses, not owners, so one owner's many wallets count as many, and a vault with more than 300,000 share transfers gets no holder count.
