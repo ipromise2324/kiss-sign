@@ -729,6 +729,21 @@ test('a free number declared a time is spread less the time of the block each tr
   assert.ok(text.includes(`digest.validTo  [free]\n    values: ${expected}\n`), expected);
 });
 
+test("a time set to 0 or to the largest its type holds names no moment: each is counted apart and left out of the spread", async () => {
+  const run = await cowRun({ time: true });
+  const at = (s: (typeof run.studies)[number]) => (s.kind === 'fit' ? s.paths.findIndex((p) => p.endsWith('digest.validTo')) : -1);
+  const fits = run.studies.filter((s) => s.kind === 'fit' && s.sender.kind === 'safe');
+  assert.ok(fits.length >= 3, 'at least three Safe fits');
+  const [unset, endless] = [fits[0], fits[1]].map((s) => s?.hash);
+  const set = (s: (typeof run.studies)[number], to: bigint) => (s.kind === 'fit' ? { ...s, values: s.values.map((v, i) => (i === at(s) ? `${to}` : v)) } : s);
+  const studies = run.studies.map((s) => (s.hash === unset ? set(s, 0n) : s.hash === endless ? set(s, 2n ** 32n - 1n) : s));
+  const relative = studies.flatMap((s) => (s.kind === 'fit' && s.sender.kind === 'safe' && s.hash !== unset && s.hash !== endless && s.time !== undefined ? [BigInt(s.values[at(s)] as string) - s.time] : []));
+  const spread = spreadOf(relative) ?? assert.fail('a spread');
+  const text = renderPastTxs({ ...run, studies }, registry);
+  const expected = `less the block's time, in seconds: ${spread.count} transactions, min ${spread.min}, p50 ${spread.percentiles[0]}, p90 ${spread.percentiles[1]}, p99 ${spread.percentiles[2]}, max ${spread.max}; set to 0, no time, for 1; set to the largest its type holds, no end, for 1`;
+  assert.ok(text.includes(`digest.validTo  [free]\n    values: ${expected}\n`), expected);
+});
+
 test('a time whose block the recording does not hold is counted as not recorded, not guessed', async () => {
   const reader = replayReader(cow.exchanges.filter((e) => e.method !== 'eth_getBlockByHash'));
   const text = renderPastTxs(await cowRun({ time: true, reader }), registry);

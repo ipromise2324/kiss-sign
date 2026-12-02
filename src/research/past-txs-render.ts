@@ -28,9 +28,10 @@ export function spreadOf(values: readonly bigint[]): Spread | undefined {
 
 /**
  * One free or `withinSeconds` `uint` or `int` field over the fitting transactions of one sender type: its values, or
- * for a time, each less its block's time; `unrecorded` counts transactions whose block time was not read.
+ * for a time, each less its block's time; `unrecorded` counts transactions whose block time was not read. A time set to
+ * 0 (`zero`) or to the largest its type holds (`noEnd`) names no moment, so it is counted apart and not spread.
  */
-type FreeNumber = { readonly path: string; readonly time: boolean; readonly spread: Spread | undefined; readonly unrecorded: number };
+type FreeNumber = { readonly path: string; readonly time: boolean; readonly spread: Spread | undefined; readonly unrecorded: number; readonly zero: number; readonly noEnd: number };
 
 function freeNumbers(fits: readonly Fit[], rules: readonly LeafRule[]): FreeNumber[] {
   const first = fits[0];
@@ -39,12 +40,14 @@ function freeNumbers(fits: readonly Fit[], rules: readonly LeafRule[]): FreeNumb
     const type = first.types[i];
     if ((rule.kind !== 'free' && rule.kind !== 'within-seconds') || (type?.kind !== 'uint' && type?.kind !== 'int')) return [];
     const time = isTime(rule);
-    const values = fits.flatMap((fit) => {
-      const value = BigInt(fit.values[i] as string);
-      if (!time) return [value];
-      return fit.time === undefined ? [] : [value - fit.time];
-    });
-    return [{ path: first.paths[i] as string, time, spread: spreadOf(values), unrecorded: fits.length - values.length }];
+    const values = fits.map((fit) => BigInt(fit.values[i] as string));
+    const path = first.paths[i] as string;
+    if (!time) return [{ path, time, spread: spreadOf(values), unrecorded: 0, zero: 0, noEnd: 0 }];
+    const largest = (1n << BigInt(type.kind === 'uint' ? type.bits : type.bits - 1)) - 1n;
+    const moments = fits.flatMap((fit, j) => (values[j] === 0n || values[j] === largest ? [] : [{ fit, value: values[j] as bigint }]));
+    const relative = moments.flatMap(({ fit, value }) => (fit.time === undefined ? [] : [value - fit.time]));
+    const count = (to: bigint) => values.filter((value) => value === to).length;
+    return [{ path, time, spread: spreadOf(relative), unrecorded: moments.length - relative.length, zero: count(0n), noEnd: count(largest) }];
   });
 }
 
@@ -166,8 +169,8 @@ function renderGroup(lines: string[], group: Group, run: PastTxs, registry: Regi
   if (fits.length > 0) lines.push(`examples that fit: ${exactFirst.slice(0, 3).map((f) => mark(f.hash)).join(', ')}`);
 }
 
-function spreadText({ time, spread, unrecorded }: FreeNumber): string {
-  const missing = unrecorded === 0 ? '' : `; block time not recorded for ${unrecorded}`;
+function spreadText({ time, spread, unrecorded, zero, noEnd }: FreeNumber): string {
+  const missing = `${unrecorded === 0 ? '' : `; block time not recorded for ${unrecorded}`}${zero === 0 ? '' : `; set to 0, no time, for ${zero}`}${noEnd === 0 ? '' : `; set to the largest its type holds, no end, for ${noEnd}`}`;
   if (spread === undefined) return `${time ? "less the block's time: " : ''}none${missing}`;
   const percentiles = PERCENTILES.map((p, i) => `p${p} ${spread.percentiles[i]}`).join(', ');
   return `${time ? "less the block's time, in seconds: " : ''}${plural(spread.count, 'transaction')}, min ${spread.min}, ${percentiles}, max ${spread.max}${missing}`;
